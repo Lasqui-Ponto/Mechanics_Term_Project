@@ -33,7 +33,8 @@ class DocumentBuildTests(unittest.TestCase):
 
             def fake_run(command, cwd):
                 commands.append(command)
-                self.assertEqual(cwd, study)
+                # Windows runners may expose TEMP via an 8.3 path alias.
+                self.assertTrue(cwd.samefile(study))
                 if command[0] == "pdfinfo":
                     return subprocess.CompletedProcess(command, 0, "Pages: 9\n")
                 self.assertEqual(command[0], "latexmk")
