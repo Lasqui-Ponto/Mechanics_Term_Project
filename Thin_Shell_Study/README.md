@@ -87,6 +87,28 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error thin_shell_presentation
 
 수치가 바뀌면 두 보고서와 발표자료를 모두 다시 빌드해야 PDF가 갱신됩니다. 원래 과목 제출물은 이 디렉터리 밖에 별도로 유지합니다.
 
+## 자동 검증의 범위
+
+| 검증 | 실행 조건과 내용 | 725개 전체 계산 |
+|---|---|---|
+| `numerics.yml` | Python·의존성·해당 워크플로 변경 시 Ubuntu/Windows, Python 3.12 단위 테스트. 소수의 해석적·비선형 BVP 검사를 포함합니다. | 실행하지 않음 |
+| `documents.yml` | `Thin_Shell_Study/**`(TeX·그림·저장된 결과 포함), 문서 빌드 도구·테스트·해당 워크플로 변경 시 Ubuntu에서 PDF 4종을 XeLaTeX로 새로 빌드합니다. | 실행하지 않음 |
+| 전체 연구 재현 | 사용자가 `run_study --workers 4 --force`를 명시적으로 실행합니다. 새 수치 결과와 그림·문서 수치가 생성되면 PDF도 다시 빌드합니다. | 실행함 |
+
+두 자동 워크플로는 PR과 `main`의 관련 변경에 실행됩니다. 문서 워크플로에는 수동 실행(`workflow_dispatch`)도 정의되어 있습니다. TeX만 바꿔도 문서 검증이 실행되며, 기존 수치 테스트의 실행 조건과 Ubuntu/Windows 행렬은 유지합니다.
+
+문서 작업은 `latexmk`, XeLaTeX, 한국어 TeX 패키지, `fonts-noto-cjk`, Poppler를 설치하고 `Noto Serif CJK KR` 및 `Noto Sans CJK KR` 글꼴을 확인합니다. 커밋된 그림과 수치 TeX 입력을 사용하며 `run_study.py`나 그림 생성기는 호출하지 않습니다. Python 수치 의존성 설치도 필요하지 않습니다.
+
+각 문서는 임시 디렉터리에서 강제로 컴파일하므로 기존 PDF나 보조 파일만 보고 성공 처리하지 않습니다. 컴파일 종료 상태, 최종 로그의 미정의 참조·누락 문자, 생성 PDF의 페이지 정보를 검사합니다. 성공한 PDF와 문서별 로그·`build-report.json`은 Actions 실행의 `study-pdfs-...` artifact로 7일간 보관됩니다. 실패한 경우에도 가능한 진단 로그를 올립니다. 저장소의 PDF를 자동으로 덮어쓰거나 커밋하지는 않습니다.
+
+같은 검사를 로컬에서 실행하려면 저장소 루트에서 다음을 실행합니다.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\build_study_documents.py
+```
+
+결과는 `output/ci/study-documents/`에 저장됩니다. 이 검사는 **커밋된 입력의 컴파일 가능성**을 확인합니다. 최신 물리 코드로 725개 결과를 다시 계산했는지, 저장소의 기존 PDF와 내용이 동기화됐는지, 시각적 배치나 과학적 결론이 올바른지까지 보장하지는 않습니다. 이 범위는 전체 연구 재현 및 별도 검토로 확인해야 합니다.
+
 ## 유효성 경계를 읽을 때
 
 `first_sampled_10_percent_radius`는 `20R`까지 더 먼 모든 **표본 거리**에서도 10% 목표를 유지하는 첫 표본입니다. 표본 사이의 연속적인 오차 한계나 `20R` 바깥의 보증이 아닙니다. 전하 필터의 17개 격자점·12개 중점 검사도 해당 영역의 경험적 결과입니다.
