@@ -18,6 +18,11 @@ Google Slides용 PPTX는 각 PDF 페이지를 고해상도 이미지 한 장으�
 발표 전용 파일입니다. 수식·글꼴·그래프 배치를 보존하며, 내용 수정은 TeX
 원본에서 진행합니다.
 
+별도 마무리 슬라이드:
+[Thank you / Any questions? (PPTX, 1쪽)](chameleon_thank_you.pptx).
+기존 5쪽 발표자료 뒤에 붙이면 표지 포함 총 6쪽입니다. 하단 GitHub 링크는
+코드·수치 결과·문서를 포함한 `agent/improve-chameleon-project` 브랜치로 연결됩니다.
+
 앞선 진행 단계의 3쪽 자료는 별도로 보존합니다:
 [Term Progress Check PDF](Term_Progress_Check/term_progress_check_ko.pdf) ·
 [TeX](Term_Progress_Check/main.tex) ·
