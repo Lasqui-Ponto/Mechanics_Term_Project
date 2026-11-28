@@ -69,6 +69,8 @@ $5.0\times10^{-10}$ m\,s$^{-2}$. We obtain
 $\PhysBenchAccel\times10^{-10}$ m\,s$^{-2}$, a \PhysBenchDifference\%
 difference from that rounded published value, without calibration.
 The empty-chamber coefficient is $\xi=\PhysXi$ versus the reported 0.55.
+Writing the empty-chamber central field as $\phi_{\rm vac}=\phi_{\rm empty}(0)$,
+we define $\xi\equiv\phi_{\rm vac}/(2^{1/3}\phi_0)$.
 These are reproduction tests, not new measurements.
 
 \begin{figure}[H]\centering
@@ -142,6 +144,11 @@ scaling by at most \PhysScalingMax\% on this grid. This checks scaling \emph{wit
 spherical model}; it cannot certify the transfer of a 3D geometry factor.
 
 \subsection{Does the approximation matter at the experimental scale?}
+For the spherical thin-shell prediction, \cref{eq:probephysical} gives $Q_s$
+using the source radius, density, and empty-chamber central field
+$\phi_{\rm env}=\phi_{\rm vac}$. An unscreened probe ($Q_t=1$) then has
+$|a_{\rm thin}(r)|=2\beta^2 Q_s GM_s/r^2$, with source mass $M_s$.
+
 At $\Lambda=2.4$ meV, $\beta=10^3$, the spherical nonlinear and thin-shell
 accelerations are respectively $\PhysSphereCoeff\times10^{-7}$ and
 $\PhysThinCoeff\times10^{-7}$ m\,s$^{-2}$. The thin-shell error is

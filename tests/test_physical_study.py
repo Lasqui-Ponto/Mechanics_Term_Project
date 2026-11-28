@@ -1,10 +1,14 @@
 """Small dimensional checks only; neither production scan runs in CI."""
 
 from dataclasses import replace
+import copy
 import hashlib
 import json
 from pathlib import Path
+import shutil
+import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from scipy.constants import G,c
@@ -81,10 +85,78 @@ class PhysicalStudyTests(unittest.TestCase):
         self.assertAlmostEqual(raw[1]/raw[2],100.,places=9)
 
     def test_published_limit_and_scaling_are_explicit(self):
-        self.assertAlmostEqual(published_lab_prediction(PhysicalParameters(.0024,1e4)),1.2e-6)
-        self.assertAlmostEqual(published_lab_prediction(PhysicalParameters(.0048,1e4))/1.2e-6,2**(5/3))
+        reference=self.inputs['elder2016']
+        options=dict(coefficient=reference['acceleration_per_beta_m_s2'],
+                     reference_lambda_ev=reference['lambda_ev'])
+        self.assertAlmostEqual(published_lab_prediction(PhysicalParameters(.0024,1e4),**options)/1.2e-6,1)
+        self.assertAlmostEqual(published_lab_prediction(PhysicalParameters(.0048,1e4),**options)/1.2e-6,2**(5/3))
         # Preserve the published upper limit; do not silently substitute 1%.
         self.assertEqual(self.inputs['measurement']['attractive_acceleration_upper_95_m_s2'],5.5e-6)
+
+    def test_nondefault_published_normalization_and_reference_scale(self):
+        p=PhysicalParameters(.0024,1e4)
+        base=published_lab_prediction(p,coefficient=1.2e-10,reference_lambda_ev=.0024)
+        changed=published_lab_prediction(p,coefficient=2.4e-10,reference_lambda_ev=.0048)
+        self.assertAlmostEqual(changed/base,2*2**(-5/3))
+        upper=self.inputs['measurement']['attractive_acceleration_upper_95_m_s2']
+        per_beta=published_lab_prediction(replace(p,beta=1),coefficient=2.4e-10,reference_lambda_ev=.0048)
+        crossing=replace(p,beta=upper/per_beta)
+        self.assertAlmostEqual(published_lab_prediction(crossing,coefficient=2.4e-10,reference_lambda_ev=.0048)/upper,1)
+        with self.assertRaises(TypeError):
+            published_lab_prediction(p)  # prevent fallback to an unconfigured normalization
+
+    def test_run_passes_json_normalization_to_the_prediction(self):
+        from Thin_Shell_Study import run_physical_study as runner
+        changed=copy.deepcopy(self.inputs)
+        changed['elder2016']['lambda_ev']=.0036
+        changed['elder2016']['acceleration_per_beta_m_s2']=2.4e-10
+
+        class PredictionReached(Exception):
+            pass
+
+        with tempfile.TemporaryDirectory() as temporary:
+            directory=Path(temporary)
+            (directory/'physical_inputs.json').write_text(json.dumps(changed),encoding='utf-8')
+            # Stop at the first prediction: a few benchmark solves, no scan or figures.
+            with patch.object(runner,'HERE',directory), patch.object(runner,'OUT',directory/'results'), \
+                    patch.object(runner,'published_lab_prediction',side_effect=PredictionReached) as prediction:
+                with self.assertRaises(PredictionReached):
+                    runner.run(cells=160)
+            prediction.assert_called_once_with(PhysicalParameters(.0036,1000),
+                coefficient=2.4e-10,reference_lambda_ev=.0036)
+
+    def test_solar_plot_uses_configured_uncertainty_for_colors_contours_and_label(self):
+        from Thin_Shell_Study import physical_figures as figures
+        from matplotlib.figure import Figure
+        source=Path(__file__).resolve().parents[1]/'Thin_Shell_Study/results/physical'
+        captured={}
+
+        def inspect_figure(figure,path,*args,**kwargs):
+            if Path(path).stem=='solar_observability':
+                captured['colors']=np.ma.array(figure.axes[0].collections[0].get_array(),copy=True)
+                captured['label']=figure.axes[1].get_ylabel()
+
+        with tempfile.TemporaryDirectory() as temporary:
+            directory=Path(temporary)/'results/physical'
+            shutil.copytree(source,directory)
+            metrics=json.loads((directory/'physical_metrics.json').read_text(encoding='utf-8'))
+            metrics['inputs']['solar']['llr_quoted_uncertainty']=2.6e-13
+            (directory/'physical_metrics.json').write_text(json.dumps(metrics),encoding='utf-8')
+            with patch.object(Figure,'savefig',new=inspect_figure), \
+                    patch.object(figures,'contour') as contours:
+                figures.render(directory)
+            solar=figures.table(directory/'solar_diagnostic.csv')
+            mask=~figures.boolean_grid(solar,'long_range_screened')
+            _,_,eta=figures.grid(solar,'eta')
+            expected=np.ma.masked_where(mask,np.log10(np.maximum(np.abs(eta)/2.6e-13,1e-99)))
+            np.testing.assert_allclose(captured['colors'].compressed(),expected.compressed())
+            np.testing.assert_array_equal(np.ma.getmaskarray(captured['colors']),mask)
+            self.assertIn(r'2.6\times10^{-13}',captured['label'])
+            for call,key in zip(contours.call_args_list[-3:],('eta','eta_low_density','eta_high_density')):
+                _,_,eta=figures.grid(solar,key)
+                expected=np.ma.masked_where(mask,np.abs(eta)/2.6e-13)
+                np.testing.assert_allclose(call.args[3].compressed(),expected.compressed())
+                self.assertEqual(call.args[4],1)
 
     def test_fitted_gm_absorbs_inverse_square_signal(self):
         r=np.linspace(.5,3,90)
@@ -105,6 +177,10 @@ class PhysicalStudyTests(unittest.TestCase):
         for lam,beta in [(0,1),(1,-1),(np.nan,1)]:
             with self.assertRaises(ValueError): PhysicalParameters(lam,beta)
         with self.assertRaises(ValueError): Chamber(source_radius_m=1)
+        for coefficient,reference_lambda in [(0,.0024),(np.nan,.0024),(1.2e-10,-1),(1.2e-10,np.inf)]:
+            with self.assertRaises(ValueError):
+                published_lab_prediction(PhysicalParameters(),coefficient=coefficient,
+                                         reference_lambda_ev=reference_lambda)
 
 
 if __name__ == '__main__':

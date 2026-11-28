@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import argparse
 import csv
-from dataclasses import asdict, replace
+from dataclasses import replace
 from datetime import datetime, timezone
+from functools import partial
 import hashlib
 import json
 from pathlib import Path
@@ -76,6 +77,11 @@ def run(cells=480):
     inputs = json.loads((HERE / "physical_inputs.json").read_text(encoding="utf-8"))
     chamber = Chamber(**inputs["lab"])
     ref = inputs["elder2016"]
+    literature_prediction = partial(
+        published_lab_prediction,
+        coefficient=ref["acceleration_per_beta_m_s2"],
+        reference_lambda_ev=ref["lambda_ev"],
+    )
     measurement = inputs["measurement"]
     probes = inputs["probes"]
     upper = measurement["attractive_acceleration_upper_95_m_s2"]
@@ -100,7 +106,7 @@ def run(cells=480):
         return sol, empty, dict(
             lambda_ev=p.lambda_ev, beta=p.beta,
             a_sphere_m_s2=direct, a_thin_m_s2=thin,
-            a_literature_scaled_m_s2=float(published_lab_prediction(p)),
+            a_literature_scaled_m_s2=float(literature_prediction(p)),
             alpha_sphere=direct/(scipy.constants.G*chamber.source_mass_kg/chamber.near_m**2),
             approximation_bias_over_reported_uncertainty=abs(thin-direct)/quoted_uncertainty,
             phi_near_ev=field_near, phi_empty_center_ev=float(bg),
@@ -126,10 +132,11 @@ def run(cells=480):
                       published_acceleration_m_s2=ref["benchmark_acceleration_m_s2"],
                       relative_difference_from_rounded_reference=abs(bench_accel/ref["benchmark_acceleration_m_s2"]-1),
                       calibration_used=False)
-    if abs(xi-.55) > .01 or abs(bench_accel/5e-10-1) > .05:
+    if (abs(xi-ref["empty_chamber_xi"]) > .01 or
+            abs(bench_accel/ref["benchmark_acceleration_m_s2"]-1) > .05):
         raise RuntimeError("independent published benchmark failed")
 
-    p0 = PhysicalParameters()
+    p0 = PhysicalParameters(lambda_ev=ref["lambda_ev"])
     sol0, empty0, row0 = predictions(p0)
     rows = []
     lambdas = np.unique(np.r_[np.geomspace(1e-4, 1e-2, 25), p0.lambda_ev])
@@ -208,7 +215,7 @@ def run(cells=480):
                                              for r,v,w in zip(probe_radii,q,raw)])
 
     checked = [r for r in rows if r["scaling_checks_pass"]]
-    normalized_sphere = row0["a_sphere_m_s2"] / published_lab_prediction(p0)
+    normalized_sphere = row0["a_sphere_m_s2"] / literature_prediction(p0)
     scaling_errors = [abs(r["a_sphere_m_s2"]/(normalized_sphere*r["a_literature_scaled_m_s2"])-1) for r in checked]
     try:
         git_revision = subprocess.check_output(["git","rev-parse","HEAD"],cwd=HERE,text=True).strip()
@@ -226,15 +233,16 @@ def run(cells=480):
             max_acceleration_relative_change=max(r["acceleration_relative_change"] for r in audit_rows),
             fiducial_air_padding_doubling_relative_change=domain_change,
             upper_classification_changes=sum(r["upper_classification_changed"] for r in audit_rows)),
-        fiducial=dict(sphere_acceleration_m_s2=row0["a_sphere_m_s2"],
+        fiducial=dict(lambda_ev=p0.lambda_ev, beta=p0.beta,
+            sphere_acceleration_m_s2=row0["a_sphere_m_s2"],
             newtonian_source_acceleration_m_s2=scipy.constants.G*chamber.source_mass_kg/chamber.near_m**2,
             equivalent_alpha95=upper/(scipy.constants.G*chamber.source_mass_kg/chamber.near_m**2),
             thin_shell_acceleration_m_s2=row0["a_thin_m_s2"],
-            published_3d_acceleration_m_s2=float(published_lab_prediction(p0)),
+            published_3d_acceleration_m_s2=float(literature_prediction(p0)),
             thin_shell_relative_error=abs(row0["a_thin_m_s2"]/row0["a_sphere_m_s2"]-1),
             atom_unscreening_raw_charge=row0["atom_raw_charge"],bulk_charge=row0["bulk_charge"],
             sphere_beta_crossing=sphere_crossing,thin_beta_crossing=thin_crossing,
-            published_beta_crossing=upper/ref["acceleration_per_beta_m_s2"],
+            published_beta_crossing=upper/literature_prediction(PhysicalParameters(p0.lambda_ev,1)),
             approx_bias_in_reported_uncertainties=boundary_row["approximation_bias_over_reported_uncertainty"],
             solar_eta=float(solar0["eta"]),solar_diagnostics=solar0,
             probe_size_over_surface_distance=probes["bulk_radius_m"]/chamber.near_surface_m),

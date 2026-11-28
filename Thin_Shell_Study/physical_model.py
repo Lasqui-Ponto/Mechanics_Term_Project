@@ -241,13 +241,17 @@ def fitted_inverse_square_residual(radius_m, extra_acceleration, weights=None):
     return signal-coefficient*template, coefficient
 
 
-def published_lab_prediction(parameters, coefficient=1.2e-10):
-    """Elder Eq19 at 2.4 meV; conditional vacuum scaling at other Lambda.
+def published_lab_prediction(parameters, *, coefficient, reference_lambda_ev):
+    """Published apparatus normalization with conditional vacuum scaling.
 
-    This deliberately returns a literature-calibrated prediction. It is not a
-    replacement for a 3D nonlinear apparatus solve or an independent result.
+    Both reference values must be supplied from the experiment input record.
+    This is a literature-calibrated prediction, not an independent 3D solve.
     """
-    return coefficient*parameters.beta*(parameters.lambda_ev/2.4e-3)**(5/3)
+    if not np.isfinite(coefficient) or coefficient <= 0:
+        raise ValueError("published acceleration coefficient must be finite and positive")
+    if not np.isfinite(reference_lambda_ev) or reference_lambda_ev <= 0:
+        raise ValueError("reference Lambda must be finite and positive")
+    return coefficient*parameters.beta*(parameters.lambda_ev/reference_lambda_ev)**(5/3)
 
 
 def solar_differential_prediction(parameters, inputs, *, density_factor=1.0):

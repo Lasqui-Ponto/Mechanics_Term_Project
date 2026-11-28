@@ -199,7 +199,7 @@ def render_figures(data, metrics, references, language="en"):
     image = axes[2].pcolormesh(mu,density,np.log10(np.maximum(bias,1e-5)),shading="auto",cmap="magma")
     _contour(axes[2],mu,density,bias,1,colors="white",linewidths=1.3)
     fig.colorbar(image,ax=axes[2],pad=.02).set_label(r"$\log_{10}(\max|\alpha_{\rm model}-\alpha_{\rm direct}|/\alpha_\star)$")
-    titles = (["직접 계산한 국소 힘비", "직접 힘을 기준으로 한 판정", "임계값 단위의 근사 편향"] if ko else
+    titles = (["직접 계산한 5th force ratio", "직접 힘을 기준으로 한 판정", "임계값 단위의 근사 편향"] if ko else
               ["Direct nonlinear local force", "Decisions against direct force", "Approximation bias / threshold"])
     for axis,title,label in zip(axes,titles,"abc"):
         axis.set(xscale="log",yscale="log",xlabel=r"$\mu=m_\infty R$",title=title)

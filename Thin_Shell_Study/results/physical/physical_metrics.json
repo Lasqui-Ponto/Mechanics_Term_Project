@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "generated_utc": "2026-11-28T13:54:52.207492+00:00",
-  "git_revision": "6bcc1e5d584eaffa8a8fc6b15dd0c5e03b472075",
+  "generated_utc": "2026-11-28T15:21:33.159810+00:00",
+  "git_revision": "3ab01f1b02798954f02a5baa609d1c60c60fdad0",
   "working_tree_note": "source fingerprints identify uncommitted scientific changes",
   "python": "3.12.14",
   "numpy": "2.5.1",
   "scipy": "1.18.0",
   "fingerprint_convention": "SHA256 of UTF-8 source with CRLF normalized to LF",
   "source_sha256": {
-    "physical_model.py": "414cd4af324eb190465f420b2124f3e2c37d738ab9daa1cd22999709f272aeed",
-    "run_physical_study.py": "171586ade5a4a84eb1de6b9edf7d04e58307f8c8f52ba3e1cc9b96506cec3a2f",
+    "physical_model.py": "16d08c165e9cb1aa3109e43185e1a5fddd026fd86b0ee75d25f7c59b5d95b173",
+    "run_physical_study.py": "bc53be77c29d6377e33718b05481e67fec25fca5169ae0925b7a7294d9959a9a",
     "physical_inputs.json": "49ea5e7ec46cd5bedae5d224c5a132f2a2e2686d1418930e9444ac0e9d4f084a",
-    "physical_figures.py": "5e28ef047368375e83e356a1f9bbdfbfe9f502b411940db93b8f0947107ed388"
+    "physical_figures.py": "d2710f4414b9362a9bd7aaa400fb2a5b1ed0bb493cc13ef378ebc4b9eac24a78"
   },
   "constants": {
     "hbarc_ev_m": 1.973269804593025e-07,
@@ -139,6 +139,8 @@
     "upper_classification_changes": 0
   },
   "fiducial": {
+    "lambda_ev": 0.0024,
+    "beta": 1000.0,
     "sphere_acceleration_m_s2": 1.326443243582628e-07,
     "newtonian_source_acceleration_m_s2": 1.9325321760875167e-09,
     "equivalent_alpha95": 2846.0069478040746,

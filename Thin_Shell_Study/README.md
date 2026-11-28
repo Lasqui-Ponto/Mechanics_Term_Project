@@ -87,6 +87,9 @@ Google Slides용 PPTX는 각 PDF 페이지를 고해상도 이미지 한 장으�
 `run_physical_study.py`는 별도 재현 파이프라인입니다. 산출물은
 `results/physical/`와 `figures_physical/`에 저장합니다. 실험 입력·코드의
 정규화한 소스 해시를 기록하고 단위 테스트에서 오래된 결과를 감지합니다.
+문헌 정규화 계수와 기준 $\Lambda$는 `elder2016` 입력에서 예측값·경계 계산으로
+전달하며, LLR 불확실성은 태양계 지도의 색·등고선·범례에 공통 적용합니다.
+기본값과 다른 입력을 사용하는 회귀 테스트로 이 연결을 검사합니다.
 `physical_study_en.tex`/`physical_study_ko.tex`와 `physical_slides_*.tex`는
 기존 두 보고서와 전체 발표자료에 포함됩니다. 두 언어는 같은 데이터와 그림을
 사용하고 수치 매크로는 자동 생성합니다. Term progress 자료는 별개입니다.

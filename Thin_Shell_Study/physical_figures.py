@@ -33,6 +33,16 @@ def contour(ax,x,y,z,level,**kwargs):
         return ax.contour(x,y,z,levels=[level],**kwargs)
 
 
+def scientific_tex(value):
+    """Format a positive physical input without hard-coding its exponent."""
+    if not np.isfinite(value) or value <= 0:
+        raise ValueError("plotted reference values must be finite and positive")
+    mantissa, exponent = f"{value:.6e}".split("e")
+    mantissa = f"{float(mantissa):g}"
+    power = rf"10^{{{int(exponent)}}}"
+    return power if mantissa == "1" else rf"{mantissa}\times{power}"
+
+
 def render(directory):
     directory = Path(directory)
     dest = directory.parents[1]/"figures_physical"
@@ -42,6 +52,7 @@ def render(directory):
                          "axes.titlesize":12,"axes.labelsize":11,
                          "savefig.dpi":180,"axes.spines.top":False,"axes.spines.right":False})
     upper = m["inputs"]["measurement"]["attractive_acceleration_upper_95_m_s2"]
+    reference_lambda_mev = 1000*m["inputs"]["elder2016"]["lambda_ev"]
     lab = table(directory/"lab_projection.csv")
     x,y,signal = grid(lab,"a_literature_scaled_m_s2")
     _,_,sphere = grid(lab,"a_sphere_m_s2")
@@ -54,7 +65,7 @@ def render(directory):
     im=ax.pcolormesh(x*1000,y,z,cmap="RdBu_r",vmin=-4,vmax=2,shading="nearest",rasterized=True)
     for zz,color,style in [(signal,"black","-"),(sphere,"#f0a202","--"),(thin,"#7b3294",":")]:
         contour(ax,x*1000,y,np.ma.masked_where(~good,zz),upper,colors=[color],linestyles=style,linewidths=1.8)
-    ax.axvline(2.4,color="#555555",lw=.8,ls="--")
+    ax.axvline(reference_lambda_mev,color="#555555",lw=.8,ls="--")
     ax.set(title="(a) Signal / 2015 acceleration limit",xlabel=r"$\Lambda$ [meV]",ylabel=r"$\beta=M_{Pl}/M_c$")
     fig.colorbar(im,ax=ax,label=r"$\log_{10}(a_{\rm published\ scaling}/a_{95})$")
     axes[0].legend(handles=[Line2D([],[],c=c,ls=s,label=l) for c,s,l in [
@@ -84,7 +95,7 @@ def render(directory):
     axes[1].legend(fontsize=9)
     for ax in axes:
         ax.axvline(m["inputs"]["lab"]["source_radius_m"]*100,color="gray",ls=":")
-        ax.axvline((m["inputs"]["lab"]["source_radius_m"]+.0088)*100,color="#555555",ls=":")
+        ax.axvline((m["inputs"]["lab"]["source_radius_m"]+m["inputs"]["lab"]["near_surface_m"])*100,color="#555555",ls=":")
         ax.grid(alpha=.16)
     fig.savefig(dest/"dimensional_profiles.png");plt.close(fig)
 
@@ -93,13 +104,16 @@ def render(directory):
     qs=np.array([float(row["charge"]) for row in qrows])
     fig,axes=plt.subplots(1,2,figsize=(11.5,3.9),layout="constrained")
     axes[0].loglog(radii*1e6,qs,c="#2166ac",lw=2)
-    axes[0].scatter([100],[m["fiducial"]["bulk_charge"]],c="#d95f02",zorder=5,label="100 um bulk probe")
+    probes=m["inputs"]["probes"]
+    probe_radius_um=probes["bulk_radius_m"]*1e6
+    axes[0].scatter([probe_radius_um],[m["fiducial"]["bulk_charge"]],c="#d95f02",zorder=5,label=f"{probe_radius_um:g} um bulk probe")
     axes[0].axhline(1,color="gray",ls="--",label="Unscreened response")
     axes[0].set(xlabel="Silica-like probe radius [um]",ylabel=r"Calculated $Q_t$",title="(a) Probe size and screening")
     axes[0].legend(fontsize=9)
     axes[1].plot(r*100,-profiles["acceleration_m_s2"]*1e6,label="Unscreened atom",c="#2166ac")
     from .physical_model import PhysicalParameters,response_charge
-    qt,_=response_charge(PhysicalParameters(),profiles["field_ev"],1e-4,2200)
+    fiducial=PhysicalParameters(m["fiducial"]["lambda_ev"],m["fiducial"]["beta"])
+    qt,_=response_charge(fiducial,profiles["field_ev"],probes["bulk_radius_m"],probes["bulk_density_kg_m3"])
     axes[1].plot(r*100,-qt*profiles["acceleration_m_s2"]*1e6,label="Bulk: local thin-shell response",c="#d95f02")
     axes[1].axhline(0,color="gray",lw=.6)
     axes[1].set(xlabel="Distance from source center [cm]",ylabel=r"Acceleration toward source [$\mu$m s$^{-2}$]",title="(b) Atom and bulk-probe acceleration")
@@ -108,20 +122,26 @@ def render(directory):
     fig.savefig(dest/"physical_probe_response.png");plt.close(fig)
 
     solar=table(directory/"solar_diagnostic.csv")
-    x,y,ratio=grid(solar,"magnitude_over_quoted_llr_uncertainty")
+    solar_inputs=m["inputs"]["solar"]
+    llr_uncertainty=solar_inputs["llr_quoted_uncertainty"]
+    llr_label=scientific_tex(llr_uncertainty)
+    x,y,eta=grid(solar,"eta")
+    ratio=np.abs(eta)/llr_uncertainty
     good=boolean_grid(solar,"long_range_screened")
     fig,ax=plt.subplots(figsize=(7.8,4.8),layout="constrained")
     ax.set_facecolor("#dedede")
     im=ax.pcolormesh(x*1000,y,np.ma.masked_where(~good,np.log10(np.maximum(ratio,1e-99))),vmin=-8,vmax=3,cmap="RdBu_r",shading="nearest",rasterized=True)
     for key,color,style in [("eta","black","-"),("eta_low_density","#d95f02","--"),("eta_high_density","#2166ac",":")]:
         _,_,v=grid(solar,key)
-        contour(ax,x*1000,y,np.ma.masked_where(~good,np.abs(v)/1.3e-13),1,colors=[color],linestyles=style,linewidths=1.5)
-    ax.axvline(2.4,color="gray",ls="--",lw=.8)
+        contour(ax,x*1000,y,np.ma.masked_where(~good,np.abs(v)/llr_uncertainty),1,colors=[color],linestyles=style,linewidths=1.5)
+    ax.axvline(reference_lambda_mev,color="gray",ls="--",lw=.8)
     ax.set(xscale="log",yscale="log",xlabel=r"$\Lambda$ [meV]",ylabel=r"$\beta$",title="Earth-Moon differential solar acceleration")
-    fig.colorbar(im,ax=ax,label=r"$\log_{10}(|\eta_{EM}| / 1.3\times10^{-13})$")
+    fig.colorbar(im,ax=ax,label=rf"$\log_{{10}}(|\eta_{{EM}}| / {llr_label})$")
+    density_label=scientific_tex(solar_inputs["environment_density_kg_m3"])
+    factors=solar_inputs["environment_density_factors"]
     ax.legend(handles=[Line2D([],[],color=c,ls=s,label=l) for c,s,l in [
-        ("black","-",r"$\rho_{env}=10^{-21}$ kg m$^{-3}$"),
-        ("#d95f02","--","0.1 x assumed density"),("#2166ac",":","10 x assumed density")]],loc="lower right",fontsize=9)
+        ("black","-",rf"$\rho_{{env}}={density_label}$ kg m$^{{-3}}$"),
+        ("#d95f02","--",f"{factors[0]:g} x assumed density"),("#2166ac",":",f"{factors[2]:g} x assumed density")]],loc="lower right",fontsize=9)
     fig.savefig(dest/"solar_observability.png");plt.close(fig)
 
     gm=table(directory/"gm_degeneracy.csv")
