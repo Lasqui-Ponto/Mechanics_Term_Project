@@ -1,0 +1,145 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{kotex}
+\IfFontExistsTF{Noto Sans CJK KR}{
+  \setmainhangulfont[AutoFakeBold=2]{Noto Sans CJK KR}
+  \setsanshangulfont[AutoFakeBold=2]{Noto Sans CJK KR}
+}{
+  \setmainhangulfont[AutoFakeBold=2]{Noto Sans KR}
+  \setsanshangulfont[AutoFakeBold=2]{Noto Sans KR}
+}
+\usepackage{amsmath,booktabs,graphicx,lmodern}
+\definecolor{ink}{HTML}{142B44}
+\definecolor{teal}{HTML}{117C83}
+\definecolor{orange}{HTML}{C55C17}
+\definecolor{muted}{HTML}{53616D}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamerfont{normal text}{size=\fontsize{10}{14}\selectfont}
+\setbeamerfont{frametitle}{size=\fontsize{15}{18}\selectfont,series=\bfseries}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{\vspace{3mm}\insertframetitle\par\vspace{1.4mm}{\color{teal}\hrule height .7pt}}
+\setbeamertemplate{footline}{}
+\hypersetup{pdftitle={Predicting a Hidden Fifth Force: Term Progress Check},pdfauthor={이동규},colorlinks=true,urlcolor=teal}
+\input{data/study_numbers.tex}
+\input{data/threshold_example.tex}
+\input{data/charge_comparison.tex}
+\newcommand{\sectionlabel}[1]{{\color{teal}\bfseries\fontsize{11}{14}\selectfont #1}\par}
+\newcommand{\smallnote}[1]{{\color{muted}\fontsize{8}{11}\selectfont #1\par}}
+\begin{document}
+
+\begin{frame}[t]{Topic \& intro}
+\sectionlabel{1. Your Term Paper Topic}
+{\bfseries\fontsize{14}{17}\selectfont
+Predicting a Hidden Fifth Force in Chameleon Screening:\\
+Thin-Shell Accuracy and 5th Force Ratio Maps\par}
+\vspace{1.5mm}
+\sectionlabel{2. Brief Intro + What Makes Your Project Original?}
+\vspace{.7mm}
+{\fontsize{9.4}{12.0}\selectfont
+중력에 더해 미지의 ‘제5힘’이 작용한다면, 왜 우리는 그 흔적을 쉽게 알아차리지 못할까요? 카멜레온 모형은 주변 밀도에 따라 힘의 작용 범위와 크기가 달라져, 물질이 빽빽한 환경에서 그 영향이 숨겨질 수 있다고 설명합니다. \mbox{1학기}에는 이 과정을 장 분포와 입자 운동으로 시각화했습니다.
+
+\vspace{1.0mm}
+\textbf{그렇다면 ‘힘이 충분히 약하다’는 예측은 얼마나 믿을 수 있을까요?} 뉴턴 중력은 균일한 구 바깥에서 모든 질량이 중심에 모인 것처럼 계산할 수 있습니다. 카멜레온 힘의 ‘얇은 껍질 근사’는 표면 부근의 물질만 기여한다고 보고 계산을 단순화합니다. 하지만 \textbf{먼 거리에서 맞는 공식도 물체 가까이에서는 틀릴 수 있습니다.}
+
+\vspace{1.0mm}
+이번에는 얇은 껍질을 가정하기 전의 미분방정식을 직접 풀어, 간단한 공식의 예측과 비교합니다.
+\mbox{1학기}가 ‘힘이 숨는 모습’을 보여 주었다면, 이번 연구는
+\textbf{‘그 힘을 예측하는 계산을 언제 믿을 수 있는가’}를 검증합니다.
+나아가 근사 오차가 힘의 크기에 대한 판정까지 바꾸는 경우를 찾아,
+제5힘과 뉴턴 중력의 비율인 \mbox{5th force ratio} 지도로 정리합니다.\par}
+\end{frame}
+
+\begin{frame}[t]{Testing the Thin-Shell Approximation}\relax
+{\fontsize{9}{12}\selectfont
+Compare approximate charge estimates and force predictions with a nonlinear numerical solution.\par}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\sectionlabel{Far-field charge accuracy}
+\smallnote{$Q$ summarizes the source's field far from the body.}
+\vspace{1mm}
+{\fontsize{8.5}{10}\selectfont
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Model & Median error & Within 10\%\\
+\midrule
+\ProgressChargeRows
+\bottomrule
+\end{tabular}\par}
+\vspace{1mm}
+\smallnote{Within 10\%: grid points meeting the charge-error target.}
+\vspace{2mm}
+\smallnote{\textbf{Maximum force error:}\\
+\StudyForceNearMax\% at $1.5R$, \StudyForceFiveMax\% at $5R$, \StudyForceTenMax\% at $10R$.}
+\end{column}
+\begin{column}{.48\textwidth}
+\centering
+% Reuse panel (c) of the report figure. Axes and legend are retained.
+\includegraphics[height=5.15cm,trim=630bp 0 0 0,clip]{figures/force_validity_map.png}
+\end{column}
+\end{columns}
+\vspace{1mm}
+{\bfseries\fontsize{9.5}{12}\selectfont
+An accurate $Q$ does not guarantee an accurate force close to the source.\par}
+\smallnote{The tail formula uses numerical $Q$.
+The reference force comes from the numerical field gradient.}
+\smallnote{$R$: source radius. \StudyPoints\ parameter points in a static, spherical $n=1$, $D\to0$ model.}
+\end{frame}
+
+\begin{frame}[t]{Comparing 5th Force Ratio Predictions}\relax
+{\fontsize{9}{12}\selectfont
+Colors show the numerical 5th force ratio. Curves compare predictions at the 1\% level.\par}
+\vspace{.5mm}
+\smallnote{$\alpha=|a_5|/a_N$,\quad $\alpha_\star=\StudyThreshold$,\quad
+$r=1.5R$,\quad $\beta=Q_t=1$}
+\vspace{.5mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\textwidth}
+\centering
+% Reuse panel (a) of the report figure, including all four contour labels.
+\includegraphics[height=5.15cm,trim=0 0 630bp 0,clip]{figures/detectability_map.png}
+\end{column}
+\begin{column}{.51\textwidth}
+\sectionlabel{1\% classification disagreements}
+\vspace{.8mm}
+{\fontsize{8.7}{10}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Model & Different from direct / \StudyPoints\\
+\midrule
+Surface amplitude & \StudySurfaceFlips\\
+Center point & \StudyCenterFlips\\
+Numerical-charge tail & \StudyTailFlips\\
+\bottomrule
+\end{tabular}\par}
+\vspace{1mm}
+\sectionlabel{An example near the 1\% level}
+\smallnote{$\delta\simeq\ExampleDelta$,\quad $\mu\simeq\ExampleMu$}
+\vspace{.8mm}
+{\fontsize{9}{10}\selectfont
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Prediction & 5th force ratio\\
+\midrule
+Numerical-charge tail & $\ExampleTail$\\
+Reference level & $0.01000$\\
+Direct nonlinear gradient & $\ExampleDirect$\\
+\bottomrule
+\end{tabular}\par}
+\end{column}
+\end{columns}
+\vspace{1mm}
+\smallnote{$\delta$: interior/environment density contrast.
+$\mu$: source radius / ambient force range.}
+\smallnote{The 1\% level is illustrative, not an experimental detection limit.
+Apparatus geometry and noise are not modeled.}
+\end{frame}
+\end{document}

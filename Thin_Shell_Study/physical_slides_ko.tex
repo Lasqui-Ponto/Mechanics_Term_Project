@@ -1,0 +1,72 @@
+\begin{frame}{실제 단위와 문헌 결과의 재현}
+ \small
+ \begin{tabular}{ll}\toprule
+ 물리적 입력 & 원천 $R=9.5$ mm, $\rho=2700$ kg\,m$^{-3}$\\
+ 계산 영역 & 원천, 잔류 기체, 강철 벽, 외부 공기\\
+ 수치 방법 & 구대칭 유한체적법, 감쇠 Newton 반복\\\bottomrule
+ \end{tabular}
+ \vspace{.15cm}
+ \[a_5=-\frac{c^2 Q_t}{M_c}\frac{d\phi}{dr},\qquad
+   \lambda_C=\frac{\hbar c}{m_{\rm eff}}\]
+ \centering\small
+ \begin{tabular}{lrr}\toprule
+ 재현 항목 & 문헌 & 독립 계산\\\midrule
+ 원자 가속도 [$10^{-10}$ m\,s$^{-2}$] & 5.0 & \PhysBenchAccel\\
+ 빈 챔버 계수 $\xi$ & 0.55 & \PhysXi\\\bottomrule
+ \end{tabular}
+ \vspace{.2cm}
+ \parbox{.96\textwidth}{\centering\small
+  격자 정밀도 검증: 13개 점, 가속도 최대 변화 \PhysRefinementMax\%}
+ \vfill\scriptsize
+ 문헌 재현 조건: $\Lambda=0.1$ meV, $\beta=10^3$, 원천 10 mm, 챔버 50 mm\\
+ 출처: Elder 등, Phys. Rev. D 94, 044051 (2016), 5.1절
+\end{frame}
+
+\begin{frame}{실험 상한에 근거한 민감도와 근사 오차}
+ \centering\small
+ $a_{95}=5.5\times10^{-6}$ m\,s$^{-2}$, Hamilton 등(2015), 단측 95\% 상한
+ \par\vspace{.08cm}
+ \includegraphics[width=.94\textwidth]{figures_physical/laboratory_projection.png}\par
+ \small
+ $\Lambda=2.4$ meV: 경계 $\beta$ = 비선형 \PhysSphereBetaLimit, 얇은 껍질 \PhysThinBetaLimit\\[3pt]
+ 경계에서의 근사 편향: 보고된 측정 불확실성의 \PhysBoundaryBiasSigma 배
+ \vfill\scriptsize
+ 장치 계수: Elder 등(2016)의 3차원 결과, 독립 대조 계산: 구대칭\\
+ 왼쪽: 신호/실험 상한, 오른쪽: 근사 편향/실험 불확실성, 회색: 근사 조건 미충족
+\end{frame}
+
+\begin{frame}{원자와 bulk 탐침의 차폐 응답}
+ \centering
+ \includegraphics[width=.97\textwidth]{figures_physical/physical_probe_response.png}\par\vspace{.12cm}
+ \small
+ 원자: 비차폐 응답 $Q_t\simeq1$\\[4pt]
+ bulk: 반지름 100 $\mu$m, 밀도 2200 kg\,m$^{-3}$, 근접 위치 $Q_t=\PhysBulkCharge$\\[4pt]
+ 탐침의 크기와 밀도에 따른 가속도 응답의 차이
+ \vfill\scriptsize
+ 계산 조건: $\Lambda=2.4$ meV, $\beta=10^3$, 원천 표면에서 8.8 mm\\
+ 응답 근사: 작은 탐침의 국소 외부장과 얇은 껍질 모형
+\end{frame}
+
+\begin{frame}{지구--달 관측 가능성과 GM의 퇴화}
+ \begin{columns}[T,onlytextwidth]
+ \begin{column}{.61\textwidth}
+  \includegraphics[width=\textwidth]{figures_physical/solar_observability.png}
+ \end{column}
+ \begin{column}{.36\textwidth}
+  \small
+  \[\eta_{EM}\simeq\frac{a_E-a_M}{a_{N,\odot}}\]
+  LLR 불확실성:\\
+  $1.3\times10^{-13}$ (2012)\\[7pt]
+  $\Lambda=2.4$ meV, $\beta=1$:\\
+  $\eta_{EM}=-5.43\times10^{-20}$\\[7pt]
+  \footnotesize 가정: 균일 천체, 공통 은하 평형 장, 선도 차폐 근사
+ \end{column}
+ \end{columns}
+ \vspace{.08cm}
+ \small\centering
+ 공통 역제곱 성분: $GM_{\rm fit}=GM(1+\alpha)$\\[3pt]
+ 식별 정보: 물체별 차등 응답, 작용 범위에 따른 거리 의존성
+ \vfill\scriptsize
+ LLR 자료: Williams 등, Class. Quantum Grav. 29, 184004 (2012)\\
+ 환경 민감도: 가정한 밀도의 0.1배와 10배, 관측 불확실성과의 비교 진단
+\end{frame}

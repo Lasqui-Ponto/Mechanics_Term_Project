@@ -1,37 +1,36 @@
 \documentclass[11pt,a4paper]{article}
 \input{report_preamble.tex}
 \graphicspath{{figures/}}
-\hypersetup{pdftitle={From Scalar Charge to Local Force: Testing Chameleon Thin-Shell Models},pdfauthor={Dongkyu Lee}}
-\title{\bfseries\Large From Scalar Charge to Local Force\\[4pt]
-\large Accuracy, Distance Dependence, and Threshold Decisions\newline in a Spherical Chameleon Field}
+\hypersetup{pdftitle={Chameleon Screening: Approximation Accuracy and Experimental Observability},pdfauthor={Dongkyu Lee}}
+\title{\bfseries\Large Chameleon Screening and Experimental Observability\\[4pt]
+\large Thin-Shell Accuracy, Physical Laboratory Signals,\newline and Conditional Earth--Moon Tests}
 \author{Dongkyu Lee\\\small Department of Physics and Astronomy, Seoul National University\\
 \small Classical Mechanics Term Project: Independent Revised Study}
-\date{19 October 2026}
+\date{28 November 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-A screened source is often replaced by one effective scalar charge when
-predicting a fifth force. This study tests two separate steps: estimating that
-asymptotic charge and using it to predict the force at a finite distance.
-For $V(\phi)=\Lambda^5/\phi$ in the weak conformal-coupling limit, a two-domain
-collocation solver computes \StudyPoints\ nonlinear spherical boundary-value
-problems with $10^2\leq\rho_c/\rho_\infty\leq10^5$ and
-$10^{-3}\leq m_\infty R\leq0.3$. An active-shell Yukawa integral predicts the
-charge within 10\% at \StudyASWithin\% of this grid. A simpler point-factor
-times finite-volume control reaches the same coverage; its median error is
-\StudyPointMedian\%, versus \StudyASMedian\% for the radial integral.
-The additional radial weighting is therefore not established as the cause of
-the improvement. Even the numerical asymptotic charge underpredicts the local
-force at $1.5R$ by as much as \StudyForceNearMax\%; \StudyForceNearFailures\ grid
-points exceed 10\% error. The maximum errors fall to \StudyForceFiveMax\%
-at $5R$ and \StudyForceTenMax\% at $10R$. At the illustrative force-ratio
-threshold $\alpha_\star=\StudyThreshold$, replacing the tail-based reference
-with the direct nonlinear gradient changes \StudyTailFlips\ decisions.
-A refined-domain audit of \StudyAuditPoints\ selected points preserves the
-direct-force decisions. These are numerical validity and decision-boundary
-results for an idealized model, rather than detector sensitivities or new
-experimental exclusions.
+How does an approximation to a screened force affect what an experiment can
+actually constrain? For $V=\Lambda^5/\phi$, we add a dimensional,
+four-region spherical finite-volume calculation to an existing isolated-body
+benchmark. It reproduces a published near-atom acceleration of
+$5.0\times10^{-10}$ m\,s$^{-2}$ to \PhysBenchDifference\% and the empty-chamber
+coefficient 0.55 as \PhysXi. Physical $(\Lambda,\beta)$ maps compare a
+clearly identified published 3D apparatus normalization, independent spherical
+nonlinear fields, and thin-shell estimates with a measured one-sided 95\%
+acceleration limit. At the 2.4 meV benchmark, the spherical thin-shell error
+is \PhysApproxPercent\%; at the nonlinear limit crossing its bias is
+\PhysBoundaryBiasSigma\ times the reported measurement uncertainty.
+Probe charges are estimated from physical size and density, rather than
+assigned constants. A separate leading-screening Earth--Moon diagnostic uses
+a published differential-acceleration uncertainty, and a fitted-$GM$ test
+demonstrates why a universal inverse-square addition can be unidentifiable.
+The retained \StudyPoints-point isolated-body scan separates charge error
+from local-force propagation error. The laboratory extension is a historical,
+model-conditional sensitivity projection; the solar diagnostic is not an
+ephemeris refit. Neither is claimed as a new measurement or a current global
+exclusion region.
 \end{abstract}
 
 \section{Research question and scope}
@@ -47,16 +46,20 @@ The questions here are: (i) how accurately do specified charge models reproduce
 the nonlinear spherical solution, (ii) how much of the improvement comes from
 finite shell volume rather than radial Yukawa weighting, and (iii) how far from
 the source must a probe be before the measured asymptotic charge predicts its
-local force accurately? The last question supplies a direct mechanics
-connection: the acceleration of a small test body is set by the local field
-gradient, not by an asymptotic coefficient alone.
+local force accurately? The new central questions are which of these errors
+matter relative to a real measurement uncertainty, and what physical
+information is needed to convert a field calculation into a constraint.
+An acceleration, an interferometric phase, and an Earth--Moon differential
+response are distinguished rather than compared with a universal 1\% cutoff.
 
 Analytic thin-shell and no-shell matching, including finite interior-mass
 effects, already exists \cite{TamakiTsujikawa}. Real laboratory geometries have
 also been solved numerically \cite{Elder2016,Schlogel2016}. This study makes no
 priority claim for these methods or for Yukawa shell integration. Its limited
-contribution is a reproducible charge-to-local-force error analysis with a
-controlled ablation and an explicit threshold reference. All sources and data
+contribution is a reproducible audit connecting charge accuracy, a physical
+chamber gradient and observation-specific interpretability. We reproduce
+published results before using their measurement normalization, and separate
+new spherical calculations from borrowed 3D predictions. All sources and data
 are available in the
 \href{https://github.com/Lasqui-Ponto/Mechanics_Term_Project/tree/agent/improve-chameleon-project/Thin_Shell_Study}{public study repository}.
 
@@ -227,7 +230,9 @@ classification changes at \StudyAuditForceFlips\ audited points. This supports
 the reported contrasts but is not a convergence certificate for every grid
 point or a continuous parameter-space bound.
 
-\section{Results}
+\input{physical_study_en.tex}
+
+\section{Supporting dimensionless approximation benchmark}
 \subsection{Charge accuracy and what the ablation establishes}
 \begin{figure}[H]\centering
  \includegraphics[width=.94\textwidth]{profiles_and_charge_extraction.png}
@@ -305,7 +310,7 @@ For example, $\qas$ gives \StudyASWithin\% charge coverage but
 error \StudyASLocalMax\%. This change follows the error factorization in
 \cref{eq:factorization}; a favorable charge benchmark alone is insufficient.
 
-\subsection{Threshold decisions use the direct force}
+\subsection{Illustrative 5th force ratio classifications}
 The map now uses \cref{eq:direct} at $1.5R$ as its numerical reference and
 $\alpha_\star=\StudyThreshold$ as an illustrative threshold. The tail computed
 from $\qnum$ disagrees with that reference at \StudyTailFlips\ points. The
@@ -336,22 +341,25 @@ for $\mu\gtrsim1$, other potentials, or different source shapes remains open;
 such extensions require new numerical checks and a broader comparison with
 existing matched solutions.
 
-The model is static, spherical, homogeneous in each region, nonrelativistic,
-$n=1$, and conditional on $D\to0$. A real experiment additionally needs the
-source's dimensional scale, chamber walls, finite test-body response, source
-modulation, detector noise and systematic errors. Existing atom and levitated
-force searches illustrate the importance of those ingredients
-\cite{Hamilton2015,Sabulsky2019,Yin2022}. This isolated-sphere map supplies no
-new physical $(\Lambda,M_c)$ exclusion and does not reassess those experiments.
-For an actual forecast the relevant quantity is a predicted differential
-signal divided by its uncertainty, not an arbitrary force-ratio cut.
+The supporting isolated-sphere map alone supplies no experimental constraint.
+The new dimensional analysis in \cref{sec:physical} adds actual scales,
+walls, an uncertainty reference and response diagnostics, while retaining
+explicit distinctions between a spherical surrogate, a published 3D
+normalization and the real modulated measurement. A fully independent
+cylindrical near/far calculation and a multi-body solar-system fit remain
+outside the conclusions of this version.
 
 From the repository root, run:
 \begin{verbatim}
-python -m Thin_Shell_Study.run_study --workers 4 --force
+python -m Thin_Shell_Study.run_physical_study
 python -m unittest discover -v
 \end{verbatim}
-The first command generates both languages' figures, scan and local-force CSVs,
+The first command regenerates the new physical products only; it does not
+rerun the original 725 solves. To reproduce that separate supporting scan use:
+\begin{verbatim}
+python -m Thin_Shell_Study.run_study --workers 4 --force
+\end{verbatim}
+That original command generates both languages' figures, scan and local-force CSVs,
 distance and threshold-sensitivity tables, refined audits, JSON metrics, and
 the numeric TeX inputs used by both reports and decks. Cached data carry a
 schema and numerical-model/settings fingerprint; a charge-only or stale cache
@@ -366,9 +374,14 @@ matches the active-shell integral's charge coverage, limiting the causal claim
 for radial weighting. The direct-gradient comparison exposes a
 \StudyForceNearMax\% worst tail-force error at $1.5R$, decreasing to
 \StudyForceFiveMax\% at $5R$ and \StudyForceTenMax\% at $10R$ on this grid.
-Using that local force changes \StudyTailFlips\ decisions at the selected
-threshold. These results provide a concrete way to control the approximation
-used between a screened source and a classical-mechanics observable.
+The new physical extension independently reproduces published spherical
+benchmarks, replaces an arbitrary detection threshold with an explicitly
+sourced experimental upper limit, and evaluates approximation bias against
+the reported uncertainty. It also shows why a low solar differential signal
+and a fitted-$GM$ degeneracy are different reasons for an interaction to evade
+a specified observation. The contribution is this controlled connection and
+its reproducibility, not a newly detected force, a new numerical method, or
+a globally valid exclusion curve.
 
 \clearpage
 \input{study_references.tex}

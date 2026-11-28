@@ -1,0 +1,279 @@
+\section{Dimensional experiment-referenced analysis}
+\label{sec:physical}
+The force-ratio map in the supporting study is not a detector sensitivity.
+We now distinguish three products: an idealized approximation benchmark,
+a historical apparatus-referenced laboratory projection, and a conditional
+Earth--Moon observability diagnostic. Only the second uses a published
+one-sided acceleration limit. Neither blue pixels nor a small predicted force
+establish that a theory is globally allowed or experimentally untestable.
+
+\subsection{Units and physical inputs}
+We keep $n=1$, universal matter coupling, and $\phi/M_c\ll1$. With $\rho$ in
+kg\,m$^{-3}$, $\phi$ and $M_c$ in eV, and $r$ in metres, the conversions are
+\begin{align}
+ \hbar c&=1.9732698\times10^{-7}\ {\rm eV\,m},&
+ \mpl&=2.4353235\times10^{27}\ {\rm eV},\\
+ \rho_{\rm nat}&=\frac{\rho c^2}{1\ {\rm eV\ in\ J}}(\hbar c)^3
+ =4.3101305\times10^{15}\rho\ {\rm eV}^4, &
+ a_5&=-\frac{c^2 Q_t}{M_c}\frac{d\phi}{dr}.
+ \label{eq:si}
+\end{align}
+The $c^2$ in the last expression is essential. A unit test independently
+checks that an unscreened point source gives $|a_5|/a_N=2\beta^2$.
+In SI, $\lambda_C=\hbar c/m_{\rm eff}$ when the mass is quoted in eV.
+Choosing $\Lambda=2.4$ meV is a literature benchmark, not a demonstration of
+cosmic acceleration: an additive constant in $V$ changes cosmology but not
+these static force equations.
+
+\begin{table}[H]\centering\small
+\caption{Laboratory inputs from Elder et al., Table 1 and Fig. 5
+\cite{Elder2016}; measurement protocol and upper limit from Hamilton et al.
+\cite{Hamilton2015}. Air padding is a numerical domain choice.}
+\begin{tabular}{lll}\toprule
+Quantity & Adopted value & Role\\\midrule
+Al source radius / density & 9.5 mm / 2700 kg\,m$^{-3}$ & Physical source\\
+Chamber inner radius & 61 mm & Spherical surrogate of a cylinder\\
+Steel thickness / density & 20 mm / 7000 kg\,m$^{-3}$ & Explicit wall region\\
+Residual-gas density & $6.6\times10^{-14}$ kg\,m$^{-3}$ & Not zero by assumption\\
+Exterior air / padding & 1 kg\,m$^{-3}$ / 20 mm & Outer environment\\
+Atom--surface distance & 8.8 mm & Effective near position\\
+Published attractive $a_{95}$ & $5.5\times10^{-6}$ m\,s$^{-2}$ & One-sided 95\% upper limit\\
+Reported total uncertainty $u_{2015}$ & $3.7\times10^{-6}$ m\,s$^{-2}$ & Bias comparison scale\\\bottomrule
+\end{tabular}
+\end{table}
+All inputs, source locators, and explicit numerical choices are stored in
+\nolinkurl{physical_inputs.json}. The actual apparatus is a finite cylinder
+with an offset, bored sphere. Our independent field solve is spherical; it is
+not relabeled as a full apparatus simulation.
+
+\subsection{A new conservative solver and independent reproduction}
+Let $\ell$ be the chamber radius,
+$\phi_0=[\Lambda^5(\ell/\hbar c)^2]^{1/3}$, $x=r/\ell$, and $u=\phi/\phi_0$.
+The dimensional inputs give the equation
+\begin{equation}
+ u''+2u'/x=\eta(x)-u^{-2},\qquad
+ \eta=\frac{\rho_{\rm nat}(\ell/\hbar c)^2}{M_c\phi_0}.
+\end{equation}
+We integrate $-(x^2u')'+x^2(\eta-u^{-2})=0$ over spherical control volumes.
+Density interfaces are mesh faces. Geometrically graded cells resolve the
+short material Compton lengths on both sides of interfaces. Regularity sets
+the central flux to zero; the outer boundary is fixed to the air equilibrium.
+A tridiagonal Newton solve with positivity damping determines all cell-centre
+values. No internal boundary imposes $\phi=\phi_{\min}$, and no source charge
+or shell thickness is supplied. The original collocation solver remains a
+separate implementation for the isolated-sphere benchmark.
+
+At $\Lambda=0.1$ meV, $\beta=10^3$, source radius 10 mm and chamber radius
+50 mm, Elder et al., Sec. 5.1 reports a spherical near-atom acceleration of
+$5.0\times10^{-10}$ m\,s$^{-2}$. We obtain
+$\PhysBenchAccel\times10^{-10}$ m\,s$^{-2}$, a \PhysBenchDifference\%
+difference from that rounded published value, without calibration.
+The empty-chamber coefficient is $\xi=\PhysXi$ versus the reported 0.55.
+These are reproduction tests, not new measurements.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_physical/physical_validation.png}
+\caption{Independent reproduction and mesh refinement of the dimensional
+solver. The 13-point audit doubles the nominal 480 cells per region; its
+maximum near-atom force change is \PhysRefinementMax\%. The Newton residual
+is a solve diagnostic, not an estimate of this discretization error.}
+\end{figure}
+
+\subsection{What signal is compared with the experiment?}
+An atom interferometer measures a phase, approximately
+$\Delta\varphi=k_{\rm eff}aT^2$ for constant acceleration. Hamilton's experiment
+compares near/far source configurations and reverses the Raman wavevector;
+the quoted effective near distance is flight-averaged. The far position is
+\emph{sideways}, not a radial point closer to the chamber wall.
+Consequently, subtracting our spherical accelerations at radii corresponding
+to 8.8 mm and 30 mm surface separation would not reproduce the measured
+observable. We do not make that substitution.
+
+Instead we reproduce the published conversion from effective near-source
+acceleration to a bound using Elder et al., Eq. (19):
+\begin{equation}
+ a_{\rm lit}(2.4\ {\rm meV},\beta)
+ =1.2\times10^{-10}\beta\ {\rm m\,s^{-2}}.
+ \label{eq:publishedlab}
+\end{equation}
+This coefficient comes from their 3D apparatus calculation; it is not our
+independent numerical result. In the screened-boundary, negligible-gas limit,
+rescaling the vacuum equation gives $\phi\propto\Lambda^{5/3}$ at fixed
+geometry, and hence the conditional extension
+\begin{equation}
+ a_{\rm lit}(\Lambda,\beta)
+ =1.2\times10^{-10}\beta
+ \left(\frac{\Lambda}{2.4\ {\rm meV}}\right)^{5/3}\!{\rm m\,s^{-2}},
+ \quad S_{95}=a_{\rm lit}/a_{95}.
+ \label{eq:physicalprojection}
+\end{equation}
+The $S_{95}=1$ boundary uses an actual published confidence limit, not a chosen
+fraction of Newtonian gravity. We preserve that limit directly, rather than
+reconstructing a likelihood from rounded central values. $S_{95}>1$ denotes
+incompatibility with this historical limit \emph{conditional on the prediction
+model}; $S_{95}<1$ means only that this benchmark does not exclude the point.
+It is not the current combined allowed parameter space. Later searches
+\cite{Sabulsky2019,Yin2022} use different apparatus and cannot be represented
+by reusing this normalization with a smaller uncertainty.
+For perspective, the source's Newtonian acceleration at the near position is
+only $\PhysNewtonAccel\times10^{-9}$ m\,s$^{-2}$. This historical experiment's
+upper limit corresponds to $\alpha_{95}\simeq\PhysAlphaUpper$ relative to
+\emph{that source}, not to Earth's $g$. It plainly cannot be replaced by a
+universal $\alpha=0.01$ detection criterion.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_physical/laboratory_projection.png}
+\caption{Experiment-referenced projections over \PhysLabPoints\ physical
+parameter points. (a) Color: published-3D normalization with vacuum scaling;
+black: $S_{95}=1$; gold/purple: our spherical nonlinear/thin-shell crossings
+of the same published acceleration limit. These curves separate geometry
+transfer from within-sphere approximation error. (b) Thin-shell bias divided
+by the reported total experimental uncertainty; cyan denotes unity.
+Gray means approximation conditions were not accepted, not ``allowed.''}
+\end{figure}
+
+The scaling checks require dense-material equilibrium fields below 1\% of
+the empty central field, gas/potential source ratio below 1\%, an atom
+unscreening diagnostic above 10, and $\max\phi/M_c<10^{-3}$. These are explicit
+approximation diagnostics, not detection thresholds or a proof of 1\% total
+error. They accept \PhysLabValidPoints\ points. Within that set, the
+normalized spherical calculations depart from the $\Lambda^{5/3}\beta$
+scaling by at most \PhysScalingMax\% on this grid. This checks scaling \emph{within the
+spherical model}; it cannot certify the transfer of a 3D geometry factor.
+
+\subsection{Does the approximation matter at the experimental scale?}
+At $\Lambda=2.4$ meV, $\beta=10^3$, the spherical nonlinear and thin-shell
+accelerations are respectively $\PhysSphereCoeff\times10^{-7}$ and
+$\PhysThinCoeff\times10^{-7}$ m\,s$^{-2}$. The thin-shell error is
+\PhysApproxPercent\%. The published apparatus prediction is
+$1.2\times10^{-7}$ m\,s$^{-2}$: the independent spherical result is about
+11\% larger. Geometry and the thin-shell approximation are different errors.
+
+\begin{table}[H]\centering\small
+\caption{Crossings of the same measured upper limit at $\Lambda=2.4$ meV.
+Only the first row uses the published apparatus normalization. The other rows
+are conditional spherical projections, not revised experimental exclusions.}
+\begin{tabular}{lr}\toprule
+Prediction & $\beta$ at $a=a_{95}$\\\midrule
+Published 3D Eq. (19) & \PhysPublishedBetaLimit\\
+Independent spherical nonlinear solve & \PhysSphereBetaLimit\\
+Spherical long-range thin-shell estimate & \PhysThinBetaLimit\\\bottomrule
+\end{tabular}
+\end{table}
+The published coefficient gives $M_c/\mpl=2.18\times10^{-5}$, consistent at
+the precision of its rounded coefficient with the reported
+$2.3\times10^{-5}$. At the spherical nonlinear crossing, the thin-shell bias
+is \PhysBoundaryBiasSigma\ times $u_{2015}$. Thus the approximation moves the
+inferred boundary but does not create a statistically compelling detection.
+There are \PhysPhysicalFlips\ different above/below-limit classifications
+on the checked grid. These are grid counts, not probabilities, and are not
+evidence that those specific physical models are experimentally misclassified
+by the full apparatus analysis.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_physical/dimensional_profiles.png}
+\caption{SI-calibrated field and acceleration at the fiducial laboratory point.
+Farther from the source, attraction toward the wall can reverse the signed
+radial acceleration. A point-source formula cannot describe that region.}
+\end{figure}
+
+\subsection{Atoms versus finite bulk probes}
+For a uniform small probe the leading response estimate is
+\begin{equation}
+ Q_t=\min\!\left[1,
+ \frac{\max(\phi_{\rm env}-\phi_{\min,t},0)}
+ {2\beta\mpl\Phi_{N,t}}\right],\qquad
+ \Phi_{N,t}=\frac{GM_t}{R_t c^2}.
+ \label{eq:probephysical}
+\end{equation}
+Unlike the earlier schematic, the response is calculated from physical size,
+density and local field. For an explicitly chosen 100 $\mu$m, 2200 kg\,m$^{-3}$
+probe, $Q_t=\PhysBulkCharge$ at the near position. A classical Cs-nucleus
+diagnostic (radius 6 fm, mass $2.20695\times10^{-25}$ kg) gives an unclipped
+value approximately $6.87\times10^5$, supporting the unscreened-atom
+assumption here. This diagnostic is not a quantum atom calculation.
+Atomic acceleration is not enhanced simply because a denominator contains a
+small inertial mass; the key distinction is the screening response.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_physical/physical_probe_response.png}
+\caption{Physically specified probe responses, not assigned $Q_t$ constants.
+The bulk curve uses a local external-field/thin-shell estimate, not a resolved
+two-body solution. Its radius/surface-gap ratio is about 0.011; small size
+motivates, but does not prove the accuracy of, neglecting its backreaction.}
+\end{figure}
+
+\section{Earth and solar-system observability}
+\subsection{A different measured quantity}
+For the Earth and Moon falling toward the Sun, the relevant leading
+differential observable is
+\begin{equation}
+ \eta_{EM}\simeq\frac{a_E-a_M}{a_{N,\odot}}
+ =2\beta^2 Q_\odot(Q_E-Q_M)(1+m_{\rm env}d)e^{-m_{\rm env}d},
+ \quad d=1\ {\rm au}.
+ \label{eq:llrphysical}
+\end{equation}
+Here $m_{\rm env}d$ is evaluated in consistent natural units. This is not
+the local 5th force ratio $\alpha$ and not the Nordtvedt parameter.
+We use uniform spheres with adopted physical radii and JPL gravitational
+parameters \cite{JPL,IAU2015}, the leading response in
+\cref{eq:probephysical}, and a common background at the minimum for
+$\rho_{\rm env}=10^{-21}$ kg\,m$^{-3}$, the conventional Galactic density in
+\cite{KhouryPRD}. This is an explicit environmental model, not a measured
+local scalar field. The Sun, atmosphere, solar wind and Galactic halo are not
+solved together.
+
+Williams et al. report the corrected Earth--Moon gravitational/inertial mass
+ratio difference $(-0.8\pm1.3)\times10^{-13}$ \cite{Williams2012}.
+We use the quoted $1.3\times10^{-13}$ uncertainty as a comparison scale,
+without assigning a new confidence level or treating it as an upper bound
+on all fifth forces. At $\Lambda=2.4$ meV and $\beta=1$, our conditional
+prediction is $\eta_{EM}=-5.43\times10^{-20}$, about
+$4.18\times10^{-7}$ of that scale. This particular approximation therefore
+predicts no resolvable differential signal in that benchmark; it does not
+show that chameleon gravity is untestable.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.83\textwidth]{figures_physical/solar_observability.png}
+\caption{Conditional LLR observability diagnostic, not a new exclusion map.
+Gray fails the chosen long-range/screened approximation checks
+($m_{\rm env}d<0.1$, all unclipped body charges $<0.1$,
+$\phi_{\rm env}/M_c<10^{-3}$). Other curves change the assumed environment
+density by factors 0.1 and 10; these are model choices, not confidence bands.
+No lunar ephemeris or multi-body field is refitted.}
+\end{figure}
+The Earth/environment density contrast here is approximately
+$5.5\times10^{24}$, far outside the supporting $10^2$--$10^5$ grid. We do
+not extrapolate that grid's numerical accuracy certificate to solar bodies.
+The solar result is correspondingly labeled a leading-approximation diagnostic.
+
+\subsection{A nonzero force need not be identifiable}
+If every observed body has the same response and the extra force is exactly
+inverse-square over the measured range,
+$a=-GM(1+\alpha)/r^2$, orbital data alone constrain $GM_{\rm fit}=GM(1+\alpha)$.
+Increasing precision alone cannot separate these parameters. We explicitly
+project a synthetic extra acceleration onto a fitted $r^{-2}$ template;
+the universal component vanishes to floating-point precision. A finite-range
+example leaves a distance-dependent residual. This is an algebraic
+identifiability check, not a forecast with invented orbital noise.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.86\textwidth]{figures_physical/gm_degeneracy.png}
+\caption{Residual after fitting $GM$. The demonstration uses an arbitrarily
+chosen 1\% amplitude solely to display degeneracy, not as a detection
+criterion. Differential responses, a finite force range, or independent
+information are needed to distinguish the extra interaction.}
+\end{figure}
+
+\subsection{What is established, and what remains unmeasured?}
+The dimensional solver reproduces two published spherical benchmarks,
+predicts absolute fields and accelerations, and quantifies approximation bias
+on an experimental uncertainty scale. The laboratory map is anchored to a
+published measurement and explicitly separates our spherical calculation
+from the literature's apparatus calculation. The solar calculation identifies
+a conditional weak-signal regime and an exact orbital degeneracy.
+We do not claim a new experimental detection, a current global allowed
+region, a complete cylindrical near/far simulation, a numerically resolved
+bulk two-body force, or a solar-system ephemeris analysis. These limitations
+restrict the strength of the conclusions; they do not replace the completed
+physical calculations above.

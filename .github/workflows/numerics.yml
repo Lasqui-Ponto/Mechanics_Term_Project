@@ -3,9 +3,9 @@ name: Numerical verification
 on:
   push:
     branches: [main]
-    paths: ['**.py', 'requirements.txt', '.github/workflows/numerics.yml']
+    paths: ['**.py', 'requirements.txt', 'Thin_Shell_Study/physical_inputs.json', 'Thin_Shell_Study/results/physical/**', '.github/workflows/numerics.yml']
   pull_request:
-    paths: ['**.py', 'requirements.txt', '.github/workflows/numerics.yml']
+    paths: ['**.py', 'requirements.txt', 'Thin_Shell_Study/physical_inputs.json', 'Thin_Shell_Study/results/physical/**', '.github/workflows/numerics.yml']
 
 permissions:
   contents: read

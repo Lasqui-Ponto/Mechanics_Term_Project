@@ -7,35 +7,33 @@
 \crefname{equation}{식}{식}\Crefname{equation}{식}{식}
 \crefname{figure}{그림}{그림}\Crefname{figure}{그림}{그림}
 \crefname{table}{표}{표}\Crefname{table}{표}{표}
-\hypersetup{pdftitle={스칼라 전하에서 국소 힘으로: 카멜레온 얇은 껍질 근사의 검증},pdfauthor={이동규}}
-\title{\bfseries\Large 스칼라 전하에서 국소 힘으로\\[4pt]
-\large 구대칭 카멜레온 장에서 근사 정확도,\newline 거리 의존성, 임계값 판정의 검증}
+\hypersetup{pdftitle={카멜레온 차폐의 근사 정확도와 실험적 관측 가능성},pdfauthor={이동규}}
+\title{\bfseries\Large 카멜레온 차폐의 근사 정확도와 관측 가능성\\[4pt]
+\large 실제 단위의 실험실 신호와\newline 조건부 지구--달 검증으로의 연결}
 \author{이동규\\\small 서울대학교 물리천문학부\\\small 고전역학 학기말 프로젝트: 독립 개정 연구}
-\date{2026년 10월 19일}
+\date{2026년 11월 28일}
 
 \begin{document}
 \renewcommand{\abstractname}{초록}\renewcommand{\figurename}{그림}
 \renewcommand{\tablename}{표}\renewcommand{\refname}{참고문헌}
 \maketitle
 \begin{abstract}
-차폐된 원천이 만드는 제5힘을 예측할 때 원천 전체를 하나의 유효 스칼라 전하로
-대체하곤 한다. 본 연구는 이 과정의 두 단계를 구분하여 검증한다. 첫째는 점근
-전하의 추정이며, 둘째는 그 전하로 유한한 거리의 힘을 예측하는 것이다.
-$V(\phi)=\Lambda^5/\phi$와 약한 등각 결합 극한에서 두 영역 콜로케이션 방법으로
-$10^2\leq\rho_c/\rho_\infty\leq10^5$, $10^{-3}\leq m_\infty R\leq0.3$의
-\StudyPoints 개 비선형 구대칭 경계값 문제를 풀었다. 활성 껍질 유카와 적분은
-이 격자의 \StudyASWithin\%에서 전하를 10\% 이내로 예측한다. 그러나 점원천
-인자와 유한 껍질 부피만 결합한 간단한 대조군도 같은 비율을 달성하며, 오차
-중앙값은 \StudyPointMedian\%로 방사형 적분의 \StudyASMedian\%보다 조금 작다.
-따라서 성능 향상을 추가적인 반지름 가중치의 효과로 확정할 수 없다. 수치적으로
-정확한 점근 전하를 넣어도 $1.5R$의 국소 힘은 최대 \StudyForceNearMax\%까지
-과소평가되며, \StudyForceNearFailures 개 점에서 오차가 10\%를 넘는다. 최대 오차는
-$5R$에서 \StudyForceFiveMax\%, $10R$에서 \StudyForceTenMax\%로 감소한다.
-예시적인 힘비 임계값 $\alpha_\star=\StudyThreshold$에서 기준값을 점근 꼬리로부터
-비선형 수치 기울기로 바꾸면 \StudyTailFlips 개 판정이 달라진다. 선택한
-\StudyAuditPoints 개 점의 계산 영역 및 해상도를 높여도 직접 힘의 판정은 유지된다.
-이는 이상화한 모형에서 근사와 판정 경계의 유효성을 검증한 결과이며, 장치의
-민감도나 새로운 실험 배제 결과를 제시하는 연구는 아니다.
+차폐된 힘을 근사하는 오차는 실제 실험이 알아낼 수 있는 범위에 얼마나 영향을
+주는가? 이 질문을 위해 $V=\Lambda^5/\phi$의 기존 고립 구 연구에 실제 단위를
+갖는 네 영역 유한체적 계산을 추가한다. 새 해법은 문헌의 원자 가속도
+$5.0\times10^{-10}$ m\,s$^{-2}$를 \PhysBenchDifference\% 차이로 재현하고,
+빈 챔버의 장 계수 0.55를 \PhysXi 로 얻는다. 물리적 $(\Lambda,\beta)$ 지도는
+출처를 명시한 문헌의 3차원 장치 예측, 독립적인 구대칭 비선형 해, 얇은 껍질
+근사를 실제 단측 95\% 가속도 상한과 비교한다. 2.4 meV 기준점의 구대칭
+얇은 껍질 오차는 \PhysApproxPercent\%이며, 비선형 예측이 상한을 지나는
+점의 편향은 보고된 측정 불확실성의 \PhysBoundaryBiasSigma 배이다.
+원자와 bulk 탐침의 응답은 임의 상수 대신 크기와 밀도에서 추정한다.
+별도의 지구--달 분석은 발표된 차등가속도 불확실성을 사용하고, $GM$ 적합
+검사는 공통 역제곱 힘이 궤도만으로 구별되지 않는 경우를 보인다.
+기존 \StudyPoints 개 고립 구 계산은 전하 오차와 국소 힘 전파 오차를 분리하는
+보조 검증으로 유지한다. 실험실 지도는 과거 장치에 근거한 조건부 민감도
+분석이고 태양계 계산은 궤도력 재적합이 아니다. 새로운 측정이나 현재의 전역
+배제 영역을 얻었다고 주장하지 않는다.
 \end{abstract}
 
 \section{연구 질문과 범위}
@@ -51,12 +49,16 @@ $5R$에서 \StudyForceFiveMax\%, $10R$에서 \StudyForceTenMax\%로 감소한다
 기여하는가? 그리고 점근 전하가 국소 힘을 정확히 예측하려면 탐침이 원천에서
 얼마나 떨어져야 하는가? 마지막 질문은 고전역학의 관측량과 직접 연결된다.
 작은 시험 물체의 가속도를 결정하는 것은 국소 장의 기울기이기 때문이다.
+이번 개정의 중심 질문은 그 오차가 실제 측정의 불확실성에 비해 중요한지,
+장 계산을 물리적 제약으로 바꾸려면 무엇이 더 필요한지이다. 가속도, 간섭계
+위상, 지구--달 차등 응답을 구분하며 공통된 1\% 기준으로 판단하지 않는다.
 
 유한한 내부 질량 효과를 포함하는 얇은 껍질 및 껍질 없음 정합해는 이미 연구되었고
 \cite{TamakiTsujikawa}, 실제 실험실 기하에 대한 수치 계산도 존재한다
 \cite{Elder2016,Schlogel2016}. 본 연구는 그 방법이나 유카와 껍질 적분의 문헌상
-최초성을 주장하지 않는다. 제한된 기여는 대조군을 갖춘 전하--국소 힘 오차 분석과,
-수치적 기준값을 명확히 한 임계값 판정의 재현 가능한 검증이다. 코드와 데이터는
+최초성을 주장하지 않는다. 기여는 전하 정확도, 실제 챔버의 장 기울기, 관측별
+식별 가능성을 연결하는 재현 가능한 검증이다. 문헌 결과를 먼저 재현하고,
+독립적으로 구한 구대칭 해와 문헌에서 가져온 3차원 예측을 구분한다. 코드와 데이터는
 \href{https://github.com/Lasqui-Ponto/Mechanics_Term_Project/tree/agent/improve-chameleon-project/Thin_Shell_Study}{공개 GitHub 저장소}에 있다.
 
 \section{물리 모형과 정규화}
@@ -219,7 +221,9 @@ SciPy의 4차 콜로케이션 알고리즘으로 초록의 범위에 놓인 $25\
 차이를 뒷받침하지만 전체 격자 각각의 수렴 증명이나 연속 매개변수 영역의 오차
 한계는 아니다.
 
-\section{결과}
+\input{physical_study_ko.tex}
+
+\section{보조 연구: 무차원 근사 정확도 검증}
 \subsection{전하 정확도와 대조군이 보여 주는 것}
 \begin{figure}[H]\centering
  \includegraphics[width=.94\textwidth]{profiles_and_charge_extraction.png}
@@ -293,7 +297,7 @@ $\eps(m_cR)^2=2(\sqrt\delta-1)$이므로 $\eps<0.1$이면 $m_cR>10$ 조건도
 이는 식 \eqref{eq:factorization}의 오차 분해와 일치하며, 전하에 대한 좋은
 벤치마크만으로 국소 힘의 정확도를 보장할 수 없음을 보여 준다.
 
-\subsection{직접 힘을 기준으로 한 임계값 판정}
+\subsection{예시적인 5th force ratio 분류}
 지도는 $1.5R$에서 식 \eqref{eq:direct}를 수치적 기준값으로 사용하고,
 $\alpha_\star=\StudyThreshold$를 예시 임계값으로 택한다. $\qnum$을 넣은 꼬리
 공식은 직접 힘과 \StudyTailFlips 개 점에서 판정이 다르다. 표면 진폭 가설과
@@ -322,21 +326,23 @@ $\StudyCenterShift$ dex이다. 이는 로그 격자 보간값이며 연속 경�
 퍼텐셜과 원천 형상에서 이 관계가 달라지는지는 열린 문제이며, 추가 수치 검증과
 기존 정합해에 대한 더 넓은 비교가 필요하다.
 
-모형은 정적이고 구대칭이며, 각 영역의 밀도가 균일하고, 비상대론적이다.
-$n=1$, $D\to0$에 조건부로 성립한다. 실제 실험에는 원천의 물리적 크기,
-챔버 벽, 유한한 시험 물체의 반응, 원천 변조, 검출기 잡음과 계통 오차가 추가로
-필요하다. 기존 원자 간섭계와 부유형 힘 센서 실험은 이러한 요소의 중요성을
-보여 준다 \cite{Hamilton2015,Sabulsky2019,Yin2022}. 이 고립된 구 모형은 새로운
-물리적 $(\Lambda,M_c)$ 배제 영역을 제시하거나 해당 실험들을 재평가하지 않는다.
-실제 실험 예측에는 임의의 힘비 절단값 대신 예측한 차등 신호와 그 불확실성의
-비를 사용해야 한다.
+고립 구 지도만으로 실험 제약을 얻지는 못한다. 식 \eqref{eq:si} 이후의 새
+물리적 분석은 실제 크기와 밀도, 벽, 실험 불확실성, 탐침 응답 진단을 추가한다.
+다만 구대칭 대체 모형, 문헌의 3차원 장치 정규화, 실제 원천 변조 측정은
+동일하지 않다. 원통형 장치의 near/far 전체 계산과 다체 태양계 궤도 적합은
+이번 버전의 결론에 포함되지 않는다.
 
 저장소 루트에서 다음을 실행한다.
 \begin{verbatim}
-python -m Thin_Shell_Study.run_study --workers 4 --force
+python -m Thin_Shell_Study.run_physical_study
 python -m unittest discover -v
 \end{verbatim}
-첫 명령은 두 언어의 그림, 전하·국소 힘 CSV, 거리 및 임계값 민감도 표, 정밀
+첫 명령은 새 물리적 분석만 재계산하며 기존 725개 고립 구 문제를 다시 풀지
+않는다. 보조 연구 전체를 재현할 때에만 다음을 실행한다.
+\begin{verbatim}
+python -m Thin_Shell_Study.run_study --workers 4 --force
+\end{verbatim}
+기존 명령은 두 언어의 그림, 전하·국소 힘 CSV, 거리 및 임계값 민감도 표, 정밀
 검증, JSON 지표, 두 보고서와 발표자료가 공유하는 수치 TeX 입력을 생성한다.
 캐시에는 스키마와 수치 모형·설정의 해시를 저장하며, 전하만 있거나 코드·설정이
 다른 캐시는 다시 계산한다. JSON에는 패키지 버전, 해시와 실행 시점의 Git
@@ -344,14 +350,11 @@ python -m unittest discover -v
 읽으며 독립적인 수치 기본값을 두지 않는다.
 
 \section{결론}
-수치적 전하 벤치마크는 재현되지만, 그것만으로 원천 가까이의 힘 벤치마크까지
-성립하지는 않는다. 점원천 인자와 유한 부피를 결합한 대조군은 활성 껍질 적분과
-같은 전하 목표 달성 비율을 보이므로, 반지름 가중치의 인과적 역할에 대한 주장을
-제한해야 한다. 직접 기울기와 비교하면 점근 꼬리 힘의 최대 오차는 $1.5R$에서
-\StudyForceNearMax\%이며, 이 격자의 $5R$와 $10R$에서는 각각
-\StudyForceFiveMax\%, \StudyForceTenMax\%로 감소한다. 국소 힘을 기준으로
-삼으면 선택한 임계값에서 \StudyTailFlips 개 판정이 바뀐다. 이는 차폐된 원천과
-고전역학 관측량 사이에 사용하는 근사의 정확도를 구체적으로 검증하는 방법을 제공한다.
+고립 구 검증은 전하의 정확도가 근거리 힘의 정확도를 보증하지 않음을 보여준다.
+새 물리적 분석은 문헌의 구대칭 결과를 독립 재현하고, 실제 실험 상한과 근사
+편향을 비교한다. 태양계에서는 차등 신호가 작아서 구별하기 어려운 경우와
+$GM$ 적합에 흡수되는 퇴화를 구분한다. 기여는 이 연결의 정량화와 재현
+가능성이다. 새 힘의 검출, 새 수치해법, 보편적인 배제곡선을 주장하지 않는다.
 
 \clearpage
 \input{study_references.tex}

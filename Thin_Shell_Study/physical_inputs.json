@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "model": "n=1, V=Lambda^5/phi, A=1+phi/Mc; universal matter coupling",
+  "lab": {
+    "source_radius_m": 0.0095,
+    "chamber_radius_m": 0.061,
+    "wall_thickness_m": 0.02,
+    "air_padding_m": 0.02,
+    "source_density_kg_m3": 2700.0,
+    "vacuum_density_kg_m3": 6.6e-14,
+    "wall_density_kg_m3": 7000.0,
+    "air_density_kg_m3": 1.0,
+    "near_surface_m": 0.0088,
+    "far_surface_m": 0.03
+  },
+  "measurement": {
+    "historical_benchmark_year": 2015,
+    "attractive_acceleration_upper_95_m_s2": 5.5e-6,
+    "reported_acceleration_m_s2": -0.7e-6,
+    "reported_total_uncertainty_m_s2": 3.7e-6,
+    "pulse_separation_s": 0.0155,
+    "raman_wavelength_m": 8.52e-7,
+    "convention": "Use published one-sided 95% upper limit directly; do not reconstruct its likelihood from rounded numbers. Near-source effective acceleration follows Elder2016 Eq19. Far source is moved sideways, not radially toward a wall."
+  },
+  "elder2016": {
+    "lambda_ev": 0.0024,
+    "acceleration_per_beta_m_s2": 1.2e-10,
+    "published_mc_over_mpl_limit_rounded": 2.3e-5,
+    "benchmark_lambda_ev": 0.0001,
+    "benchmark_beta": 1000.0,
+    "benchmark_source_radius_m": 0.01,
+    "benchmark_chamber_radius_m": 0.05,
+    "benchmark_acceleration_m_s2": 5.0e-10,
+    "empty_chamber_xi": 0.55,
+    "note": "Eq19 coefficient is a published 3D apparatus prediction, not our independent 3D calculation. Lambda^(5/3) extrapolation is conditional on screened boundaries, negligible gas source and unscreened atoms."
+  },
+  "probes": {
+    "cs_nuclear_radius_m": 6.0e-15,
+    "cs_mass_kg": 2.20695e-25,
+    "bulk_radius_m": 1.0e-4,
+    "bulk_density_kg_m3": 2200.0,
+    "note": "Cs nucleus is a conservative classical self-screening diagnostic, not an atom wavepacket simulation. Bulk is an explicitly chosen silica-like hypothetical probe; Q is calculated, not assigned."
+  },
+  "solar": {
+    "environment_density_kg_m3": 1.0e-21,
+    "environment_density_factors": [0.1, 1.0, 10.0],
+    "au_m": 149597870700.0,
+    "sun_radius_m": 695700000.0,
+    "sun_gm_m3_s2": 1.3271244004127942e20,
+    "earth_radius_m": 6371000.0,
+    "earth_gm_m3_s2": 3.98600435507e14,
+    "moon_radius_m": 1737400.0,
+    "moon_gm_m3_s2": 4.902800118e12,
+    "llr_reference_year": 2012,
+    "llr_mean": -8.0e-14,
+    "llr_quoted_uncertainty": 1.3e-13,
+    "note": "LLR comparison uses the published uncertainty as a scale only, not a new confidence limit. Uniform bodies, common homogeneous Galactic equilibrium field; no atmosphere, solar wind, Galactic halo boundary solve or ephemeris refit. Density factors are a model-sensitivity study, not measured confidence bounds."
+  },
+  "sources": [
+    {"key": "Hamilton2015", "url": "https://doi.org/10.1126/science.aaa8883", "locators": "apparatus figure, near/far measurement, published one-sided upper limit; final Science version", "role": "measurement and protocol"},
+    {"key": "Elder2016", "url": "https://arxiv.org/html/1603.06587v1", "locators": "Eq18, Eq19, Table1, Fig5, Sec5.1 and Sec6", "role": "densities, dimensions, independent numerical benchmarks and published 3D normalization"},
+    {"key": "KhouryPRD", "url": "https://arxiv.org/abs/astro-ph/0309411", "locators": "spherical thin-shell response and homogeneous Galactic density convention", "role": "conditional solar screening approximation"},
+    {"key": "Williams2012", "url": "https://arxiv.org/html/1203.2150v1", "locators": "Eq1, Sec4 after Table2", "role": "Earth-Moon differential solar acceleration and quoted uncertainty"},
+    {"key": "JPL", "url": "https://ssd.jpl.nasa.gov/astro_par.html", "locators": "rounded reference gravitational parameters", "role": "solar-system physical scales; adopted values are fixed, not a live ephemeris"},
+    {"key": "IAU2015", "url": "https://arxiv.org/abs/1510.07674", "locators": "nominal solar radius", "role": "radius convention"}
+  ]
+}

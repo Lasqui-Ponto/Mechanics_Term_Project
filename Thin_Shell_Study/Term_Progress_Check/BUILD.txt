@@ -1,0 +1,61 @@
+Term progress check (한국어 소개문, 영문 결과 슬라이드, 총 3쪽)
+
+main.tex: 첫 쪽 소개문과 두 쪽의 progress report를 포함한 XeLaTeX/Beamer 원본
+topic_intro_ko.txt: 첫 쪽 입력란에 복사할 소개문
+data/: 기존 연구 결과에서 가져온 휴대 가능한 수치 입력
+figures/: 기존 영문 보고서의 그림 원본을 변경 없이 복사한 파일
+prepare_data.py: 저장소 안에서 기존 결과를 읽어 data/를 갱신하는 도구
+
+빌드:
+  latexmk -xelatex -interaction=nonstopmode -halt-on-error -no-shell-escape main.tex
+
+XeLaTeX, latexmk, Beamer, kotex, Latin Modern,
+Noto Sans CJK KR 또는 Noto Sans KR 글꼴이 필요합니다.
+전자가 없으면 후자를 자동으로 사용합니다. data/, figures/, main.tex를 함께 유지하세요.
+배포한 data/가 있으므로 PDF를 만들기 위해 수치 계산을 실행할 필요는 없습니다.
+
+저장소에서 수치 입력만 갱신:
+  python Thin_Shell_Study/Term_Progress_Check/prepare_data.py
+이 명령은 CSV/JSON/TeX를 읽고 변환하며, 725개 비선형 계산을 호출하지 않습니다.
+
+내용과 수치의 출처:
+- 1학기 주제 소개문, 2026-05-31 보고서와 8쪽 발표자료, 교수·학생 피드백
+- Thin_Shell_Study/thin_shell_report_ko.tex의 전하와 국소 힘 오차 구분
+- results/charge_table_ko.tex와 study_metrics.json의 전하 정확도 비교
+- results/force_distance_summary.csv의 거리별 힘 오차
+- results/local_force_scan.csv의 직접 힘, 먼 거리 힘, 임계값 판정
+- results/stratified_domain_audit.csv의 선택한 16개 점 정밀 검증
+
+표의 장거리 선도식은 기존 보고서의 표면 기준 진폭 Q_surf = min(3 epsilon_th, 1)입니다.
+두 보정식은 점원천+유한 부피와 활성 껍질 적분을 뜻합니다.
+전하 비교는 모두 같은 표면 기준 꼬리 정규화이며, 표본 달성 비율을 이론의 확률로
+해석하지 않습니다. 힘 오차는 |alpha_tail(Q_num)/alpha_direct - 1|이고,
+그래프는 725개 조건의 거리별 최대값, 90백분위수, 중앙값을 보여 줍니다.
+거리별 요약 표는 최대 오차를 보여 줍니다.
+거리 축의 1은 물체의 표면이며 1.5는 중심에서 1.5R인 위치입니다.
+
+지도는 정적 구대칭, V=Lambda^5/phi, 약한 물질 결합 극한에 대한 결과입니다.
+alpha의 뉴턴 가속도 기준은 원천 물체 자체의 총질량입니다.
+지도에는 직접 힘, 수치 전하의 먼 거리 공식, 표면 진폭과 중심점 모형의 경계가 있습니다.
+판정 불일치 표는 각 예측을 직접 힘의 임계값 판정과 비교합니다.
+지도 경계는 기존 로그 격자 사이를 보간한 선으로 연속 경계의 정밀 측정값이 아닙니다.
+1학기 자료의 '카오스 실증', 물리 법칙 자체의 변화, 이론의 실험적 입증 주장은
+이 소개문과 새 결과의 결론으로 사용하지 않았습니다.
+새 이론이나 새 적분법의 문헌상 최초성을 주장하지 않습니다.
+
+2026-10-26 발표 구성 개정:
+첫 쪽 연구 제목은 영어로 표기하고, 용어는 5th force ratio로 통일했습니다.
+첫 쪽 소개문은 유지하고, 2·3쪽은 영문 보고서의 제목·모형 이름·표현을 사용합니다.
+전체 슬라이드의 하단 이름, GitHub 링크, 페이지 번호를 표시하지 않습니다.
+슬라이드 제목 앞에 Progress 번호를 붙이지 않습니다.
+2쪽은 보고서의 전하 정확도 표와 force_validity_map.png의 (c) 패널,
+3쪽은 detectability_map.png의 (a) 패널과 임계값 판정 표를 사용합니다.
+그림 파일은 원본과 동일하며 LaTeX에서 패널의 표시 영역만 지정합니다.
+상대오차 곡선의 근거 데이터나 범례·축·색상 눈금을 수정하지 않습니다.
+
+결과 슬라이드 설명 보완:
+2쪽은 전하 Q의 뜻, 오차의 비교 기준, 거리별 최대 오차와 핵심 해석을 설명합니다.
+3쪽은 Comparing 5th Force Ratio Predictions로 제목을 변경하고,
+지도 색상·곡선·판정 불일치 수의 의미와 delta, mu를 간단히 정의합니다.
+1%는 임의의 예시 비교 수준이며 실험의 검출 한계가 아님을 명시합니다.
+이는 현재 진행 결과의 설명이며, 이후 실제 검출 가능성 연구를 수행했다는 뜻은 아닙니다.

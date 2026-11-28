@@ -1,0 +1,14 @@
+{
+  "revision": "2026-11-28",
+  "term_progress_modified": false,
+  "items": [
+    {"feedback": "Explain methods, link source, verify analytic limits", "status": "implemented", "evidence": ["README.md", "physical_study_en.tex", "../tests/test_numerics.py", "../tests/test_physical_study.py"], "remaining": "CI and numerical convergence do not constitute experimental validation."},
+    {"feedback": "Clarify units, effective mass, physical beta and range", "status": "implemented_for_explicit_n1_model", "evidence": ["physical_model.py", "physical_inputs.json", "physical_study_ko.tex"], "remaining": "No claim of cosmological viability of all scanned points or arbitrary potentials; physical Lambda does not by itself establish cosmic acceleration."},
+    {"feedback": "Connect parameters to real experimental constraints", "status": "implemented_as_historical_conditional_projection", "evidence": ["results/physical/lab_projection.csv", "physical_inputs.json"], "remaining": "Published 3D normalization is borrowed and labeled; no full independent cylindrical near/far solve or current global constraint compilation."},
+    {"feedback": "Compare atoms and bulk sensors in a vacuum chamber", "status": "physical_response_estimate_implemented", "evidence": ["results/physical/probe_response.csv", "figures_physical/physical_probe_response.png"], "remaining": "Bulk uses a leading local thin-shell response; no resolved two-body backreaction. Atomic self-screening check is classical, not a quantum simulation."},
+    {"feedback": "Explain an actual detection protocol", "status": "published_protocol_and_limit_implemented", "evidence": ["physical_study_en.tex", "physical_inputs.json"], "remaining": "Measured near/far modulation is not replaced with radial subtraction; a new optimized experiment is not claimed."},
+    {"feedback": "Assess Earth and solar-system detectability", "status": "conditional_observability_diagnostic_implemented", "evidence": ["results/physical/solar_diagnostic.csv", "results/physical/gm_degeneracy.csv"], "remaining": "Uniform-body/common-environment approximation; no atmosphere, halo, solar-wind or ephemeris refit; no new LLR exclusion confidence region."},
+    {"feedback": "Quantify whether approximation errors matter for inference", "status": "implemented_with_geometry_separated", "evidence": ["results/physical/physical_metrics.json", "figures_physical/laboratory_projection.png"], "remaining": "Spherical classification changes are not automatically mistakes in the published apparatus exclusions."},
+    {"feedback": "Verify chaos instead of inferring it from a complex trajectory", "status": "earlier_unsupported_claim_corrected", "evidence": ["../README.md", "../chameleon_numerics.py"], "remaining": "No deterministic chaos claim for the static autonomous one-dimensional model."}
+  ]
+}

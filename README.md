@@ -4,7 +4,33 @@ This repository contains a reproducible, dimensionless mechanics study of a stat
 
 Repository: [github.com/Lasqui-Ponto/Mechanics_Term_Project](https://github.com/Lasqui-Ponto/Mechanics_Term_Project)
 
-## New independent study (2026-07-10)
+## Physical observability extension (2026-11-28)
+
+[`Thin_Shell_Study/`](Thin_Shell_Study/README.md) now adds dimensional source,
+vacuum, wall and exterior-air calculations; independent reproduction of two
+published spherical benchmarks; historical experiment-referenced sensitivity
+projections; physically estimated probe responses; and a conditional Earth--Moon
+differential-acceleration diagnostic. The new solver does not rerun the original
+725-point scan. English/Korean reports and full decks include the new results.
+The Term Progress Check materials and first-semester originals are unchanged.
+
+These are model-conditional comparisons, not a new experiment, a current global
+allowed region, or an independent 3D apparatus/ephemeris analysis. In particular,
+the published 3D apparatus normalization is labeled as such, not as our own solve.
+
+Downloads:
+
+- Reports: [English PDF](Thin_Shell_Study/thin_shell_report.pdf), [Korean PDF](Thin_Shell_Study/thin_shell_report_ko.pdf)
+- Five-slide presentations: [English PDF](Thin_Shell_Study/thin_shell_presentation.pdf), [Korean PDF](Thin_Shell_Study/thin_shell_presentation_ko.pdf)
+- [Korean Google Slides-ready PPTX](Thin_Shell_Study/thin_shell_presentation_ko_google_slides.pptx), with one full-page image per slide to preserve the layout
+- [Three-page Term Progress Check](Thin_Shell_Study/Term_Progress_Check/term_progress_check_ko.pdf), preserved as an earlier progress snapshot
+
+```powershell
+.venv\Scripts\python.exe -m Thin_Shell_Study.run_physical_study
+.venv\Scripts\python.exe -m unittest discover -v
+```
+
+## Supporting independent study (2026-07-10)
 
 The repository now also contains a separate research package, [`Thin_Shell_Study/`](Thin_Shell_Study/README.md), which leaves the original report and slides unchanged. It asks a narrower quantitative question:
 
