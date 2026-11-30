@@ -1,0 +1,419 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{kotex}
+\setmainhangulfont[AutoFakeBold=2,AutoFakeSlant=.2]{Noto Serif CJK KR}
+\setsanshangulfont[AutoFakeBold=2,AutoFakeSlant=.2]{Noto Sans CJK KR}
+\input{report_preamble.tex}
+\graphicspath{{figures/}}
+\crefname{equation}{식}{식}\Crefname{equation}{식}{식}
+\crefname{figure}{그림}{그림}\Crefname{figure}{그림}{그림}
+\crefname{table}{표}{표}\Crefname{table}{표}{표}
+\hypersetup{pdftitle={카멜레온 차폐의 근사 정확도와 관측 가능성},pdfauthor={이동규}}
+\title{\bfseries\Large 카멜레온 차폐의 근사 정확도와 관측 가능성\\[4pt]
+\large Thin-shell approximation의 오차와 실험·관측 감도의 비교}
+\author{이동규\\\small 서울대학교 물리천문학부\\\small 기본물리수학 Term Project}
+\date{2026년 11월 30일\\[4pt]\small 소요 시간: 8시간}
+
+\begin{document}
+\renewcommand{\abstractname}{초록}\renewcommand{\figurename}{그림}
+\renewcommand{\tablename}{표}\renewcommand{\refname}{참고문헌}
+\maketitle
+\begin{abstract}
+Thin-shell approximation의 오차는 제5힘의 관측 가능성을 판단할 때 얼마나 중요한가?
+이를 알아보기 위해 $V=\Lambda^5/\phi$ 모형에서 source·잔류 기체·챔버 벽·외부
+공기를 포함한 구대칭 장을 finite-volume method (FVM)로 계산한다. 문헌의 구대칭 수치값
+$5.0\times10^{-10}$ m\,s$^{-2}$를 \PhysBenchDifference\% 차이로 재현하며,
+빈 챔버의 장 계수는 \PhysXi 로 문헌값 0.55에 가깝다.
+2015년 원자 간섭계가 발표한 one-sided 95\% acceleration upper limit을 기준으로,
+문헌의 3차원 장치 예측과 직접 계산한 구대칭 해, thin-shell approximation을 비교한다.
+$\Lambda=2.4$ meV, $\beta=10^3$에서 두 구대칭 가속도 예측의 상대 차이는
+\PhysApproxPercent\%이다. 같은 $\Lambda$에서 비선형 예측이 실험 상한에
+도달할 때 그 차이는 보고된 측정 불확실성의 \PhysBoundaryBiasSigma 배이다.
+원자와 bulk probe의 screening response는 크기·밀도·주변 장에서 추정한다.
+지구--달 분석에서는 2012년 lunar laser ranging의 불확실성과 예측한 differential acceleration을
+비교하고, 공통 역제곱 성분이 $GM$ 적합에 흡수되는 경우를 확인한다.
+기존 isolated sphere 계산의 \StudyPoints 개 조건은 scalar charge 근사 오차와 원거리 공식을 근거리에
+적용할 때 생기는 오차를 분리하는 보조 검증으로 활용한다.
+이 연구는 정해진 장치와 환경 모형에서 근사 오차를 실제 측정 척도와 연결한다.
+\end{abstract}
+
+\section{연구 질문과 범위}
+카멜레온 차폐에서는 주변 물질의 밀도에 따라 스칼라 장이 매개하는 힘의 크기와
+작용 범위가 달라진다 \cite{KhouryPRL,KhouryPRD}. 미시적인 matter coupling이 크더라도,
+밀도 높은 물체의 내부 장이 거의 일정하면 외부에 만드는 제5힘은 약해질 수
+있다. 물체가 외부에 만드는 힘의 세기를 나타내는 계수를 effective scalar charge라고
+부른다. long-range thin-shell approximation은 이 scalar charge를 간단히 계산하는 방법이다.
+힘을 만드는 물체를 source, 그 힘에 반응하는 시험입자를 probe라고 부른다.
+관측량을 예측하려면 scalar charge를 추정하는 과정과, 그 scalar charge로 probe 위치의 가속도를
+계산하는 과정을 함께 살펴야 한다.
+
+1학기 프로젝트에서는 장 분포와 시험입자 궤도를 통해 차폐 현상을 시각화했다.
+피드백은 수치해법과 검증 방법, 무차원 변수의 물리적 의미, 실제 검출 감도와의
+연결을 더 분명히 할 것을 요구했다. 이번 연구는 이 요구를 바탕으로
+``힘이 얼마나 약해지는가''에서 ``그 예측을 얼마나 정확히 계산해야 하며,
+실제 관측에서 어떤 흔적을 구별할 수 있는가''로 질문을 확장한다.
+
+중심 질문은 두 가지다. 첫째, thin-shell approximation은 scalar charge와 probe 위치의 가속도를
+각각 얼마나 정확히 예측하는가? 둘째, 그 오차는 실제 실험의 가속도 상한과
+측정 불확실성에 비해 얼마나 큰가? 지구--달의 differential acceleration과 $GM$ 적합은
+관측값에서 제5힘을 구별할 수 있는 조건을 살펴보는 추가 사례다.
+가속도는 국소 장의 기울기로 정해지고, 간섭계는 가속도가 만든 위상차를
+측정한다. 따라서 관측 가능성은 장치의 측정 방식과 오차를 기준으로 평가한다.
+
+물체 내부의 유효질량을 유한하게 고려한 thin-shell 및 no-shell matched solution이 연구되었고
+\cite{TamakiTsujikawa}, 실제 장치의 geometry에 대한 수치 계산도 존재한다
+\cite{Elder2016,Schlogel2016}. 본 연구는 이 선행 연구를 바탕으로 scalar charge 근사,
+근거리 가속도, 측정 불확실성을 하나의 검증 흐름으로 연결한다.
+문헌 결과의 재현을 출발점으로 삼고, 직접 계산한 구대칭 해와 문헌의 3차원
+장치 예측을 비교한다. 실험과의 정량 비교는 \ref{sec:physical}절에서,
+isolated sphere 격자의 상세한 오차 분석은 \ref{sec:auxiliary}절에서 제시한다.
+코드와 데이터는
+\href{https://github.com/Lasqui-Ponto/Mechanics_Term_Project/tree/agent/improve-chameleon-project/Thin_Shell_Study}{공개 GitHub 저장소}에 있다.
+
+\section{물리 모형과 정규화}
+자연단위계 $\hbar=c=1$과 reduced Planck mass $\mpl=(8\pi G)^{-1/2}$을 사용한다.
+양의 스칼라 장에 대해
+\begin{equation}
+ V(\phi)=\frac{\Lambda^5}{\phi},\qquad A(\phi)=e^{\phi/M_c},
+ \qquad M_c=\frac{\mpl}{\beta}
+\end{equation}
+로 두면, 정적이고 중력이 약한 영역의 방정식은
+\begin{equation}
+ \nabla^2\phi=-\frac{\Lambda^5}{\phi^2}+\frac{\rho}{M_c}e^{\phi/M_c}
+\end{equation}
+이다. 근사의 범위를 명시하기 위해 $x=r/R$, $u=\phi/\phi_\infty$,
+$\widetilde\rho=\rho/\rho_\infty$, $D=\phi_\infty/M_c$를 정의한다.
+완전한 무차원 방정식은
+\begin{equation}
+ u''+\frac2x u'=-\frac{A_0}{u^2}+B_0\widetilde\rho e^{Du},
+ \quad A_0=\frac{\Lambda^5R^2}{\phi_\infty^3},\quad
+ B_0=\frac{\rho_\infty R^2}{M_c\phi_\infty}
+\end{equation}
+이다. $\phi_\infty$를 환경의 정확한 최솟값으로 정하면 $A_0=B_0e^D$이고
+$(m_\infty R)^2=A_0(2+D)$이다. isolated sphere 계산에서는 matter coupling을 선형화할 수 있는
+$D\to0$ 극한을 사용한다.
+이 극한에서는
+\begin{equation}
+ \phi_{\min}=\left(\frac{\Lambda^5M_c}{\rho}\right)^{1/2},\qquad
+ m_{\rm eff}^2=\frac{2\Lambda^5}{\phi_{\min}^3},\qquad
+ \lambda_C=m_{\rm eff}^{-1}
+\end{equation}
+이 된다. density contrast $\delta=\rho_c/\rho_\infty$와 $\mu=m_\infty R$를 입력으로 정하면
+\begin{equation}
+ u''+\frac2x u'=\frac{\mu^2}{2}[\widetilde\rho(x)-u^{-2}],
+ \quad \widetilde\rho=\begin{cases}\delta,&x<1,\\1,&x>1,\end{cases}
+ \quad u'(0)=0,\quad u(\infty)=1.
+ \label{eq:bvp}
+\end{equation}
+따라서 $u_c=\delta^{-1/2}$, $m_cR=\mu\delta^{3/4}$이다.
+
+\subsection{Thin-shell parameter와 relative shell thickness}
+정규화에는 물체의 총질량 $M_s=4\pi\rho_cR^3/3$과 표면 퍼텐셜
+$\Phi_N=GM_s/R$을 사용하며, 다음을 정의한다.
+\begin{equation}
+ \eps\equiv\frac{\phi_\infty-\phi_c}{6\beta\mpl\Phi_N}
+ =\frac{2(1-\delta^{-1/2})}{\mu^2\delta}.
+ \label{eq:eps}
+\end{equation}
+이는 장 값의 차이와 뉴턴 퍼텐셜로 정의한 thin-shell parameter다.
+relative shell thickness $\Delta R/R$과의 관계에는 내부 유효질량에 따른 보정이 들어간다.
+내부 유효질량이 큰 asymptotic regime에서는
+$\eps\simeq\Delta R/R+1/(m_cR)$ 같은 보정이 나타나므로, $\Delta R/R$과
+동일시하려면 그 보정이 충분히 작아야 한다 \cite{TamakiTsujikawa}.
+예를 들어 $(\delta,\mu)=(10^5,0.1)$에서는 $\eps=1.99\times10^{-3}$인 반면
+$1/(m_cR)=1.78\times10^{-3}$이다. 따라서 이후의 shell radius는
+$\eps$로 정한 근사 모형의 입력으로 사용한다.
+
+\section{Isolated sphere의 scalar charge 근사식과 control model}
+아래의 scalar charge 예측은 모두 동일한 surface-referenced Yukawa-tail 정규화를 사용한다.
+상한을 둔 long-range leading-order approximation은
+\begin{equation}
+ \qlr=\min(3\eps,1),\qquad \mu\ll1
+\end{equation}
+이다. 상한 1은 long-range leading-order expression을 unscreened 영역까지 연결하는 보간이다.
+유한한 작용 범위에서의 정확도를 비교하기 위해 surface-amplitude model과
+center-point model을 다음과 같이 정의한다.
+\begin{equation}
+ \qsurf=\qlr,\qquad \qctr=e^{-\mu}\qlr
+\end{equation}
+두 모형은 동일한 표면 기준 정규화에서 scalar charge를 예측한다.
+한편 같은 해를 $e^{-\mu(x-1)}/x$ 대신
+$e^{-\mu x}/x$로 표현하면 계수도
+$Q^{\mathrm{center\ reference}}=e^\mu Q^{\mathrm{surface\ reference}}$로 변환되고 장과 힘은 변하지
+않는다. 이후 ``surface amplitude''는 이 정규화에서 $\qlr$을 사용하는 모형을 가리킨다.
+유한한 장 유효질량을 고려한 문헌의 matching method는 이 두 모형보다 상세한 근사를
+제공한다 \cite{TamakiTsujikawa}.
+
+내부 장이 고정된 중심부와 장의 유효질량을 무시한 외부 해를 matching하면, 중심부의
+반지름 비 $q=\sqrt{\max(1-2\eps,0)}$와 active-shell volume fraction
+\begin{equation}
+ \qms=\frac{V_{\rm shell}}{V_{\rm source}}=1-q^3
+\end{equation}
+을 얻는다. 유한한 $\mu$에서도 이 $q$를 공통 입력으로 고정하고,
+반지름에 따른 가중치의 효과를 살펴보기 위해
+\begin{align}
+ \qpv&=e^{-\mu}(1-q^3),\\
+ \qas&=\frac{3e^{-\mu}}{\mu^3}[g(\mu)-g(\mu q)],
+ \qquad g(z)=z\cosh z-\sinh z
+ \label{eq:ablation}
+\end{align}
+를 비교한다. 두 식은 같은 active volume과 point-source Yukawa factor를 가지며, $\qas$에만
+추가 radial weighting이 들어간다. source 전체가 기여하는 선형 균일 구의
+정확한 해에는 배경을 빼는 인자 $1-\delta^{-1}$도 있다.
+\begin{equation}
+ Q_{\rm lin}=(1-\delta^{-1})\frac{3e^{-\mu}}{\mu^3}g(\mu).
+\end{equation}
+shell model의 density contrast가 큰 격자에서는 작은 배경 항을 생략하며,
+약한 source의 해석해를 검증할 때는 이 항을 유지한다.
+
+\section{Asymptotic scalar charge와 국소 가속도}
+선형화가 유효한 외부 영역에서 수치적 scalar charge를
+\begin{equation}
+ u=1-s\qnum\frac{e^{-\mu(x-1)}}x,\qquad s=\frac{\mu^2\delta}{6}
+\end{equation}
+으로 정의한다. 적절한 Yukawa tail 구간에서만 사용하는 두 추정량은
+\begin{equation}
+ Q_A=\frac{x(1-u)e^{\mu(x-1)}}s,\qquad
+ Q_\nabla=\frac{x^2u'e^{\mu(x-1)}}{s(1+\mu x)}
+\end{equation}
+이다. $\qnum$은 정확한 비선형 source term과 선형화한 항의 차이가 2\% 미만인
+원거리 구간에서 $Q_A$의 중앙값으로 구한다. $Q_A$와 $Q_\nabla$의 일치 정도로
+이 구간에서 추출한 scalar charge의 안정성을 확인한다.
+
+원래의 장 분포에 미치는 영향을 무시할 수 있는 작은 probe를 두고,
+그 screening factor를 $Q_t$라고 하자.
+직접적인 비선형 기준값과 Yukawa-tail prediction은 각각
+\begin{align}
+ \ad(x)&=\left|\frac{a_5}{a_N}\right|_{\mathrm{direct}}
+     =\frac{2\beta^2Q_t}{s}x^2u'_{\rm num}(x),\label{eq:direct}\\
+ \at(Q,x)&=2\beta^2Q_tQ(1+\mu x)e^{-\mu(x-1)}
+ \label{eq:tail}
+\end{align}
+이다. $a_N=GM_s/(R^2x^2)$는 source의 총질량 $M_s$로 계산한 뉴턴 가속도다.
+비율 $\alpha=|a_5|/a_N$를 5th force ratio라고 부른다.
+isolated sphere 비교에서는 $\beta=Q_t=1$로 고정한다. 실제 크기와 밀도에 따른
+probe 응답은 \ref{sec:physical}절에서 별도로 계산한다.
+
+scalar charge 예측과 가속도 예측의 비율은 다음과 같이 곱으로 분해된다.
+\begin{equation}
+ \frac{\at(Q_j,x)}{\ad(x)}=
+ \frac{Q_j}{\qnum}\,\frac{\at(\qnum,x)}{\ad(x)}.
+ \label{eq:factorization}
+\end{equation}
+scalar charge 근사 오차와 원거리 공식의 근거리 적용 오차는 서로 증폭되거나 상쇄될 수
+있다. 따라서 scalar charge와 국소 가속도의 정확도는 각각 평가해야 한다.
+
+\section{Isolated sphere 계산의 수치 방법과 검증}
+$x=1$의 밀도 불연속을 보존하기 위해 내부와 외부를 별도 collocation subdomain으로
+나누어 공통 좌표에 사상한다. 표면에서 $u$와 $u'$를 matching하며, 유한 외부 경계에는
+asymptotic Robin boundary condition $u'(x_{\max})=(\mu+1/x_{\max})[1-u(x_{\max})]$을 적용한다.
+조건수를 개선하기 위해 scalar charge로 스케일한 변수 $x(u-1)=sv$를 사용하고, 양의 장
+표현이 유리할 때는 $u=\exp(sv/x)$를 사용한다. 두 표현으로 같은 비선형
+경계값 문제(BVP)를 풀어 scalar charge와 장의 기울기를 구한다.
+Robin boundary condition은 원거리의 선형 Yukawa tail을 기준으로 한 조건이다.
+로그 표현에서는 $x\log u/s$에 같은 근사 차수로 적용하고,
+남은 비선형 경계항의 영향은 계산 영역을 늘려 검사한다.
+
+SciPy의 \texttt{solve\_bvp}에 구현된 4차 collocation method로
+$10^2\leq\delta\leq10^5$, $10^{-3}\leq\mu\leq0.3$의 $25\times29$개
+로그 격자를 푼다. 기본 계산 영역은 $x_{\max}=160$, 허용오차는 $2\times10^{-4}$이며
+모든 점이 수렴했다. 각 해에서 $1.02\leq x\leq20$의 \StudyRadiusSamples 개 probe
+거리를 직접 평가하며, $1.05,1.5,2,3,5,10$을 포함한다. 약한 source에서 알려진
+균일 구의 해석적 scalar charge를 재현하는 최대 상대오차는 $\StudyWeakError$이다.
+
+\begin{figure}[H]\centering
+ \includegraphics[width=\textwidth]{verification.png}
+ \caption{해석적 극한, 격자 세분화에 따른 수렴, 원거리 scalar charge 추정값의 교차검사.
+ $Q_A$와 $Q_\nabla$는 하나의 BVP 해에서 각각 장 값과 기울기로 구한다.}
+\end{figure}
+
+격자의 모서리, 대표점, scalar charge 근사의 10\% 오차 경계 인근, Yukawa tail과 직접 힘의
+임계값 판정이 바뀐 점, 국소 힘 오차가 가장 큰 점을 추가 검증 대상으로 정한다.
+선택된 \StudyAuditPoints 개 점에서 허용오차를 줄이고 $160R$과 $240R$을 비교했다.
+scalar charge 변화의 최댓값은 \StudyAuditChargeMax\%이며, 모든 표본 probe 거리에서 기본
+격자 계산과 정밀 계산의 국소 힘 차이는 최대 \StudyAuditForceMax\%이다.
+직접 힘의 임계값 판정 변화는 \StudyAuditForceFlips 개였다.
+이 정밀 검사는 선택한 표본에서 결과의 안정성을 확인하는 절차다.
+
+\input{physical_study_ko.tex}
+
+\section{보조 연구: 무차원 근사 정확도 검증}
+\label{sec:auxiliary}
+\subsection{Scalar charge 정확도와 control model 비교}
+\begin{figure}[H]\centering
+ \includegraphics[width=.94\textwidth]{profiles_and_charge_extraction.png}
+ \caption{Unscreened, transition, screened 조건의 대표 해. 원거리에서 scalar charge 추정값이 거의 일정한
+ 구간을 선택해 asymptotic scalar charge를 구한다.}
+\end{figure}
+\begin{figure}[H]\centering
+ \includegraphics[width=\textwidth]{accuracy_atlas.png}
+ \caption{수치적 asymptotic scalar charge에 대한 부호 있는 scalar charge 오차. 검은 곡선은 10\% 오차를
+ 나타낸다. 앞의 두 패널은 하나의 공통 정규화에서 서로 다른 유한 범위 진폭
+ 가설을 비교한다.}
+\end{figure}
+\begin{table}[H]\centering\small
+ \caption{로그 격자에서의 scalar charge 오차와 오차 10\% 이내인 격자점의 비율.}
+ \begin{tabular}{lrrr}\toprule
+ 모형 & 오차 중앙값 & 최대 오차 & 10\% 이내\\\midrule
+ \StudyChargeRowsEN
+ \bottomrule\end{tabular}
+ \label{tab:charge}
+\end{table}
+간단한 $\qpv$와 radial weighting을 적분한 $\qas$는 모두 \StudyASWithin\%의
+격자점에서 오차 10\% 이내에 든다. 전자는 오차 중앙값과 최댓값이 더 작고,
+후자는 90th percentile 오차가 조금 작다. 추가 가중치가 $\qpv$를 바꾸는 정도는
+이 격자에서 최대 \StudyRadialMax\%이다. 따라서 이 범위에서는 finite shell
+volume과 Yukawa factor만 결합한 간단한 보정도 적분 모형과 비슷한 정확도를 낸다.
+
+\begin{figure}[H]\centering
+ \includegraphics[width=\textwidth]{charge_comparison.png}
+ \caption{control model을 추가한 scalar charge 비교. 회색 파선은 point-source factor와 finite volume을 결합한
+ 모형이다. 음영은 $\eps$ 구간별 중앙값부터 90th percentile까지의 오차를 나타낸다.}
+\end{figure}
+
+장거리 scalar charge 근사의 경험적 적용 조건 $\eps<0.1$, $m_cR>10$, $\mu<0.035$는
+\StudyGatePoints 개 격자점(전체의 \StudyGateCoverage\%)과 별도로 계산한
+\StudyGateHeldout 개 로그 중점에서 오차 10\% 이내를 만족한다.
+검증 범위는 이 표본들이다. density contrast가 큰 격자에서는
+$\eps(m_cR)^2=2(\sqrt\delta-1)$이므로 $\eps<0.1$이면 $m_cR>10$ 조건도
+자동으로 만족한다. 두 조건의 효과를 분리하려면 density contrast의 범위를 넓힌 추가
+계산이 필요하다.
+
+\subsection{원거리 가속도 공식의 거리별 정확도}
+\begin{figure}[H]\centering
+ \includegraphics[width=\textwidth]{force_validity_map.png}
+ \caption{(a) 수치 scalar charge를 원거리 공식에 넣었을 때 $1.5R$의 힘 오차.
+ (b) 해당 거리부터 $20R$까지 모든 표본에서 오차 10\% 이내를 유지하는 첫 거리.
+ (c) 거리별 오차 통계. 계산 범위는 $1.02R$부터 $20R$까지의
+ \StudyRadiusSamples 개 표본 거리다.}
+ \label{fig:distance}
+\end{figure}
+\begin{table}[H]\centering\small
+ \caption{수치적 asymptotic scalar charge를 넣은 원거리 공식과 직접 계산한 비선형 가속도의 비교.}
+ \begin{tabular}{rrrr}\toprule
+ $r/R$ & 오차 중앙값 & 최대 오차 & 10\% 초과 표본\\\midrule
+ \StudyDistanceRows
+ \bottomrule\end{tabular}
+\end{table}
+asymptotic scalar charge를 정확히 알아도 원거리 공식을 근거리에 적용하는 오차는 남는다.
+$1.5R$에서는
+\StudyForceNearFailures 개 점에서 오차가 10\%를 넘고, 최대 오차는
+\StudyForceNearMax\%이다. 계산한 거리 표본에서는 $r/R=\StudyValidityRadiusMax$까지
+모든 격자점이 10\% 목표에 도달하고, 그보다 먼 모든 표본에서도 목표를 유지한다.
+고정된 $5R$, $10R$ 단면의 최대 오차는 각각 \StudyForceFiveMax\%,
+\StudyForceTenMax\%로, 해당 표본 거리에서 더 작은 오차를 확인할 수 있다.
+
+\begin{table}[H]\centering\small
+ \caption{동일한 scalar charge 근사식으로 $1.5R$의 국소 힘을 예측한 오차.}
+ \begin{tabular}{lrrr}\toprule
+ 모형 & 오차 중앙값 & 최대 오차 & 10\% 이내\\\midrule
+ \StudyLocalForceRowsEN
+ \bottomrule\end{tabular}
+\end{table}
+예를 들어 $\qas$의 scalar charge 목표 달성 비율은 \StudyASWithin\%이지만, 이 거리의
+국소 힘에서는 \StudyASLocalWithin\%이며 최대 오차도 \StudyASLocalMax\%이다.
+이 차이는 식 \eqref{eq:factorization}처럼 scalar charge 근사 오차와 근거리 적용 오차를
+나누어 평가해야 하는 이유를 보여 준다.
+
+\subsection{예시적인 5th force ratio 분류}
+지도는 $1.5R$에서 식 \eqref{eq:direct}를 수치적 기준값으로 사용하고,
+$\alpha_\star=\StudyThreshold$를 예시 임계값으로 택한다. 이 절에서는 근사식의
+차이가 지정한 기준값의 초과 여부를 바꾸는지 살펴본다. 실제 실험의 가속도
+상한을 적용한 지도는 \ref{sec:physical}절에 제시했다. $\qnum$을 넣은 원거리
+공식은 직접 힘과 \StudyTailFlips 개 점에서 판정이 다르다. surface-amplitude model과
+center-point model은 직접 힘과 각각 \StudySurfaceFlips 개, \StudyCenterFlips 개 점에서
+판정이 다르며, 등고선 이동의 중앙값은 각각 $\StudySurfaceShift$ dex와
+$\StudyCenterShift$ dex이다. 경계 위치는 로그 격자 사이를 보간해 구한다.
+두 모형끼리 다른 판정을 내리는 점은
+\StudyAnsatzDisagreement 개이고, 두 모형이 모두 직접 힘의 판정과 다른 점은
+이 임계값에서 \StudyBothWrong 개이다.
+
+\begin{figure}[H]\centering
+ \includegraphics[width=\textwidth]{detectability_map.png}
+ \caption{국소 5th force ratio의 예시 임계값 지도. 흰 곡선은 직접 기울기의 임계선이다. 수치 scalar charge의
+ 원거리 공식과 두 단순 진폭 예측을 별도 곡선으로 표시한다. 세 번째 패널은
+ 두 근사의 absolute bias 중 큰 값을 선택해 임계값으로 나눈 값이다.}
+\end{figure}
+별도의 민감도 표는 $\alpha_\star=0.001,0.003,0.01,0.03,0.1,0.3,1$을 다룬다.
+각 임계값에 대해 판정이 바뀐 표본 수와 경계 이동량을 따로 계산한다.
+격자의 모든 점이 임계값의 한쪽에 놓이면 이동량은 \texttt{null}(해당 없음)로 기록한다.
+
+\section{결과의 해석과 재현 방법}
+\label{sec:discussion}
+\subsection{적용 범위와 다음 과제}
+이번 연구는 근사식의 정확도를 scalar charge, probe 위치의 가속도, 실험 상한과의 비교라는
+세 단계로 평가했다. isolated sphere 계산은 앞의 두 단계를 분리하고, 실제 단위의
+챔버 계산은 그 차이를 측정 불확실성과 비교할 수 있게 한다.
+수치 검증의 근거는 해석해, 문헌의 수치값, 선택한 표본의 격자·계산 영역 검사다.
+새 매개변수나 형상으로 범위를 넓힐 때는 해당 조건에서 같은 검증을 반복해야 한다.
+
+각 분석을 확장하는 데 필요한 계산은 다음과 같다.
+\begin{enumerate}
+ \item \textbf{실험실의 제약 범위.} 지도는 2015년 원자 간섭계의 발표된 상한과
+ 문헌의 3차원 정규화를 기준으로 한다. 독립적인 장치 예측에는 원통형 챔버,
+ 중심에서 벗어난 source, 가까운 위치와 먼 위치의 측정 순서를 반영한 3차원
+ 계산이 필요하다. 여러 실험을 종합한 현재의 허용 범위를 구하려면 후속
+ 원자 간섭계와 bulk sensor 실험도 각 장치의 신호 모형으로 비교해야 한다.
+ \item \textbf{Probe response.} bulk probe는 주어진 주변 장에 놓인 작은 균일 구의
+ leading-order approximation으로 다룬다. probe를 포함해 장을 다시 풀면 probe가 원래 장 분포에
+ 미치는 영향을 평가할 수 있다. 원자의 양자역학적 상태와 차폐의 관계도
+ 고전적 원자핵 모형에서 더 나아가 검토할 과제다.
+ \item \textbf{지구--달 관측.} 각 천체는 균일한 구이며 공통된 은하 환경의
+ equilibrium field에 놓인다고 가정한다. 환경 밀도의 0.1배·10배 비교는 이 가정에 대한 민감도
+ 검사다. 실제 태양계 제약을 추론하려면 태양·행성 주변의 장과 대기·태양풍·은하
+ 환경을 함께 검토하고, 정밀 궤도 자료의 매개변수 적합까지 연결해야 한다.
+\end{enumerate}
+계산 격자는 신호 크기와 근사 조건을 탐색하기 위해 정한 범위다.
+모형의 종합적인 물리적 허용 범위를 정하려면 위 실험·관측 제약에 더해
+우주론적 일관성과 양자 보정에 대한 검토가 필요하다.
+
+\newpage
+\subsection{재현 절차}
+저장소 루트에서 다음을 실행한다.
+\begin{verbatim}
+python -m Thin_Shell_Study.run_physical_study
+python -m unittest discover -v
+python scripts/build_study_documents.py
+\end{verbatim}
+첫 명령은 실제 단위의 실험실·태양계 분석을 재계산한다. 두 번째 명령은 전체
+단위 테스트를, 세 번째 명령은 저장된 결과를 사용하는 영·한 문서 4종의
+XeLaTeX 빌드를 실행한다. 기존 isolated sphere \StudyPoints 개 문제를 재계산할 때는
+다음 명령을 별도로 실행한다.
+\begin{verbatim}
+python -m Thin_Shell_Study.run_study --workers 4 --force
+\end{verbatim}
+이 명령은 두 언어의 그림, scalar charge·국소 힘 CSV, 거리 및 임계값 민감도 표, 정밀
+검증, JSON 지표, 두 보고서와 발표자료가 공유하는 수치 TeX 입력을 생성한다.
+캐시에는 스키마와 수치 모형·설정의 해시를 저장하며, scalar charge만 있거나 코드·설정이
+다른 캐시는 다시 계산한다. JSON에는 패키지 버전, 해시와 실행 시점의 Git
+리비전도 기록한다. 한국어 그림만 다시 만드는 명령도 같은 지표와 임계값을
+읽어 같은 수치를 표시한다.
+
+저장소에 보존한 1학기 입자 궤도 계산은 적응형 RK45로 적분하며, 직접 구현한
+고정 간격 RK4와 조화진동자의 해석해로 검증한다. 이 검사도 위 단위 테스트에
+포함된다. CI는 Ubuntu·Windows 수치 테스트와 영·한 문서 빌드를 나누어 수행하며,
+전체 매개변수 탐색은 재계산 명령으로 분리한다.
+
+\section{결론}
+Thin-shell approximation의 성능은 scalar charge와 국소 가속도에서 각각 평가해야 한다.
+수치적으로 구한 asymptotic scalar charge를 사용해도 원거리 공식을 $1.5R$에 적용하면
+오차가 최대 \StudyForceNearMax\%에 이른다. scalar charge를 정확히 구하는 것과
+관측 위치의 힘을 정확히 구하는 것은 별개의 계산 단계다.
+
+실제 단위의 챔버에서는 $\Lambda=2.4$ meV, $\beta=10^3$에서 구대칭 비선형
+가속도와 long-range thin-shell prediction이 \PhysApproxPercent\% 차이 난다.
+같은 $\Lambda$에서 비선형 예측이 2015년 실험 상한에 도달할 때,
+그 차이는 보고된 측정 불확실성의 \PhysBoundaryBiasSigma 배다.
+이 $\Lambda$에서 thin-shell prediction의 $\beta$ 경계는 비선형 해의 경계보다
+약 7.15\% 낮다.
+이는 근사의 상대오차와 관측 판정에 미치는 영향을 구분해 평가한 결과다.
+
+지구--달의 사례는 주어진 환경에서 differential signal이 관측 불확실성에 비해 얼마나
+작은지 보여 준다. $GM$ 적합의 사례는 공통 역제곱 성분이 관측에서 중력
+매개변수로 흡수되는 구조를 설명한다. 따라서 제5힘의 관측 가능성을 판단하려면
+가속도의 크기와 함께 물체별 응답 차이, 거리 의존성, 독립적으로 아는
+중력 매개변수를 살펴야 한다. 본 연구의 기여는 이러한 조건을 재현 가능한
+수치 계산으로 비교하고, 근사 오차를 실제 측정 척도에 연결한 데 있다.
+
+\clearpage
+\input{study_references.tex}
+\end{document}

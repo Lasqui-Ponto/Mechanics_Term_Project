@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "generated_utc": "2026-11-28T15:21:33.159810+00:00",
+  "git_revision": "3ab01f1b02798954f02a5baa609d1c60c60fdad0",
+  "working_tree_note": "source fingerprints identify uncommitted scientific changes",
+  "python": "3.12.14",
+  "numpy": "2.5.1",
+  "scipy": "1.18.0",
+  "fingerprint_convention": "SHA256 of UTF-8 source with CRLF normalized to LF",
+  "source_sha256": {
+    "physical_model.py": "16d08c165e9cb1aa3109e43185e1a5fddd026fd86b0ee75d25f7c59b5d95b173",
+    "run_physical_study.py": "bc53be77c29d6377e33718b05481e67fec25fca5169ae0925b7a7294d9959a9a",
+    "physical_inputs.json": "49ea5e7ec46cd5bedae5d224c5a132f2a2e2686d1418930e9444ac0e9d4f084a",
+    "physical_figures.py": "d2710f4414b9362a9bd7aaa400fb2a5b1ed0bb493cc13ef378ebc4b9eac24a78"
+  },
+  "constants": {
+    "hbarc_ev_m": 1.973269804593025e-07,
+    "mpl_ev": 2.4353234600842883e+27,
+    "kg_m3_to_ev4": 4310130531853593.0
+  },
+  "inputs": {
+    "schema": 1,
+    "model": "n=1, V=Lambda^5/phi, A=1+phi/Mc; universal matter coupling",
+    "lab": {
+      "source_radius_m": 0.0095,
+      "chamber_radius_m": 0.061,
+      "wall_thickness_m": 0.02,
+      "air_padding_m": 0.02,
+      "source_density_kg_m3": 2700.0,
+      "vacuum_density_kg_m3": 6.6e-14,
+      "wall_density_kg_m3": 7000.0,
+      "air_density_kg_m3": 1.0,
+      "near_surface_m": 0.0088,
+      "far_surface_m": 0.03
+    },
+    "measurement": {
+      "historical_benchmark_year": 2015,
+      "attractive_acceleration_upper_95_m_s2": 5.5e-06,
+      "reported_acceleration_m_s2": -7e-07,
+      "reported_total_uncertainty_m_s2": 3.7e-06,
+      "pulse_separation_s": 0.0155,
+      "raman_wavelength_m": 8.52e-07,
+      "convention": "Use published one-sided 95% upper limit directly; do not reconstruct its likelihood from rounded numbers. Near-source effective acceleration follows Elder2016 Eq19. Far source is moved sideways, not radially toward a wall."
+    },
+    "elder2016": {
+      "lambda_ev": 0.0024,
+      "acceleration_per_beta_m_s2": 1.2e-10,
+      "published_mc_over_mpl_limit_rounded": 2.3e-05,
+      "benchmark_lambda_ev": 0.0001,
+      "benchmark_beta": 1000.0,
+      "benchmark_source_radius_m": 0.01,
+      "benchmark_chamber_radius_m": 0.05,
+      "benchmark_acceleration_m_s2": 5e-10,
+      "empty_chamber_xi": 0.55,
+      "note": "Eq19 coefficient is a published 3D apparatus prediction, not our independent 3D calculation. Lambda^(5/3) extrapolation is conditional on screened boundaries, negligible gas source and unscreened atoms."
+    },
+    "probes": {
+      "cs_nuclear_radius_m": 6e-15,
+      "cs_mass_kg": 2.20695e-25,
+      "bulk_radius_m": 0.0001,
+      "bulk_density_kg_m3": 2200.0,
+      "note": "Cs nucleus is a conservative classical self-screening diagnostic, not an atom wavepacket simulation. Bulk is an explicitly chosen silica-like hypothetical probe; Q is calculated, not assigned."
+    },
+    "solar": {
+      "environment_density_kg_m3": 1e-21,
+      "environment_density_factors": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "au_m": 149597870700.0,
+      "sun_radius_m": 695700000.0,
+      "sun_gm_m3_s2": 1.3271244004127942e+20,
+      "earth_radius_m": 6371000.0,
+      "earth_gm_m3_s2": 398600435507000.0,
+      "moon_radius_m": 1737400.0,
+      "moon_gm_m3_s2": 4902800118000.0,
+      "llr_reference_year": 2012,
+      "llr_mean": -8e-14,
+      "llr_quoted_uncertainty": 1.3e-13,
+      "note": "LLR comparison uses the published uncertainty as a scale only, not a new confidence limit. Uniform bodies, common homogeneous Galactic equilibrium field; no atmosphere, solar wind, Galactic halo boundary solve or ephemeris refit. Density factors are a model-sensitivity study, not measured confidence bounds."
+    },
+    "sources": [
+      {
+        "key": "Hamilton2015",
+        "url": "https://doi.org/10.1126/science.aaa8883",
+        "locators": "apparatus figure, near/far measurement, published one-sided upper limit; final Science version",
+        "role": "measurement and protocol"
+      },
+      {
+        "key": "Elder2016",
+        "url": "https://arxiv.org/html/1603.06587v1",
+        "locators": "Eq18, Eq19, Table1, Fig5, Sec5.1 and Sec6",
+        "role": "densities, dimensions, independent numerical benchmarks and published 3D normalization"
+      },
+      {
+        "key": "KhouryPRD",
+        "url": "https://arxiv.org/abs/astro-ph/0309411",
+        "locators": "spherical thin-shell response and homogeneous Galactic density convention",
+        "role": "conditional solar screening approximation"
+      },
+      {
+        "key": "Williams2012",
+        "url": "https://arxiv.org/html/1203.2150v1",
+        "locators": "Eq1, Sec4 after Table2",
+        "role": "Earth-Moon differential solar acceleration and quoted uncertainty"
+      },
+      {
+        "key": "JPL",
+        "url": "https://ssd.jpl.nasa.gov/astro_par.html",
+        "locators": "rounded reference gravitational parameters",
+        "role": "solar-system physical scales; adopted values are fixed, not a live ephemeris"
+      },
+      {
+        "key": "IAU2015",
+        "url": "https://arxiv.org/abs/1510.07674",
+        "locators": "nominal solar radius",
+        "role": "radius convention"
+      }
+    ]
+  },
+  "numerical": {
+    "cells_per_region": 480,
+    "method": "spherical conservative finite volume + damped Newton",
+    "original_725_scan_rerun": false
+  },
+  "benchmarks": {
+    "empty_xi": 0.5507525156655468,
+    "published_empty_xi": 0.55,
+    "acceleration_m_s2": 5.083340426762138e-10,
+    "published_acceleration_m_s2": 5e-10,
+    "relative_difference_from_rounded_reference": 0.016668085352427475,
+    "calibration_used": false
+  },
+  "audit": {
+    "points": 13,
+    "max_acceleration_relative_change": 0.0016677620811079708,
+    "fiducial_air_padding_doubling_relative_change": 2.531308496145357e-14,
+    "upper_classification_changes": 0
+  },
+  "fiducial": {
+    "lambda_ev": 0.0024,
+    "beta": 1000.0,
+    "sphere_acceleration_m_s2": 1.326443243582628e-07,
+    "newtonian_source_acceleration_m_s2": 1.9325321760875167e-09,
+    "equivalent_alpha95": 2846.0069478040746,
+    "thin_shell_acceleration_m_s2": 1.4274261524371904e-07,
+    "published_3d_acceleration_m_s2": 1.2e-07,
+    "thin_shell_relative_error": 0.07613059159758317,
+    "atom_unscreening_raw_charge": 687323.9212372453,
+    "bulk_charge": 0.27391240928527744,
+    "sphere_beta_crossing": 41467.88940730284,
+    "thin_beta_crossing": 38502.286707879095,
+    "published_beta_crossing": 45833.333333333336,
+    "approx_bias_in_reported_uncertainties": 0.11450241866954768,
+    "solar_eta": -5.434805374853608e-20,
+    "solar_diagnostics": {
+      "eta": -5.434805374853608e-20,
+      "charges": {
+        "sun": 6.488231632785965e-13,
+        "earth": 1.978271129330007e-09,
+        "moon": 4.386030082823738e-08
+      },
+      "raw_charges": {
+        "sun": 6.488231632785965e-13,
+        "earth": 1.978271129330007e-09,
+        "moon": 4.386030082823738e-08
+      },
+      "density_contrasts": {
+        "sun": 1.4097798247460292e+24,
+        "earth": 5.513414202687988e+24,
+        "moon": 3.3438778412726373e+24
+      },
+      "interior_mr": {
+        "sun": 3313601475828.5073,
+        "earth": 84389395094.27159,
+        "moon": 15816210010.951466
+      },
+      "phi_environment_ev": 6707508304.539473,
+      "range_environment_m": 271634667838081.66,
+      "m_au": 0.0005507318778219193,
+      "maximum_m_body_radius": 2.5611605673790463e-06,
+      "weak_coupling_ratio": 2.754257664116339e-18,
+      "long_range_screened": true
+    },
+    "probe_size_over_surface_distance": 0.011363636363636364
+  },
+  "lab_scan": {
+    "points": 1092,
+    "scaling_checks_pass_points": 938,
+    "max_scaling_error_in_checked_domain": 0.00793022569667623,
+    "sphere_thin_threshold_disagreements_in_checked_domain": 4,
+    "mask_definition": "phi_source_eq/phi_empty <0.01 and phi_wall_eq/phi_empty <0.01; gas/potential <0.01; atom raw Q>10; phi/Mc<1e-3. Approximation diagnostics, not experimental thresholds.",
+    "interpretation": "historical apparatus-referenced conditional projections, not current combined exclusions"
+  },
+  "identifiability": {
+    "inverse_square_max_residual_over_newton": 6.6684298894377505e-18,
+    "finite_range_max_residual_over_newton": 0.008581777309357603
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "numerical_scan_executed": false,
+  "threshold": 0.01,
+  "points": 725,
+  "tail_direct_mismatches": 2,
+  "model_scope": "static spherical n=1, D -> 0, beta=Q_t=1",
+  "source_sha256": {
+    "local_force_scan.csv": "849f81075a764000d241fb9f449a4525b79710d8ae4dcd574506f1bb6c2709e9",
+    "force_distance_summary.csv": "213e3eae9bae89e394ffa3659badcb4028754dcef12152c9be97487d3482df2d",
+    "study_metrics.json": "8cdd7549b703380682b13d38fba73dbf19d8cc3c3dcb701e5a86e65d6aa685a4",
+    "study_numbers.tex": "33d6aa3e253e60da38056a99493596c58e4df741c10a2c8db8305cd0d116c92a"
+  },
+  "contours": "log-log interpolation between stored grid points, not new BVP solves",
+  "figure_sha256": {
+    "force_validity_map.png": "83b376c1cbd8373d2b8622353e3a00534968917413a9c3b1092d838f5343de6b",
+    "detectability_map.png": "8709cf53b75443d664bda0ed2f6f279c037b263146f89bea23682876f613f5ba"
+  }
+}

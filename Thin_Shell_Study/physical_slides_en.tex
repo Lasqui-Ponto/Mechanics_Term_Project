@@ -1,0 +1,72 @@
+\begin{frame}{Physical units and published benchmark reproduction}
+ \small
+ \begin{tabular}{ll}\toprule
+ Physical inputs & Source $R=9.5$ mm, $\rho=2700$ kg\,m$^{-3}$\\
+ Modeled regions & Source, residual gas, steel wall, exterior air\\
+ Numerical method & Spherical finite volume, damped Newton iteration\\\bottomrule
+ \end{tabular}
+ \vspace{.15cm}
+ \[a_5=-\frac{c^2 Q_t}{M_c}\frac{d\phi}{dr},\qquad
+   \lambda_C=\frac{\hbar c}{m_{\rm eff}}\]
+ \centering\small
+ \begin{tabular}{lrr}\toprule
+ Reproduced quantity & Published & Independent\\\midrule
+ Atomic acceleration [$10^{-10}$ m\,s$^{-2}$] & 5.0 & \PhysBenchAccel\\
+ Empty-chamber coefficient $\xi$ & 0.55 & \PhysXi\\\bottomrule
+ \end{tabular}
+ \vspace{.2cm}
+ \parbox{.96\textwidth}{\centering\small
+  Resolution audit: 13 points, maximum acceleration change \PhysRefinementMax\%}
+ \vfill\scriptsize
+ Reproduction conditions: $\Lambda=0.1$ meV, $\beta=10^3$, 10 mm source, 50 mm chamber\\
+ Source: Elder et al., Phys. Rev. D 94, 044051 (2016), Sec. 5.1
+\end{frame}
+
+\begin{frame}{Experiment-referenced sensitivity and approximation error}
+ \centering\small
+ $a_{95}=5.5\times10^{-6}$ m\,s$^{-2}$, Hamilton et al. (2015), one-sided 95\% upper limit
+ \par\vspace{.08cm}
+ \includegraphics[width=.94\textwidth]{figures_physical/laboratory_projection.png}\par
+ \small
+ $\Lambda=2.4$ meV: boundary $\beta$ = nonlinear \PhysSphereBetaLimit, thin shell \PhysThinBetaLimit\\[3pt]
+ Approximation bias at the boundary: \PhysBoundaryBiasSigma\ times the reported uncertainty
+ \vfill\scriptsize
+ Apparatus coefficient: published 3D result, Elder et al. (2016). Independent comparison: spherical.\\
+ Left: signal / upper limit. Right: bias / uncertainty. Gray: approximation criteria unmet.
+\end{frame}
+
+\begin{frame}{Screening response of atoms and bulk probes}
+ \centering
+ \includegraphics[width=.97\textwidth]{figures_physical/physical_probe_response.png}\par\vspace{.12cm}
+ \small
+ Atom: unscreened response $Q_t\simeq1$\\[4pt]
+ Bulk: radius 100 $\mu$m, density 2200 kg\,m$^{-3}$, near-position $Q_t=\PhysBulkCharge$\\[4pt]
+ Acceleration responses vary with probe size and density
+ \vfill\scriptsize
+ Conditions: $\Lambda=2.4$ meV, $\beta=10^3$, 8.8 mm from the source surface\\
+ Response approximation: small probe, local external field, thin-shell model
+\end{frame}
+
+\begin{frame}{Earth--Moon observability and GM degeneracy}
+ \begin{columns}[T,onlytextwidth]
+ \begin{column}{.61\textwidth}
+  \includegraphics[width=\textwidth]{figures_physical/solar_observability.png}
+ \end{column}
+ \begin{column}{.36\textwidth}
+  \small
+  \[\eta_{EM}\simeq\frac{a_E-a_M}{a_{N,\odot}}\]
+  Reported LLR uncertainty:\\
+  $1.3\times10^{-13}$ (2012)\\[7pt]
+  $\Lambda=2.4$ meV, $\beta=1$:\\
+  $\eta_{EM}=-5.43\times10^{-20}$\\[7pt]
+  \footnotesize Assumptions: uniform bodies, common Galactic equilibrium field, leading screening estimate
+ \end{column}
+ \end{columns}
+ \vspace{.08cm}
+ \small\centering
+ Common inverse-square component: $GM_{\rm fit}=GM(1+\alpha)$\\[3pt]
+ Distinguishing signatures: body-dependent responses and distance dependence
+ \vfill\scriptsize
+ LLR data: Williams et al., Class. Quantum Grav. 29, 184004 (2012)\\
+ Environment sensitivity: 0.1 and 10 times the assumed density, comparison with reported uncertainty
+\end{frame}

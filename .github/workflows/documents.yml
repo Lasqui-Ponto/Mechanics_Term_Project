@@ -1,0 +1,56 @@
+name: Study PDF builds
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Thin_Shell_Study/**'
+      - 'scripts/build_study_documents.py'
+      - 'tests/test_document_build.py'
+      - '.github/workflows/documents.yml'
+  pull_request:
+    paths:
+      - 'Thin_Shell_Study/**'
+      - 'scripts/build_study_documents.py'
+      - 'tests/test_document_build.py'
+      - '.github/workflows/documents.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: study-pdfs-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pdf-builds:
+    name: Four PDFs (XeLaTeX, English and Korean)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install XeLaTeX, Korean packages, and Noto CJK fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            latexmk texlive-xetex texlive-lang-korean texlive-latex-extra \
+            texlive-fonts-recommended fonts-noto-cjk fontconfig poppler-utils
+          fc-cache -f
+          fc-match -f '%{family}\n' 'Noto Serif CJK KR' | grep -F 'Noto Serif CJK KR'
+          fc-match -f '%{family}\n' 'Noto Sans CJK KR' | grep -F 'Noto Sans CJK KR'
+      - name: Compile all four PDFs from committed results
+        run: python scripts/build_study_documents.py
+      - name: Upload PDFs and diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: study-pdfs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/ci/study-documents/
+          if-no-files-found: warn
+          retention-days: 7
