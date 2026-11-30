@@ -12,7 +12,7 @@
 |---|---|---|
 | 전체 보고서 | [PDF](thin_shell_report.pdf) · [TeX](thin_shell_report.tex) | [PDF](thin_shell_report_ko.pdf) · [TeX](thin_shell_report_ko.tex) |
 | 최종 발표자료: 표지 포함 5쪽 | [PDF](thin_shell_presentation.pdf) · [TeX](thin_shell_presentation.tex) | [PDF](thin_shell_presentation_ko.pdf) · [TeX](thin_shell_presentation_ko.tex) |
-| Google Slides용 발표자료 | — | [PPTX](thin_shell_presentation_ko_google_slides.pptx) |
+| Google Slides용 발표자료 | [PPTX](thin_shell_presentation_en_google_slides.pptx) | [PPTX](thin_shell_presentation_ko_google_slides.pptx) |
 
 Google Slides용 PPTX는 각 PDF 페이지를 고해상도 이미지 한 장으로 넣은
 발표 전용 파일입니다. 수식·글꼴·그래프 배치를 보존하며, 내용 수정은 TeX
