@@ -405,13 +405,14 @@ reference·정밀 검사와 그림·문서 수치 생성은 수행합니다.
 
 | 작업 | 실행 조건과 검사 | 전체 스캔 재실행 |
 |---|---|---|
-| [수치 CI](../.github/workflows/numerics.yml) | Python·의존성·물리 입력 JSON·저장된 물리 결과·해당 워크플로 변경 시 Ubuntu/Windows, Python 3.12 단위 테스트 | 없음 |
-| [문서 CI](../.github/workflows/documents.yml) | `Thin_Shell_Study/**`·문서 빌드 도구·관련 테스트·해당 워크플로 변경 시 영·한 PDF 4종을 XeLaTeX로 빌드 | 없음 |
+| [수치 CI](../.github/workflows/numerics.yml) | 루트·하위 폴더 README, Python·의존성·물리 입력 JSON·저장된 물리 결과·해당 워크플로 변경 시 Ubuntu/Windows, Python 3.12 단위 테스트 | 없음 |
+| [문서 CI](../.github/workflows/documents.yml) | 루트·하위 폴더 README, `Thin_Shell_Study/**`·문서 빌드 도구·관련 테스트·해당 워크플로 변경 시 영·한 PDF 4종을 XeLaTeX로 빌드 | 없음 |
 | `run_physical_study` | 명시적으로 실행할 때 실제 단위 분석을 재계산 | 실험실 1092점 등 |
 | `run_study --force` | 명시적으로 실행할 때 고립 구 분석을 재계산 | BVP 725점 |
 
 두 워크플로는 관련 PR 변경과 `main` push에 반응하며, 문서 CI는 수동 실행도
-지원합니다. TeX만 바꿔도 문서 CI가 실행됩니다. 수치 테스트는 저장된 물리
+지원합니다. README만 바꿔도 두 CI가 실행되며, TeX만 바꾸면 문서 CI가 실행됩니다.
+README 감지 패턴은 `README*`와 `**/README*`입니다. 수치 테스트는 저장된 물리
 결과와 코드·입력·그림 생성기의 정규화한 소스 해시를 비교하고, 문헌 정규화
 계수·기준 `Λ`·LLR 불확실성의 입력 연결도 회귀 검사합니다.
 
