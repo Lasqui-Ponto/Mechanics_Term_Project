@@ -23,7 +23,7 @@
 | 자료 | 한국어 | English |
 |---|---|---|
 | 전체 보고서 | [PDF](Thin_Shell_Study/thin_shell_report_ko.pdf) · [TeX](Thin_Shell_Study/thin_shell_report_ko.tex) | [PDF](Thin_Shell_Study/thin_shell_report.pdf) · [TeX](Thin_Shell_Study/thin_shell_report.tex) |
-| 최종 발표자료 · 표지 포함 5쪽 | [PDF](Thin_Shell_Study/thin_shell_presentation_ko.pdf) · [TeX](Thin_Shell_Study/thin_shell_presentation_ko.tex) | [PDF](Thin_Shell_Study/thin_shell_presentation.pdf) · [TeX](Thin_Shell_Study/thin_shell_presentation.tex) |
+| 발표자료 | [PDF](Thin_Shell_Study/thin_shell_presentation_ko.pdf) · [TeX](Thin_Shell_Study/thin_shell_presentation_ko.tex) | [PDF](Thin_Shell_Study/thin_shell_presentation.pdf) · [TeX](Thin_Shell_Study/thin_shell_presentation.tex) |
 
 이전 단계의 [Term Progress Check](Thin_Shell_Study/Term_Progress_Check/term_progress_check_ko.pdf)와
 [소개문](Thin_Shell_Study/Term_Progress_Check/topic_intro_ko.txt)은 진행 당시의 기록으로 보존합니다.
