@@ -169,8 +169,11 @@ Using the coefficient in \cref{eq:publishedlab} directly gives
 $M_c/\mpl=2.18\times10^{-5}$ at the upper-limit crossing; the rounded constraint
 reported in the literature is $2.3\times10^{-5}$. At the spherical nonlinear
 crossing, the thin-shell bias is \PhysBoundaryBiasSigma\ times $u_{2015}$.
-On this slice, the prediction difference is smaller than the reported
-measurement uncertainty, while the corresponding $\beta$ boundaries shift.
+At this upper-limit crossing, the prediction difference is smaller than the
+reported measurement uncertainty. At the same $\Lambda=2.4$ meV, the thin-shell
+coupling boundary is approximately 7.15\% below the nonlinear boundary.
+Writing these boundaries as $\beta_{\rm thin}$ and $\beta_{\rm num}$ gives
+$(\beta_{\rm thin}-\beta_{\rm num})/\beta_{\rm num}\simeq-7.15\%$.
 Among grid points passing the approximation checks, the two spherical
 predictions disagree about exceeding the experimental limit at
 \PhysPhysicalFlips\ points.
@@ -210,17 +213,21 @@ probe radius to source surface separation is about 0.011.}
 \end{figure}
 
 \section{Earth and solar-system observability}
-\subsection{A different measured quantity}
-For the Earth and Moon falling toward the Sun, the relevant leading
-differential observable is
+\subsection{Differential solar acceleration and observational sensitivity}
+We compute the additional differential acceleration produced by the fifth
+force on the Earth and Moon at a common solar distance $d$, using a
+leading-order approximation:
 \begin{equation}
- \eta_{EM}\simeq\frac{a_E-a_M}{a_{N,\odot}}
- =2\beta^2 Q_\odot(Q_E-Q_M)(1+m_{\rm env}d)e^{-m_{\rm env}d},
+ \eta_{EM}\equiv\frac{a_{5,E}-a_{5,M}}{a_{N,\odot}}
+ \simeq2\beta^2 Q_\odot(Q_E-Q_M)(1+m_{\rm env}d)e^{-m_{\rm env}d},
  \quad d=1\ {\rm au}.
  \label{eq:llrphysical}
 \end{equation}
-Here $m_{\rm env}d$ is evaluated in consistent natural units. This is not
-the local 5th force ratio $\alpha$ and not the Nordtvedt parameter.
+Here $a_{5,E}$ and $a_{5,M}$ are the additional solar-directed accelerations
+from the fifth force; $\eta_{EM}$ is their difference divided by the Sun's
+Newtonian acceleration. We evaluate $m_{\rm env}d$ in consistent natural units.
+Actual LLR analyses assess an additional signal relative to a baseline orbital
+model that includes Newtonian tidal terms and relativistic effects.
 We use uniform spheres with adopted physical radii and JPL gravitational
 parameters \cite{JPL,IAU2015}, the leading response in
 \cref{eq:probephysical}, and a common background at the minimum for
@@ -241,7 +248,7 @@ show that chameleon gravity is untestable.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.83\textwidth]{figures_physical/solar_observability.png}
-\caption{Conditional LLR observability diagnostic, not a new exclusion map.
+\caption{Fifth-force differential acceleration relative to the quoted LLR uncertainty.
 Gray fails the chosen long-range/screened approximation checks
 ($m_{\rm env}d<0.1$, all unclipped body charges $<0.1$,
 $\phi_{\rm env}/M_c<10^{-3}$). Other curves change the assumed environment

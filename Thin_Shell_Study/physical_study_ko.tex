@@ -165,8 +165,12 @@ $M_c/\mpl=2.18\times10^{-5}$이며, 문헌이 보고한 반올림된 제약값�
 $2.3\times10^{-5}$다.
 구대칭 비선형 해가 실험 상한을 지나는 점에서 thin-shell bias는
 $u_{2015}$의 \PhysBoundaryBiasSigma 배이다.
-이 단면에서 두 예측의 차이는 보고된 측정 불확실성보다 작고, 실험 상한에
-대응하는 $\beta$의 경계는 서로 이동한다. 근사 적용 조건을 통과한 격자 중,
+이 상한 교차점에서 두 예측의 차이는 보고된 측정 불확실성보다 작다.
+같은 $\Lambda=2.4$ meV에서 thin-shell prediction의 결합상수 경계는
+비선형 해의 경계보다 약 7.15\% 낮다.
+두 경계를 각각 $\beta_{\rm thin}$과 $\beta_{\rm num}$이라 두면
+$(\beta_{\rm thin}-\beta_{\rm num})/\beta_{\rm num}\simeq-7.15\%$이다.
+근사 적용 조건을 통과한 격자 중,
 두 구대칭 예측에서 실험 상한 초과 여부가 달라지는 점은 \PhysPhysicalFlips 개다.
 
 \begin{figure}[H]\centering
@@ -205,15 +209,18 @@ probe를 넣기 전의 장 분포를 고정하고 leading-order thin-shell respo
 
 \section{태양계 관측에서 제5힘을 구별하는 조건}
 \subsection{태양 방향 differential acceleration과 관측 감도}
-지구와 달이 태양을 향해 떨어지는 가속도의 차이는 leading-order approximation에서
+제5힘이 지구와 달의 태양 방향 가속도에 추가하는 차이를
+공통된 태양 거리 $d$에서 leading-order approximation으로 계산한다.
 \begin{equation}
- \eta_{EM}\simeq\frac{a_E-a_M}{a_{N,\odot}}
- =2\beta^2Q_\odot(Q_E-Q_M)(1+m_{\rm env}d)e^{-m_{\rm env}d},
+ \eta_{EM}\equiv\frac{a_{5,E}-a_{5,M}}{a_{N,\odot}}
+ \simeq2\beta^2Q_\odot(Q_E-Q_M)(1+m_{\rm env}d)e^{-m_{\rm env}d},
  \quad d=1\ {\rm au}
  \label{eq:llrphysical}
 \end{equation}
-이다. $m_{\rm env}d$는 자연단위로 계산하며, $\eta_{EM}$은 두 천체의
-태양 방향 가속도 차이를 태양의 뉴턴 가속도로 나눈 값으로 정의한다.
+$a_{5,E}$와 $a_{5,M}$은 각각 제5힘이 추가하는 태양 방향 가속도이며,
+$\eta_{EM}$은 그 차이를 태양의 뉴턴 가속도로 나눈 값이다.
+$m_{\rm env}d$는 자연단위로 계산한다. 실제 LLR 분석에서는 뉴턴 조석 성분과
+상대론적 효과를 포함한 기준 궤도 모형에 대해 추가 신호를 평가한다.
 태양, 지구, 달의 물리적 반지름과 JPL 중력 매개변수 \cite{JPL,IAU2015}에서
 평균 밀도를 구하고, 식 \eqref{eq:probephysical}의 leading-order spherical response를 사용한다.
 환경은 원 논문 \cite{KhouryPRD}의 관례인
@@ -232,7 +239,7 @@ $4.18\times10^{-7}$배다. 이 기준점의 differential signal은 인용한 관
 
 \begin{figure}[H]\centering
 \includegraphics[width=.83\textwidth]{figures_physical/solar_observability.png}
-\caption{예측한 differential acceleration의 크기를 LLR 문헌의 불확실성으로 나눈 지도.
+\caption{제5힘이 만드는 differential acceleration의 크기를 LLR 문헌의 불확실성으로 나눈 지도.
 회색은 $m_{\rm env}d<0.1$, 세 천체의 상한 적용 전 응답 $<0.1$,
 $\phi_{\rm env}/M_c<10^{-3}$이라는 장거리·차폐 근사 적용 조건을 벗어난 영역이다.
 다른 곡선은 환경 밀도 입력을 기준값의 0.1배와 10배로 바꾼 민감도 비교다.}
