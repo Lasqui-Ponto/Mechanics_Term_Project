@@ -28,12 +28,6 @@
 |---|---|---|
 | 전체 보고서 | [PDF](thin_shell_report_ko.pdf) · [TeX](thin_shell_report_ko.tex) | [PDF](thin_shell_report.pdf) · [TeX](thin_shell_report.tex) |
 | 최종 발표자료 · 표지 포함 5쪽 | [PDF](thin_shell_presentation_ko.pdf) · [TeX](thin_shell_presentation_ko.tex) | [PDF](thin_shell_presentation.pdf) · [TeX](thin_shell_presentation.tex) |
-| Google Slides용 발표자료 | [PPTX](thin_shell_presentation_ko_google_slides.pptx) | [PPTX](thin_shell_presentation_en_google_slides.pptx) |
-
-PPTX는 PDF 한 페이지를 고해상도 이미지 한 장으로 담아 배치를 보존하는
-발표 전용 파일입니다. 내용은 TeX에서 수정한 뒤 PDF와 PPTX를 갱신합니다.
-별도의 [Thank you / Any questions? PPTX](chameleon_thank_you.pptx)는 1쪽이며,
-5쪽 본편에 붙이면 총 6쪽입니다.
 
 [Term Progress Check PDF](Term_Progress_Check/term_progress_check_ko.pdf) ·
 [TeX](Term_Progress_Check/main.tex) ·

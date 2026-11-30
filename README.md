@@ -24,12 +24,6 @@
 |---|---|---|
 | 전체 보고서 | [PDF](Thin_Shell_Study/thin_shell_report_ko.pdf) · [TeX](Thin_Shell_Study/thin_shell_report_ko.tex) | [PDF](Thin_Shell_Study/thin_shell_report.pdf) · [TeX](Thin_Shell_Study/thin_shell_report.tex) |
 | 최종 발표자료 · 표지 포함 5쪽 | [PDF](Thin_Shell_Study/thin_shell_presentation_ko.pdf) · [TeX](Thin_Shell_Study/thin_shell_presentation_ko.tex) | [PDF](Thin_Shell_Study/thin_shell_presentation.pdf) · [TeX](Thin_Shell_Study/thin_shell_presentation.tex) |
-| Google Slides용 발표자료 | [PPTX](Thin_Shell_Study/thin_shell_presentation_ko_google_slides.pptx) | [PPTX](Thin_Shell_Study/thin_shell_presentation_en_google_slides.pptx) |
-
-Google Slides용 PPTX는 각 PDF 페이지를 고해상도 이미지로 담아 수식·글꼴·그래프
-배치를 보존합니다. 내용 편집은 TeX 원본에서 진행합니다.
-[마무리 슬라이드 PPTX](Thin_Shell_Study/chameleon_thank_you.pptx)는 별도 1쪽이며,
-5쪽 발표자료 뒤에 붙이면 총 6쪽입니다.
 
 이전 단계의 [Term Progress Check](Thin_Shell_Study/Term_Progress_Check/term_progress_check_ko.pdf)와
 [소개문](Thin_Shell_Study/Term_Progress_Check/topic_intro_ko.txt)은 진행 당시의 기록으로 보존합니다.
