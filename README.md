@@ -175,6 +175,10 @@ Linux/macOS에서는 `python3 -m venv .venv`로 환경을 만들고, Python 실�
 수치 결과를 변경한 뒤에는 PDF도 다시 빌드해야 합니다.
 [상세 재현 안내와 CI 검증 범위](Thin_Shell_Study/README.md#재현-절차)를 확인해 주세요.
 
+루트와 하위 폴더의 README만 수정한 경우에도 `main` push와 PR에서
+Ubuntu·Windows 수치 테스트와 영·한 PDF 4종 빌드를 실행합니다.
+두 CI 작업은 저장된 연구 결과를 사용하며 전체 매개변수 스캔은 재실행하지 않습니다.
+
 ## 저장소 구성과 프로젝트의 발전 과정
 
 | 위치 | 내용 |
