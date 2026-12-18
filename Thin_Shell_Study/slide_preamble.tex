@@ -1,46 +1,87 @@
-\usepackage{amsmath,amssymb,mathtools,graphicx,booktabs,xurl,hyperref}
+\usepackage{amsmath,amssymb,booktabs,pgfplots}
+\pgfplotsset{compat=1.18}
 \definecolor{navy}{HTML}{142B44}
-\definecolor{blue}{HTML}{2166AC}
-\definecolor{teal}{HTML}{1B8A8F}
-\definecolor{orange}{HTML}{E67E22}
-\definecolor{red}{HTML}{B2182B}
-\definecolor{lightblue}{HTML}{EAF2F8}
-\definecolor{graytext}{HTML}{4B5563}
+\definecolor{blue}{HTML}{126590}
+\definecolor{orange}{HTML}{B54B1C}
+\definecolor{graytext}{HTML}{46596B}
 \setbeamercolor{normal text}{fg=navy,bg=white}
 \setbeamercolor{structure}{fg=blue}
 \setbeamercolor{frametitle}{fg=white,bg=navy}
 \setbeamercolor{title}{fg=white}
-\setbeamercolor{subtitle}{fg=white!80}
 \setbeamercolor{author}{fg=white}
 \setbeamercolor{institute}{fg=white!82}
-\setbeamercolor{date}{fg=white!75}
-\setbeamercolor{block title}{fg=white,bg=blue}
-\setbeamercolor{block body}{fg=navy,bg=lightblue}
-\setbeamercolor{alerted text}{fg=red}
-\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
 \setbeamerfont{title}{series=\bfseries,size=\LARGE}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{bibliography item}[text]
-\setbeamertemplate{itemize item}{\color{teal}$\blacktriangleright$}
-\setbeamertemplate{footline}{\leavevmode\hbox{%
- \begin{beamercolorbox}[wd=.83\paperwidth,ht=2.7ex,dp=1.2ex,leftskip=1.2em]{author in head/foot}
- \color{graytext}\scriptsize\StudyFooter
- \end{beamercolorbox}%
- \begin{beamercolorbox}[wd=.17\paperwidth,ht=2.7ex,dp=1.2ex,rightskip=1.2em plus1fil]{author in head/foot}
- \color{graytext}\scriptsize\insertframenumber/\inserttotalframenumber
- \end{beamercolorbox}}}
-\hypersetup{colorlinks=true,urlcolor=orange}
-\newcommand{\eps}{\epsilon_{\mathrm{th}}}
+\setbeamertemplate{footline}{}
+\setbeameroption{hide notes}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setlength{\heavyrulewidth}{.65pt}
+\renewcommand{\arraystretch}{1.32}
+
 \newcommand{\qnum}{Q_{\mathrm{num}}}
-\newcommand{\qlr}{Q_{\mathrm{LR}}}
-\newcommand{\qsurf}{Q_{\mathrm{surf}}}
-\newcommand{\qctr}{Q_{\mathrm{ctr}}}
 \newcommand{\qms}{Q_{\mathrm{MS}}}
-\newcommand{\qpv}{Q_{\mathrm{PV}}}
 \newcommand{\qas}{Q_{\mathrm{AS}}}
-\newcommand{\ad}{\alpha_{\mathrm{direct}}}
-\newcommand{\at}{\alpha_{\mathrm{tail}}}
+\newcommand{\qmid}{Q_{\mathrm{mid}}}
+\newcommand{\qlocal}{Q_{\nabla}}
+\newcommand{\rcrit}{r_{\times}}
+\newcommand{\asname}{\textcolor{blue}{\textbf{AS}}}
+\newcommand{\msname}{\textcolor{orange}{\textbf{MS}}}
+\newcommand{\keypoint}[1]{{\color{blue}\bfseries #1}}
+\newcommand{\lead}[1]{{\large #1\par}}
+\newcommand{\detail}[1]{{\color{graytext}#1\par}}
 \input{results/study_numbers.tex}
-\input{results/physical/physical_numbers.tex}
-\input{results/charge_table_en.tex}
-\input{results/charge_table_ko.tex}
+\input{results/crossover/numbers.tex}
+\input{results/reversal/numbers.tex}
+\input{slide_plots.tex}
+
+% The signed errors use the scan and the x=1.5 row of crossover/by_distance.csv.
+\newcommand{\errortable}[6]{%
+  \par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+    \toprule
+    #1 & #2 & #3 & #4\\
+    \midrule
+    \msname & #5 & $+23.04\%$ & \textcolor{orange}{$\boldsymbol{+2.62\%}$}\\
+    \asname & #6 & $-7.48\%$ & $-22.83\%$\\
+    \bottomrule
+  \end{tabular*}\par}
+
+\newcommand{\cancellation}[2]{%
+  \par\medskip
+  {\Large
+  $\displaystyle
+    \underbrace{1.2304}_{\text{\normalsize #1}}
+    \times
+    \underbrace{0.8340}_{\text{\normalsize #2}}
+    -1 \simeq \textcolor{orange}{\boldsymbol{+2.62\%}}$
+  \par}}
+
+% Three rows of CrossTestTable (off-grid set). Distance errors use true positives.
+\newcommand{\validationtable}[8]{%
+  \par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    #1 & #2 & #3 & #4 & #5\\
+    \midrule
+    #6 & 43 & 8 & $43.45\%$ & $767.1\%$\\
+    \keypoint{#7} & 48 & 0 & $0.00376\%$ & \textcolor{blue}{$\boldsymbol{\CrossWorstHeld\%}$}\\
+    #8 & 48 & 0 & $0.000105\%$ & $0.00139\%$\\
+    \bottomrule
+  \end{tabular*}\par}
+
+\newcommand{\shifttable}[2]{%
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+    \toprule
+    #1 & $+\RevSmall\%$\\
+    #2 & \textcolor{blue}{$\boldsymbol{-\RevShift\%}$}\\
+    \bottomrule
+  \end{tabular*}}
+
+\newcommand{\limittable}[2]{%
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+    \toprule
+    #1 & $\rcrit/\lambda_\infty$ & #2\\
+    \midrule
+    MS--AS & \RevLimitMS & $\RevErrMS\%$\\
+    LBU--BCH & \RevLimitLB & $\RevErrLB\%$\\
+    \bottomrule
+  \end{tabular*}}

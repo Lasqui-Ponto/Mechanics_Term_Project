@@ -1,72 +1,139 @@
-\begin{frame}{Physical units and published benchmark reproduction}
- \small
- \begin{tabular}{ll}\toprule
- Physical inputs & Source $R=9.5$ mm, $\rho=2700$ kg\,m$^{-3}$\\
- Modeled regions & Source, residual gas, steel wall, exterior air\\
- Numerical method & Spherical finite volume, damped Newton iteration\\\bottomrule
- \end{tabular}
- \vspace{.15cm}
- \[a_5=-\frac{c^2 Q_t}{M_c}\frac{d\phi}{dr},\qquad
-   \lambda_C=\frac{\hbar c}{m_{\rm eff}}\]
- \centering\small
- \begin{tabular}{lrr}\toprule
- Reproduced quantity & Published & Independent\\\midrule
- Atomic acceleration [$10^{-10}$ m\,s$^{-2}$] & 5.0 & \PhysBenchAccel\\
- Empty-chamber coefficient $\xi$ & 0.55 & \PhysXi\\\bottomrule
- \end{tabular}
- \vspace{.2cm}
- \parbox{.96\textwidth}{\centering\small
-  Resolution audit: 13 points, maximum acceleration change \PhysRefinementMax\%}
- \vfill\scriptsize
- Reproduction conditions: $\Lambda=0.1$ meV, $\beta=10^3$, 10 mm source, 50 mm chamber\\
- Source: Elder et al., Phys. Rev. D 94, 044051 (2016), Sec. 5.1
+\begin{frame}{Why two errors cancel near the sphere}
+\lead{Far from a sphere of radius $R$, the fifth force scales with its scalar charge $Q$.}
+\medskip
+\asname{} gave a better estimate of $Q$ in all \StudyPoints{} cases.
+Yet at $r=1.5R$ from the centre, \msname{} predicted acceleration more accurately in
+\keypoint{\CrossNear{} cases}.
+\par\vfill
+\textbf{Example}\quad Density contrast $\delta=\rho_{\rm in}/\rho_{\rm out}=10^5$, radius-to-range ratio $\mu=R/\lambda_\infty=0.3$
+\par\smallskip
+\errortable{Model}{Treatment of the thin shell}{Error in $Q$}{Acceleration error at $1.5R$}%
+  {Uses only the shell volume}{Weights each layer by radius}
+\vfill
+\centering
+\detail{With the numerical charge $\qnum$, the far-field formula still underestimates $a(1.5R)$ by 16.60\%.}
+\cancellation{MS overestimates $Q$}{Far-field underestimate}
+\note{Report, Section 6.1. We solved the nonlinear boundary value problem for a dense
+sphere in a uniform background with $n=1$. The field gradient gives the reference
+acceleration. Both models use the same shell thickness. The table shows signed
+relative errors against the numerical solution. The two factors multiply.
+In AS, both factors reduce the predicted acceleration.}
 \end{frame}
 
-\begin{frame}{Experiment-referenced sensitivity and approximation error}
- \centering\small
- $a_{95}=5.5\times10^{-6}$ m\,s$^{-2}$, Hamilton et al. (2015), one-sided 95\% upper limit
- \par\vspace{.08cm}
- \includegraphics[width=.94\textwidth]{figures_physical/laboratory_projection.png}\par
- \small
- $\Lambda=2.4$ meV: boundary $\beta$ = nonlinear \PhysSphereBetaLimit, thin shell \PhysThinBetaLimit\\[3pt]
- Approximation bias at the boundary: \PhysBoundaryBiasSigma\ times the reported uncertainty
- \vfill\scriptsize
- Apparatus coefficient: published 3D result, Elder et al. (2016). Independent comparison: spherical.\\
- Left: signal / upper limit. Right: bias / uncertainty. Gray: approximation criteria unmet.
+\begin{frame}{Why can the accuracy ranking reverse at most once?}
+\lead{$a_j(r)=Q_j K(r)$\qquad Same Yukawa function $K(r)$, different charges $\qms>\qas$}
+\smallskip
+\detail{Isolated dense sphere, uniform exterior, linear coupling and $V\propto\phi^{-n}$ with $n>0$}
+\vfill
+\begin{columns}[c,onlytextwidth]
+  \column{.575\textwidth}
+  \chargeplot{Distance from centre}
+  \column{.415\textwidth}
+  \keypoint{Charge matching $a_{\rm num}(r)$}
+  \[
+    \qlocal(r)=\frac{a_{\rm num}(r)}{K(r)}
+  \]
+  The closer $Q_j$ is to $\qlocal$, the smaller the acceleration error.
+  \par\medskip
+  \textbf{Equal error magnitudes at $\rcrit$}
+  \[
+    \qlocal(\rcrit)=\qmid=\frac{\qms+\qas}{2}
+  \]
+  $\qlocal$ decreases strictly outside the sphere. It can cross this level at most once.
+\end{columns}
+\vfill
+\centering
+\textbf{From $1.02R$ to $20R$}\quad
+\asname{} overtook \msname{} in \keypoint{\CrossSwitch{} cases} and led throughout in \keypoint{\CrossFixed{} cases}.
+\note{Report, Sections 6.2, 6.3 and 6.6. The dark curve shows the preceding example,
+normalized by $\qnum$. Consider an isolated overdense sphere in a uniform exterior,
+linear matter coupling and $V\propto\phi^{-n}$, $n>0$.
+Since $0<u=\phi/\phi_\infty<1$, we have $f'(u)=\mu^2u^{-n-2}>\mu^2$.
+Compare the field gradient to the Yukawa gradient. Their weighted Wronskian
+has a positive derivative and vanishes at infinity, so $\qlocal'<0$.
+The counts summarize \StudyRadiusSamples{} radii for $n=1$.}
 \end{frame}
 
-\begin{frame}{Screening response of atoms and bulk probes}
- \centering
- \includegraphics[width=.97\textwidth]{figures_physical/physical_probe_response.png}\par\vspace{.12cm}
- \small
- Atom: unscreened response $Q_t\simeq1$\\[4pt]
- Bulk: radius 100 $\mu$m, density 2200 kg\,m$^{-3}$, near-position $Q_t=\PhysBulkCharge$\\[4pt]
- Acceleration responses vary with probe size and density
- \vfill\scriptsize
- Conditions: $\Lambda=2.4$ meV, $\beta=10^3$, 8.8 mm from the source surface\\
- Response approximation: small probe, local external field, thin-shell model
+\begin{frame}{How accurately can we predict the crossing distance?}
+\lead{We tested \CrossTest{} new cases between grid points against nonlinear solutions.}
+\medskip
+Between $1.02R$ and $20R$, the ranking reversed in \CrossHeld{} cases and stayed the same in 120.
+\vfill
+\validationtable{Prediction method}{Hits}{False positives}{Median error}{Max. error}%
+  {Second-order far field with $\qas$}%
+  {Finite elements from $\delta,\mu$ alone}%
+  {Inward integration from $a(20R)$}
+\smallskip
+\detail{Both error columns give absolute relative errors in $\rcrit$ for correctly predicted crossings only.}
+\vfill
+\lead{\keypoint{Finite elements found all \CrossHeld{} crossings with at most \CrossWorstHeld\% error.}}
+\medskip
+Raising the input acceleration at $20R$ by $0.1\%$ increased the median distance error to $3.13\%$.
+\note{Report, Sections 6.4 and 6.5. The new cases come from logarithmic midpoints.
+We solved the nonlinear boundary value problem and used Brent's method to locate
+the equal-error point. The independent finite element solution used 1,024 cells
+on each side of the surface and the midpoint criterion, with no information from
+the reference solution. The last row uses four iterations and a computed
+acceleration at $20R$. False positives count predictions of a crossing in the
+120 cases without one.}
 \end{frame}
 
-\begin{frame}{Earth--Moon observability and GM degeneracy}
- \begin{columns}[T,onlytextwidth]
- \begin{column}{.61\textwidth}
-  \includegraphics[width=\textwidth]{figures_physical/solar_observability.png}
- \end{column}
- \begin{column}{.36\textwidth}
-  \small
-  \[\eta_{EM}\simeq\frac{a_E-a_M}{a_{N,\odot}}\]
-  Reported LLR uncertainty:\\
-  $1.3\times10^{-13}$ (2012)\\[7pt]
-  $\Lambda=2.4$ meV, $\beta=1$:\\
-  $\eta_{EM}=-5.43\times10^{-20}$\\[7pt]
-  \footnotesize Assumptions: uniform bodies, common Galactic equilibrium field, leading screening estimate
- \end{column}
- \end{columns}
- \vspace{.08cm}
- \small\centering
- Common inverse-square component: $GM_{\rm fit}=GM(1+\alpha)$\\[3pt]
- Distinguishing signatures: body-dependent responses and distance dependence
- \vfill\scriptsize
- LLR data: Williams et al., Class. Quantum Grav. 29, 184004 (2012)\\
- Environment sensitivity: 0.1 and 10 times the assumed density, comparison with reported uncertainty
+\begin{frame}{How much does the choice of models shift the crossing?}
+\lead{We replaced MS and AS with two published approximations for the same sphere.}
+\medskip
+\detail{LBU: L\'evy, Berg\'e, Uzan \qquad BCH: Burrage, Copeland, Hinds}
+\vfill
+\begin{columns}[c,onlytextwidth]
+  \column{.57\textwidth}
+  \literatureplot{\RevGrid{} grid points}{\RevMid{} midpoints}
+  \column{.42\textwidth}
+  \keypoint{All 29 crossings moved closer.}
+  \par\smallskip
+  The dashed line marks equal distances. LBU leads nearby and BCH farther out.
+  \par\bigskip
+  \textbf{Median changes at \RevGrid{} grid points}
+  \par\smallskip
+  \shifttable{Charge midpoint $\qmid$}{Crossing distance $\rcrit$}
+  \par\bigskip
+  A shallow slope amplifies the effect of a small change in the midpoint.
+\end{columns}
+\vfill
+\detail{Thin shells and long force ranges only: \quad $\epsilon_{\rm th}<0.1$, \ $m_cR>10$, \ $\mu<0.035$}
+\note{Report, Sections 6.8 and 6.9. Each point compares the MS and AS crossing
+on the horizontal axis to the LBU and BCH crossing on the vertical axis at the
+same density contrast and range. Both published expressions use the same
+Yukawa convention here. Since $\Delta\rcrit\simeq\Delta\qmid/\qlocal'(\rcrit)$
+and the denominator is negative, a higher midpoint brings the crossing closer.
+The median reduction at the \RevMid{} midpoints was \RevMidShift\%.
+The selection uses the thin-shell parameter $\epsilon_{\rm th}$ and the
+interior effective mass $m_c$.}
+\end{frame}
+
+\begin{frame}{The crossing approaches 55\% of the force range}
+\lead{Theory gives the same limit for both pairs\qquad
+\keypoint{$\displaystyle \frac{\rcrit}{\lambda_\infty}\longrightarrow\RevLimit$}}
+\vfill
+\begin{columns}[c,onlytextwidth]
+  \column{.57\textwidth}
+  \limitplot{Theoretical limit}
+  \column{.42\textwidth}
+  \keypoint{The force range grows to the right.}
+  \par\smallskip
+  We decreased $\mu=R/\lambda_\infty$ and increased the density contrast along $\delta=\mu^{-4}$.
+  \par\bigskip
+  \textbf{Numerical check at $\mu=10^{-4}$}
+  \par\smallskip
+  \limittable{Pair}{Limit error}
+  \par\bigskip
+  At $\mu=0.03$, the limit overshoots the LBU--BCH distance by 37.7\%.
+\end{columns}
+\vfill
+\detail{Conditions: $n=1$, linear matter coupling,\quad
+$\mu\to0,\quad\delta\mu^3\to\infty,\quad\mu\log\delta\to0$}
+\note{Report, Section 6.10. The exterior force range is $\lambda_\infty=1/m_\infty$.
+In these units the midpoint condition for both pairs reduces to the same equation,
+$G(z_*)=\log 3-2/3$. Its unique positive root is \RevLimit.
+The plotted points played no part in determining this value. The errors compare
+the limiting prediction with the numerical crossing. Choose a model for the
+distance at which the force will actually be measured.}
 \end{frame}

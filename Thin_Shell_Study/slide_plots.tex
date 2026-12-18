@@ -1,0 +1,81 @@
+% Both talks plot the archived measurements directly, with translated labels.
+\pgfplotsset{
+  talk/.style={
+    width=8.25cm,height=5.9cm,axis lines*=left,
+    tick align=outside,major tick length=1.5pt,
+    axis line style={graytext},tick style={graytext},
+    tick label style={font=\small,text=navy},
+    label style={font=\normalsize,text=navy},
+    every axis plot/.append style={line join=round},
+    legend style={draw=none,fill=none,font=\small,text=navy,
+                  cells={anchor=west},row sep=1.5pt},
+    ymajorgrids,grid style={navy!12},scaled ticks=false,
+    /pgf/number format/1000 sep={}
+  }
+}
+
+% Normalizations q_ms/q_num and q_yms/q_num in thin_shell_scan.npz [-1,-1].
+% If e_MS = a_MS/a_num - 1, Q_grad/Q_num = (Q_MS/Q_num)/(1+e_MS).
+\newcommand{\MSrel}{1.230378789}
+\newcommand{\ASrel}{0.925217932}
+\pgfmathsetmacro{\Midrel}{(\MSrel+\ASrel)/2}
+\newcommand{\chargeplot}[1]{%
+\begin{tikzpicture}
+\begin{axis}[
+  talk,height=5.52cm,xmin=1,xmax=8,ymin=.8,ymax=1.85,
+  xlabel={#1 $r/R$},ylabel={$\qlocal/\qnum$},
+  xtick={1,2,3,4,5,6,7,8},ytick={.8,1,1.2,1.4,1.6,1.8},
+  restrict x to domain=1:8.7,clip mode=individual
+]
+\addplot[orange,thick] coordinates {(1,\MSrel) (8,\MSrel)}
+  node[near end,above,orange] {$\qms/\qnum$};
+\addplot[blue,thick] coordinates {(1,\ASrel) (8,\ASrel)}
+  node[near end,below,blue] {$\qas/\qnum$};
+\addplot[graytext,dashed,thick] coordinates {(1,\Midrel) (8,\Midrel)}
+  node[near end,above,graytext] {$\qmid/\qnum$};
+\addplot[navy,very thick,no marks] table[col sep=comma,x=x,
+  y expr={\MSrel/(1+\thisrow{example_ms_pct}/100)}]
+  {results/crossover/by_distance.csv};
+\addplot[navy,densely dotted,thick] coordinates {(\CrossRef,.8) (\CrossRef,1.59)};
+\addplot[navy,only marks,mark=*,mark size=2.5pt] coordinates {(\CrossRef,\Midrel)};
+\node[anchor=west,navy] at (axis cs:2.65,1.69) {$\rcrit=\CrossRef\,R$};
+\end{axis}
+\end{tikzpicture}}
+
+% One point per (delta,mu); use the sample column rather than the row order.
+\newcommand{\literatureplot}[2]{%
+\begin{tikzpicture}
+\begin{axis}[
+  talk,xmin=4,xmax=13,ymin=4,ymax=13,
+  xlabel={MS--AS \enspace $\rcrit/R$},ylabel={LBU--BCH \enspace $\rcrit/R$},
+  xtick={4,6,8,10,12},ytick={4,6,8,10,12},
+  legend pos=north west,
+  scatter/classes={grid={mark=*,blue,mark size=2.35pt},
+    midpoints={mark=triangle*,orange,mark size=3pt}}
+]
+\addplot[graytext,dashed,thick,forget plot] coordinates {(4,4) (13,13)};
+\addplot[scatter,only marks,scatter src=explicit symbolic]
+  table[col sep=comma,x=ms_as_x,y=lbu_bch_x,meta=sample]
+  {results/reversal/literature.csv};
+\legend{#1,#2}
+\end{axis}
+\end{tikzpicture}}
+
+% Fine-grid results on delta = mu^(-4), plotted towards the asymptotic limit.
+\newcommand{\limitplot}[1]{%
+\begin{tikzpicture}
+\begin{semilogxaxis}[
+  talk,width=7.93cm,x dir=reverse,xmin=.00008,xmax=.04,ymin=.385,ymax=.575,
+  xlabel={$\mu=R/\lambda_\infty$},ylabel={$\rcrit/\lambda_\infty$},
+  xtick={.03,.01,.001,.0001},
+  xticklabels={$0.03$,$0.01$,$10^{-3}$,$10^{-4}$},
+  minor x tick num=0,ytick={.4,.45,.5,.55},legend pos=south east
+]
+\addplot[graytext,thick,dashed] coordinates {(.04,\RevLimit) (.00008,\RevLimit)};
+\addplot[blue,thick,mark=*,mark size=2.25pt] table[col sep=comma,
+  x=mu,y=ms_as_fine_z] {results/reversal/limit.csv};
+\addplot[orange,thick,densely dashed,mark=triangle*,mark size=2.5pt]
+  table[col sep=comma,x=mu,y=lbu_bch_fine_z] {results/reversal/limit.csv};
+\legend{#1,MS--AS,LBU--BCH}
+\end{semilogxaxis}
+\end{tikzpicture}}

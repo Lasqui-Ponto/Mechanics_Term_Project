@@ -105,7 +105,7 @@ $$
 | 자료 | 한국어 | English |
 |---|---|---|
 | 전체 보고서 | [PDF](thin_shell_report_ko.pdf) · [TeX](thin_shell_report_ko.tex) | [PDF](thin_shell_report.pdf) · [TeX](thin_shell_report.tex) |
-| 기존 학기말 발표자료 · 표지 포함 5쪽, 역전 연구 이전 | [PDF](thin_shell_presentation_ko.pdf) · [TeX](thin_shell_presentation_ko.tex) | [PDF](thin_shell_presentation.pdf) · [TeX](thin_shell_presentation.tex) |
+| 오차 상쇄·단일 역전·임계 거리 예측 발표자료 · 표지 포함 6쪽 | [PDF](thin_shell_presentation_ko.pdf) · [TeX](thin_shell_presentation_ko.tex) | [PDF](thin_shell_presentation.pdf) · [TeX](thin_shell_presentation.tex) |
 
 [Term Progress Check PDF](Term_Progress_Check/term_progress_check_ko.pdf) ·
 [TeX](Term_Progress_Check/main.tex) ·
@@ -451,7 +451,8 @@ finite volume과 point-source Yukawa factor의 역할을 보여 줍니다.
 | [`results/stratified_domain_audit.csv`](results/stratified_domain_audit.csv) · [`gate_validation_midpoints.csv`](results/gate_validation_midpoints.csv) | 정밀 영역 검사와 경험적 charge 조건의 별도 검증점 |
 | [`results/study_metrics.json`](results/study_metrics.json) · [`study_numbers.tex`](results/study_numbers.tex) | 지표·실행 환경과 자동 생성 문서 수치 |
 | [`physical_study_en.tex`](physical_study_en.tex) · [`physical_study_ko.tex`](physical_study_ko.tex) | 보고서에 포함되는 실제 단위 분석 본문 |
-| [`physical_slides_en.tex`](physical_slides_en.tex) · [`physical_slides_ko.tex`](physical_slides_ko.tex) | 최종 발표자료 본문 |
+| [`physical_slides_en.tex`](physical_slides_en.tex) · [`physical_slides_ko.tex`](physical_slides_ko.tex) | 발표자료 본문과 발표자 노트 |
+| [`slide_preamble.tex`](slide_preamble.tex) · [`slide_plots.tex`](slide_plots.tex) | 공통 표와 그래프. `results/crossover/`와 `results/reversal/`의 CSV에서 그래프를 그립니다. |
 | [`report_preamble.tex`](report_preamble.tex) · [`slide_preamble.tex`](slide_preamble.tex) · [`study_references.tex`](study_references.tex) | 공통 문서 설정과 참고문헌 |
 
 ## 재현 절차
@@ -475,7 +476,7 @@ Linux/macOS에서는 `python3 -m venv .venv`를 사용하고, 이후 Python 경�
 
 ### 2. 저장된 결과로 PDF 4종만 빌드
 
-필수 도구는 `latexmk`, XeLaTeX, Poppler `pdfinfo`이며, 한국어 문서에는
+필수 도구는 `latexmk`, XeLaTeX, `pgfplots`, Poppler `pdfinfo`이며, 한국어 문서에는
 `Noto Serif CJK KR`, `Noto Sans CJK KR` 글꼴과 한국어 TeX 패키지가 필요합니다.
 Linux 설치 항목은 [문서 CI](../.github/workflows/documents.yml)에 명시되어 있습니다.
 

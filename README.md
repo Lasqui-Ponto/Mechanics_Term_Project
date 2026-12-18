@@ -189,7 +189,9 @@ An independent radial solution predicted all 48 crossings and 120 non-crossings 
 | 보고서 | [PDF](Thin_Shell_Study/thin_shell_report_ko.pdf) · [TeX](Thin_Shell_Study/thin_shell_report_ko.tex) | [PDF](Thin_Shell_Study/thin_shell_report.pdf) · [TeX](Thin_Shell_Study/thin_shell_report.tex) |
 | 발표자료 | [PDF](Thin_Shell_Study/thin_shell_presentation_ko.pdf) · [TeX](Thin_Shell_Study/thin_shell_presentation_ko.tex) | [PDF](Thin_Shell_Study/thin_shell_presentation.pdf) · [TeX](Thin_Shell_Study/thin_shell_presentation.tex) |
 
-**보고서 길잡이** · 6절(5–8쪽)은 오차 상쇄와 임계 거리, 7절은 다른 근사식의 오차, 8절은 원자 간섭계와 챔버 형상, 9절은 지구와 달의 관측을 다룹니다. 발표자료는 임계 거리 연구 이전의 학기말 발표를 보존한 자료입니다.
+**보고서 길잡이** · 6절(5–15쪽)은 오차 상쇄와 임계 거리, 7절은 다른 근사식의 오차, 8절은 원자 간섭계와 챔버 형상, 9절은 지구와 달의 관측을 다룹니다.
+
+**발표자료** · 표지 포함 6쪽으로, 구 가까이에서 두 오차가 상쇄되는 사례부터 정확도 순위가 최대 한 번만 바뀌는 이유, 임계 거리의 수치 예측과 이론적 극한까지 소개합니다.
 
 ## 계산과 검증
 
@@ -235,7 +237,7 @@ Linux와 macOS에서는 `python3 -m venv .venv`로 환경을 만들고 `.venv/bi
 .\.venv\Scripts\python.exe scripts/build_study_documents.py
 ```
 
-문서 빌드에는 `latexmk`, XeLaTeX, 한국어 TeX 패키지, Poppler의 `pdfinfo`,
+문서 빌드에는 `latexmk`, XeLaTeX, `pgfplots`, 한국어 TeX 패키지, Poppler의 `pdfinfo`,
 Noto Serif CJK KR 및 Noto Sans CJK KR 글꼴이 필요합니다.
 PDF와 로그는 `output/ci/study-documents/`에 저장됩니다.
 

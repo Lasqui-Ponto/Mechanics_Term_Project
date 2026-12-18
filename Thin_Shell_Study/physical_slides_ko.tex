@@ -1,72 +1,137 @@
-\begin{frame}{실제 단위와 문헌 결과의 재현}
- \small
- \begin{tabular}{ll}\toprule
- 물리적 입력 & 원천 $R=9.5$ mm, $\rho=2700$ kg\,m$^{-3}$\\
- 계산 영역 & 원천, 잔류 기체, 강철 벽, 외부 공기\\
- 수치 방법 & 구대칭 유한체적법, 감쇠 Newton 반복\\\bottomrule
- \end{tabular}
- \vspace{.15cm}
- \[a_5=-\frac{c^2 Q_t}{M_c}\frac{d\phi}{dr},\qquad
-   \lambda_C=\frac{\hbar c}{m_{\rm eff}}\]
- \centering\small
- \begin{tabular}{lrr}\toprule
- 재현 항목 & 문헌 & 독립 계산\\\midrule
- 원자 가속도 [$10^{-10}$ m\,s$^{-2}$] & 5.0 & \PhysBenchAccel\\
- 빈 챔버 계수 $\xi$ & 0.55 & \PhysXi\\\bottomrule
- \end{tabular}
- \vspace{.2cm}
- \parbox{.96\textwidth}{\centering\small
-  격자 정밀도 검증: 13개 점, 가속도 최대 변화 \PhysRefinementMax\%}
- \vfill\scriptsize
- 문헌 재현 조건: $\Lambda=0.1$ meV, $\beta=10^3$, 원천 10 mm, 챔버 50 mm\\
- 출처: Elder 등, Phys. Rev. D 94, 044051 (2016), 5.1절
+\begin{frame}{구 가까이에서 두 오차가 상쇄되는 이유}
+\lead{반지름 $R$인 구에서 멀리 떨어진 곳의 제5힘은 계수 $Q$에 비례}
+\medskip
+$Q$는 \StudyPoints 개 조건 모두에서 \asname 가 더 정확했지만, $1.5R$에서 가속도는 \keypoint{\CrossNear 개 조건}에서 \msname 가 우세
+\par\vfill
+\textbf{계산 예}\quad 밀도비 $\delta=\rho_{\rm in}/\rho_{\rm out}=10^5$,
+반지름과 작용 범위의 비 $\mu=R/\lambda_\infty=0.3$
+\par\smallskip
+\errortable{근사식}{구 표면의 얇은 층을 계산하는 방법}{$Q$ 오차}{$1.5R$에서 가속도 오차}%
+  {층의 부피만 고려}{층 안의 위치별 기여를 적분}
+\vfill
+\centering
+\detail{수치해에서 구한 $\qnum$을 써도 원거리 공식은 $1.5R$에서 가속도를 16.60\% 작게 예측}
+\cancellation{MS가 $Q$를 과대평가}{원거리 공식이 가속도를 과소평가}
+\note{보고서 6.1절. 균일한 배경에 놓인 고밀도 구에서 $n=1$인 비선형 장의
+경계값 문제를 풀고, 장의 기울기에서 얻은 가속도를 기준으로 삼았습니다.
+MS와 AS가 쓰는 층의 두께는 같습니다. 표의 부호는 수치해에 대한 과대 또는
+과소평가를 나타냅니다. 두 효과는 곱해집니다. AS에서는 두 효과 모두 가속도를 줄입니다.}
 \end{frame}
 
-\begin{frame}{실험 상한에 근거한 민감도와 근사 오차}
- \centering\small
- $a_{95}=5.5\times10^{-6}$ m\,s$^{-2}$, Hamilton 등(2015), 단측 95\% 상한
- \par\vspace{.08cm}
- \includegraphics[width=.94\textwidth]{figures_physical/laboratory_projection.png}\par
- \small
- $\Lambda=2.4$ meV: 경계 $\beta$ = 비선형 \PhysSphereBetaLimit, 얇은 껍질 \PhysThinBetaLimit\\[3pt]
- 경계에서의 근사 편향: 보고된 측정 불확실성의 \PhysBoundaryBiasSigma 배
- \vfill\scriptsize
- 장치 계수: Elder 등(2016)의 3차원 결과, 독립 대조 계산: 구대칭\\
- 왼쪽: 신호/실험 상한, 오른쪽: 근사 편향/실험 불확실성, 회색: 근사 조건 미충족
+\begin{frame}{정확도 순위는 왜 최대 한 번만 바뀔까?}
+\lead{$a_j(r)=Q_j K(r)$\qquad 공통의 Yukawa 함수 $K(r)$와 서로 다른 계수 $\qms>\qas$}
+\smallskip
+\detail{균일한 배경에 고립된 고밀도 구, 선형 물질 결합, 역거듭제곱 퍼텐셜 $V\propto\phi^{-n}$ ($n>0$)}
+\vfill
+\begin{columns}[c,onlytextwidth]
+  \column{.575\textwidth}
+  \chargeplot{중심에서 잰 거리}
+  \column{.415\textwidth}
+  \keypoint{수치해의 가속도를 재현하는 계수}
+  \[
+    \qlocal(r)=\frac{a_{\rm num}(r)}{K(r)}
+  \]
+  $\qlocal$에 더 가까운 계수일수록 더 정확한 가속도를 예측
+  \par\medskip
+  \textbf{두 오차의 크기가 같아지는 거리 $\rcrit$}
+  \[
+    \qlocal(\rcrit)=\qmid=\frac{\qms+\qas}{2}
+  \]
+  균일한 외부 매질에서 $\qlocal$가 단조 감소하므로 중간값을 최대 한 번 통과
+\end{columns}
+\vfill
+\centering
+\textbf{$1.02R$부터 $20R$까지}\qquad
+\keypoint{\CrossSwitch 개}에서 \msname{} 대신 \asname 가 우세해지고,
+\keypoint{\CrossFixed 개}에서는 줄곧 \asname 가 우세
+\note{보고서 6.2, 6.3, 6.6절. 앞의 예에서 검은 곡선은 $\qnum$으로 나눈
+계수입니다. 균일한 외부 매질에 고립된 고밀도 구, 선형 물질 결합,
+$V\propto\phi^{-n}$, $n>0$을 가정합니다. $u=\phi/\phi_\infty$에 대해
+$0<u<1$이므로 $f'(u)=\mu^2u^{-n-2}>\mu^2$입니다. 실제 장과 Yukawa 장의
+기울기를 비교하면 가중 Wronskian의 도함수는 양수이고 무한대에서 Wronskian은
+0입니다. 따라서 $\qlocal'<0$입니다. $n=1$의 \StudyRadiusSamples 개 거리에서
+비교한 결과가 아래의 두 집단입니다.}
 \end{frame}
 
-\begin{frame}{원자와 bulk 탐침의 차폐 응답}
- \centering
- \includegraphics[width=.97\textwidth]{figures_physical/physical_probe_response.png}\par\vspace{.12cm}
- \small
- 원자: 비차폐 응답 $Q_t\simeq1$\\[4pt]
- bulk: 반지름 100 $\mu$m, 밀도 2200 kg\,m$^{-3}$, 근접 위치 $Q_t=\PhysBulkCharge$\\[4pt]
- 탐침의 크기와 밀도에 따른 가속도 응답의 차이
- \vfill\scriptsize
- 계산 조건: $\Lambda=2.4$ meV, $\beta=10^3$, 원천 표면에서 8.8 mm\\
- 응답 근사: 작은 탐침의 국소 외부장과 얇은 껍질 모형
+\begin{frame}{임계 거리를 얼마나 정확히 예측할 수 있을까?}
+\lead{기존 격자 사이의 \CrossTest 개 조건에서 예측값과 비선형 수치해를 비교}
+\medskip
+$1.02R$부터 $20R$까지 \CrossHeld 개 조건에서 순위가 뒤바뀌고, 120개에서는 그대로 유지
+\vfill
+\validationtable{예측 방법}{역전 적중}{오탐}{거리 오차 중앙값}{최대 오차}%
+  {원거리 2차 근사 ($\qas$ 사용)}%
+  {유한요소법 ($\delta,\mu$만 사용)}%
+  {$20R$의 가속도에서 안쪽으로 적분}
+\smallskip
+\detail{거리 오차는 역전을 맞힌 경우에 한해 계산한 $\rcrit$의 절대 상대오차}
+\vfill
+\lead{\keypoint{유한요소법으로 역전 \CrossHeld 건을 모두 예측한 결과, 임계 거리 오차는 최대 \CrossWorstHeld\%}}
+\medskip
+안쪽으로 적분할 때 $20R$의 가속도 입력값을 0.1\% 높이면 거리 오차 중앙값은 3.13\%로 증가
+\note{보고서 6.4, 6.5절. 추가 조건은 두 매개변수의 로그 격자 중점에서 골랐습니다.
+기준값은 비선형 경계값 문제를 풀고 두 오차의 크기가 같아지는 점을 Brent 방법으로 구했습니다.
+유한요소법은 구 안팎에 각각 1,024개 구간을 사용하고, 기준해의 정보 없이 중간값 조건을 풉니다.
+마지막 행은 $20R$에서 계산한 가속도에 맞춰 네 번 반복한 결과입니다.
+오탐은 실제로 역전이 없던 120개 조건에서 역전이 있다고 예측한 횟수입니다.}
 \end{frame}
 
-\begin{frame}{지구--달 관측 가능성과 GM의 퇴화}
- \begin{columns}[T,onlytextwidth]
- \begin{column}{.61\textwidth}
-  \includegraphics[width=\textwidth]{figures_physical/solar_observability.png}
- \end{column}
- \begin{column}{.36\textwidth}
-  \small
-  \[\eta_{EM}\simeq\frac{a_E-a_M}{a_{N,\odot}}\]
-  LLR 불확실성:\\
-  $1.3\times10^{-13}$ (2012)\\[7pt]
-  $\Lambda=2.4$ meV, $\beta=1$:\\
-  $\eta_{EM}=-5.43\times10^{-20}$\\[7pt]
-  \footnotesize 가정: 균일 천체, 공통 은하 평형 장, 선도 차폐 근사
- \end{column}
- \end{columns}
- \vspace{.08cm}
- \small\centering
- 공통 역제곱 성분: $GM_{\rm fit}=GM(1+\alpha)$\\[3pt]
- 식별 정보: 물체별 차등 응답, 작용 범위에 따른 거리 의존성
- \vfill\scriptsize
- LLR 자료: Williams 등, Class. Quantum Grav. 29, 184004 (2012)\\
- 환경 민감도: 가정한 밀도의 0.1배와 10배, 관측 불확실성과의 비교 진단
+\begin{frame}{근사식을 바꾸면 임계 거리는 얼마나 달라질까?}
+\lead{같은 구에서 MS와 AS 대신 두 논문의 근사식 LBU와 BCH를 비교}
+\medskip
+\detail{LBU: L\'evy, Berg\'e, Uzan \qquad BCH: Burrage, Copeland, Hinds}
+\vfill
+\begin{columns}[c,onlytextwidth]
+  \column{.57\textwidth}
+  \literatureplot{기존 격자 \RevGrid 개}{추가 중점 \RevMid 개}
+  \column{.42\textwidth}
+  \keypoint{29개 조건 모두에서 임계 거리 단축}
+  \par\smallskip
+  점선은 두 임계 거리가 같은 경우\\
+  가까이서는 LBU, 멀리서는 BCH 우세
+  \par\bigskip
+  \textbf{기존 격자 \RevGrid 개에서 변화율의 중앙값}
+  \par\smallskip
+  \shifttable{계수의 중간값 $\qmid$}{임계 거리 $\rcrit$}
+  \par\bigskip
+  $\qlocal$ 곡선이 완만할수록 중간값의 작은 변화에도 교차점이 크게 이동
+\end{columns}
+\vfill
+\detail{얇은 층과 긴 작용 범위를 갖는 조건만 선택
+\quad $\epsilon_{\rm th}<0.1$, \ $m_cR>10$, \ $\mu<0.035$}
+\note{보고서 6.8, 6.9절. 가로축은 MS와 AS의 임계 거리, 세로축은
+LBU와 BCH의 임계 거리입니다. 한 점은 같은 밀도비와 작용 범위에서 얻은
+두 값입니다. 두 논문의 식을 같은 Yukawa 함수로 환산했습니다.
+$\Delta\rcrit\simeq\Delta\qmid/\qlocal'(\rcrit)$이고 분모가 음수이므로
+중간값이 오르면 더 가까운 곳에서 만납니다. 중점 \RevMid 개의 거리 감소율 중앙값은
+\RevMidShift\%입니다. $\epsilon_{\rm th}$는 얇은 층의 두께를 나타내는 매개변수,
+$m_c$는 구 내부의 유효질량입니다.}
+\end{frame}
+
+\begin{frame}{고밀도·장거리 극한에서 임계 거리는 작용 범위의 약 55\%}
+\lead{두 쌍의 근사식에서 이론으로 구한 공통 극한값\qquad
+\keypoint{$\displaystyle \frac{\rcrit}{\lambda_\infty}\longrightarrow\RevLimit$}}
+\vfill
+\begin{columns}[c,onlytextwidth]
+  \column{.57\textwidth}
+  \limitplot{이론적 극한값}
+  \column{.42\textwidth}
+  \keypoint{그래프 오른쪽으로 갈수록 $\mu$ 감소}
+  \par\smallskip
+  작용 범위를 늘리고 밀도비를 $\delta=\mu^{-4}$로 높이면서 임계 거리를 계산
+  \par\bigskip
+  \textbf{$\mu=10^{-4}$일 때의 수치 검증}
+  \par\smallskip
+  \limittable{비교 대상}{극한식 오차}
+  \par\bigskip
+  $\mu=0.03$에서는 LBU와 BCH의 임계 거리를 37.7\% 과대평가
+\end{columns}
+\vfill
+\detail{이론적 조건\quad $n=1$, 선형 물질 결합,\quad
+$\mu\to0,\quad\delta\mu^3\to\infty,\quad\mu\log\delta\to0$}
+\note{보고서 6.10절. $\lambda_\infty=1/m_\infty$는 구 밖의 작용 범위입니다.
+거리를 이 단위로 재면 두 쌍의 중간값 조건에서 같은 방정식
+$G(z_*)=\log 3-2/3$을 얻습니다. 유일한 양의 근이 \RevLimit 입니다.
+그래프의 점들은 이 값을 정하는 데 쓰지 않았습니다. 표의 오차는 수치해를
+기준으로 계산한 극한식의 상대오차입니다. 결론은 관측 거리에 맞춰 근사식을
+선택해야 한다는 것입니다.}
 \end{frame}
