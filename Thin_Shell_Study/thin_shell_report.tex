@@ -1,9 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \input{report_preamble.tex}
 \graphicspath{{figures/}}
-\hypersetup{pdftitle={Chameleon Screening: Approximation Accuracy and Experimental Observability},pdfauthor={Donggyu Lee}}
-\title{\bfseries\Large Chameleon Screening and Experimental Observability\\[4pt]
-\large Thin-Shell Accuracy, Physical Laboratory Signals,\newline and Conditional Earth--Moon Tests}
+\hypersetup{pdftitle={Error Cancellation in Chameleon Fifth-Force Predictions},pdfauthor={Donggyu Lee}}
+\title{\bfseries\Large Error Cancellation in Chameleon Fifth-Force Predictions\\[4pt]
+\large When Does Distance Reverse the Ranking of Two Approximations?}
 \author{Donggyu Lee\\\small Department of Physics and Astronomy, Seoul National University\\
 \small Rudimentary Mathematical Methods of Physics Term Project}
 \date{28 November 2026}
@@ -11,420 +11,459 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How much does a force approximation shift the matter coupling $\beta$ at
-which a prediction reaches an experimental limit? For $V=\Lambda^5/\phi$
-we solve the nonlinear field in a spherical vacuum chamber and locate
-the crossing of the 2015 atom-interferometer acceleration limit. At all
-\RootValid\ values of $\Lambda$ passing the applicability checks on both
-meshes, the thin-shell approximation places the crossing about 7\% lower.
-At the nonlinear crossing, the acceleration difference amounts to
-\RootBiasLow--\RootBiasHigh\ times the reported uncertainty on the baseline mesh.
-Chamber shape can also change the predicted direction. With a central
-aluminium sphere at $\Lambda=2.4$ meV and $\beta=10^3$, the acceleration
-30 mm from the centre points outward in a spherical chamber and inward in a
-cylindrical one. At 18.3 mm, the spherical prediction is \GeoContrast\%
-larger. The difference from the published \GeoLit\% excess remains unresolved.
-An Earth--Moon example examines how differences in screening and the fitting
-of $GM$ affect the observable signal.
+Does a better far-field amplitude predict the fifth force better nearby?
+For an isolated chameleon sphere, integrating over the shell improved the
+far-field charge in all \StudyPoints\ cases at $n=1$. Yet at $1.5R$ the
+shell volume alone gave a better acceleration in \CrossNear\ cases
+because two errors partly cancelled.
+
+For all inverse powers $n>0$ we prove that two constant charges with the
+same Yukawa kernel can switch rank at most once. Replacing our pair by
+two published exterior profiles reduced the crossing distance by a median
+\RevShift\% on \RevGrid\ selected grid points. In a joint high-density,
+long-range limit at $n=1$, the crossing for both pairs approaches
+$\RevLimit$ times the exterior interaction range. We test this prediction
+against numerical solutions without fitting the limiting constant.
 \end{abstract}
 
 \section{Research question and scope}
-In chameleon screening, the strength and range of a scalar-mediated force depend
-on the surrounding matter density \cite{KhouryPRL,KhouryPRD}. Even with a large
-microscopic matter coupling, a dense body's nearly constant interior field can
-suppress its external fifth force. The effective scalar charge describes its
-external force strength; the long-range thin-shell approximation provides a
-simple estimate of this charge. We call the force-producing body the source
-and the responding test particle the probe. Predicting an observable requires
-examining both the charge estimate and its conversion into probe acceleration.
+A chameleon field mediates a fifth force whose range decreases with
+increasing density \cite{KhouryPRL,KhouryPRD}. In a dense sphere, the
+field can be nearly uniform throughout the interior. Only a thin layer
+near the surface then contributes appreciably to the external force.
+The effective \emph{scalar charge} $Q$ measures this contribution.
 
-The first-semester project visualized screening through field profiles and
-test-particle trajectories. Feedback called for clearer numerical methods and
-verification, physical interpretations of dimensionless variables, and a link
-to actual detection sensitivities. This study extends the question from how
-much the force is suppressed to how accurately it must be predicted and what
-signatures can be distinguished in an observation.
+Our first-semester project showed how screening affects trajectories.
+Here we ask what to compare when selecting an approximation. The charge
+sets the amplitude far from a sphere, whereas a particle accelerates in
+response to the local field gradient. An approximation that works at one
+distance may fail at another.
 
-We ask three questions. How accurately does the thin-shell approximation
-predict the scalar charge and the acceleration at the probe? How much does
-this error shift the coupling at which the prediction reaches an experimental
-limit? Finally, how does chamber shape affect the magnitude and direction
-of the force when we solve the same nonlinear equation in both chambers?
-The local acceleration depends on the field gradient. An interferometer
-measures the resulting phase shift, so we use its measurement protocol
-and uncertainty to assess observability.
+Earlier work accounted for finite effective masses inside spheres
+\cite{TamakiTsujikawa} and modeled laboratory geometries
+\cite{Elder2016,Schlogel2016}. We compare two estimates of $Q$ with a
+common radial kernel. Section~\ref{sec:cross} derives the condition for
+a change in ranking and tests three predictions of the crossover distance
+with different input requirements. Section~\ref{sec:general} generalizes
+the result. We then compare two published formulas and derive a limiting
+distance in Section~\ref{sec:limit}.
 
-Thin-shell and no-shell matched solutions with finite interior effective mass
-have been studied \cite{TamakiTsujikawa}, as have numerical fields in realistic
-apparatus geometries \cite{Elder2016,Schlogel2016}. We first compare the
-approximation and the nonlinear solution in the same sphere, then compare
-spherical and cylindrical vessels using the same solver. These comparisons
-separate the effects of approximation and chamber shape.
-Section~\ref{sec:physical} presents the experimental comparison;
-Section~\ref{sec:auxiliary} separates two sources of error in the isolated
-sphere. Code and data are available in the
-\href{https://github.com/Lasqui-Ponto/Mechanics_Term_Project/tree/main/Thin_Shell_Study}{public study repository}.
+To assess the experimental relevance of these errors,
+Section~\ref{sec:physical} examines an atom interferometry limit and
+the influence of chamber shape. Section~\ref{sec:solar} compares the
+predicted relative acceleration of Earth and the Moon with observations.
+The \href{https://github.com/Lasqui-Ponto/Mechanics_Term_Project/tree/main/Thin_Shell_Study}{project repository}
+contains the code and baseline data.
 
 \section{Physical model and normalization}
-Use natural units $\hbar=c=1$ and the reduced Planck mass
-$\mpl=(8\pi G)^{-1/2}$. For a positive scalar field take
+We work in natural units ($\hbar=c=1$) and use the reduced Planck mass
+$\mpl=(8\pi G)^{-1/2}$. For a positive scalar field $\phi$, we choose
+the potential $V$ and matter coupling function $A$ to be
 \begin{equation}
  V(\phi)=\frac{\Lambda^5}{\phi},\qquad A(\phi)=e^{\phi/M_c},
  \qquad M_c=\frac{\mpl}{\beta}.
 \end{equation}
-The static weak-gravity equation is
+Here $\Lambda$ sets the energy scale of the potential and $\beta$ is the
+dimensionless coupling to matter. In the weak-gravity limit, a static
+field in matter of density $\rho$ obeys
 \begin{equation}
  \nabla^2\phi=-\frac{\Lambda^5}{\phi^2}+\frac{\rho}{M_c}e^{\phi/M_c}.
 \end{equation}
-To make the approximation explicit, define $x=r/R$, $u=\phi/\phi_\infty$,
-$\widetilde\rho=\rho/\rho_\infty$, and $D=\phi_\infty/M_c$. The full
-dimensionless equation has coefficients
+Consider a sphere of radius $R$ in a uniform medium of density $\rho_\infty$.
+Let $\phi_\infty$ be the field far from the sphere. With $x=r/R$,
+$u=\phi/\phi_\infty$, $\widetilde\rho=\rho/\rho_\infty$ and $D=\phi_\infty/M_c$,
+the spherically symmetric equation becomes
 \begin{equation}
  u''+\frac2x u'=-\frac{A_0}{u^2}+B_0\widetilde\rho e^{Du},
  \quad A_0=\frac{\Lambda^5R^2}{\phi_\infty^3},\quad
  B_0=\frac{\rho_\infty R^2}{M_c\phi_\infty}.
 \end{equation}
-At the exact ambient minimum $A_0=B_0e^D$ and
-$(m_\infty R)^2=A_0(2+D)$. The isolated-sphere calculation takes the $D\to0$
-limit in which the matter coupling can be linearized.
-In that limit
+Primes denote derivatives with respect to $x$. At the minimum of the
+ambient effective potential, $A_0=B_0e^D$ and $(m_\infty R)^2=A_0(2+D)$,
+where $m_\infty$ is the effective mass in the surrounding medium.
+For the isolated sphere we linearize $A$ in the limit $D\to0$.
+The equilibrium field, effective mass and force range are then
 \begin{equation}
  \phi_{\min}=\left(\frac{\Lambda^5M_c}{\rho}\right)^{1/2},\qquad
  m_{\rm eff}^2=\frac{2\Lambda^5}{\phi_{\min}^3},\qquad
  \lambda_C=m_{\rm eff}^{-1}.
 \end{equation}
-The two inputs are $\delta=\rho_c/\rho_\infty$ and $\mu=m_\infty R$:
+Two ratios specify the boundary value problem: the density contrast
+$\delta=\rho_c/\rho_\infty$ and the radius in units of the ambient
+force range, $\mu=m_\infty R$. The field satisfies
 \begin{equation}
  u''+\frac2x u'=\frac{\mu^2}{2}[\widetilde\rho(x)-u^{-2}],
  \quad \widetilde\rho=\begin{cases}\delta,&x<1,\\1,&x>1,\end{cases}
  \quad u'(0)=0,\quad u(\infty)=1.
  \label{eq:bvp}
 \end{equation}
-Consequently $u_c=\delta^{-1/2}$ and $m_cR=\mu\delta^{3/4}$.
+At the density $\rho_c$ inside the sphere, the equilibrium field is
+$u_c=\phi_c/\phi_\infty=\delta^{-1/2}$ and the effective mass satisfies
+$m_cR=\mu\delta^{3/4}$.
 
-\subsection{Thin-shell parameter and relative shell thickness}
-The normalization uses the total body mass
-$M_s=4\pi\rho_cR^3/3$ and $\Phi_N=GM_s/R$. Define
+\subsection{The thin-shell parameter and the thickness of the shell}
+For a sphere of mass $M_s=4\pi\rho_cR^3/3$, the magnitude of the Newtonian
+potential at the surface is $\Phi_N=GM_s/R$. The thin-shell parameter is
 \begin{equation}
  \eps\equiv\frac{\phi_\infty-\phi_c}{6\beta\mpl\Phi_N}
  =\frac{2(1-\delta^{-1/2})}{\mu^2\delta}.
  \label{eq:eps}
 \end{equation}
-This thin-shell parameter is defined by the field difference and Newtonian
-potential. Its relation to relative shell thickness includes a correction from
-the interior effective mass. In the large-interior-mass asymptotics,
-$\eps\simeq\Delta R/R+1/(m_cR)$; identifying it with $\Delta R/R$ requires
-the latter correction to be negligible \cite{TamakiTsujikawa}.
-For example, at $(\delta,\mu)=(10^5,0.1)$ the parameter is $1.99\times10^{-3}$
-while $1/(m_cR)=1.78\times10^{-3}$. The shell radius used below is therefore
-an input to an approximation model defined from $\eps$.
+The relation between $\eps$ and the fractional thickness $\Delta R/R$
+depends on the interior effective mass. For large $m_cR$,
+$\eps\simeq\Delta R/R+1/(m_cR)$ \cite{TamakiTsujikawa}.
+The correction can still be comparable to $\eps$: at $(\delta,\mu)=(10^5,0.1)$,
+$\eps=1.99\times10^{-3}$ and $1/(m_cR)=1.78\times10^{-3}$.
+We therefore treat the shell thickness inferred from $\eps$ in the next
+section as a model assumption.
 
-\section{Charge models and the ablation control}
-All charge predictions below use the same surface-referenced tail convention.
-The clipped leading long-range law is
+\section{Approximating the scalar charge of an isolated sphere}
+We express all charges as coefficients of the Yukawa solution measured
+from the surface. When the force range greatly exceeds the radius of the
+sphere, the simplest estimate is
 \begin{equation}
  \qlr=\min(3\eps,1),\qquad \mu\ll1.
 \end{equation}
-Clipping at one is already an interpolation through the transition, rather
-than a controlled expansion there. Two finite-range amplitude hypotheses are
+Capping $3\eps$ at unity interpolates to the unscreened limit.
+At finite range, we compare two models. One assigns this amplitude
+to the surface; the other treats the source as a point at the center:
 \begin{equation}
  \qsurf=\qlr,\qquad \qctr=e^{-\mu}\qlr.
 \end{equation}
-These models predict charge in the same surface-referenced convention.
-For a fixed solution, changing from
-$e^{-\mu(x-1)}/x$ to $e^{-\mu x}/x$ simply changes the coefficient by
-$Q^{\rm center\ reference}=e^\mu Q^{\rm surface\ reference}$ and leaves
-the field and force invariant. Here ``surface amplitude'' denotes the model
-using $\qlr$ in this convention. Finite-mass matching supplies more detailed
-approximations than these two simple hypotheses \cite{TamakiTsujikawa}.
+These models predict different fields at the same radius. A change of
+reference alone would leave the field and force unchanged: replacing
+$e^{-\mu(x-1)}/x$ by $e^{-\mu x}/x$ would multiply the coefficient by $e^\mu$.
+Tamaki and Tsujikawa \cite{TamakiTsujikawa} give a more detailed treatment
+that accounts for the effective mass when matching the two solutions.
 
-A massless matching model with a frozen core gives the assumed radius fraction
-$q=\sqrt{\max(1-2\eps,0)}$ and active-shell volume fraction
+We next estimate the fraction of the sphere that contributes to the force.
+Matching a constant core field to a solution with zero exterior effective mass
+gives a core radius $qR$, where $q=\sqrt{\max(1-2\eps,0)}$.
+The fraction of the volume in the surrounding shell is
 \begin{equation}
  \qms=\frac{V_{\rm shell}}{V_{\rm source}}=1-q^3.
 \end{equation}
-This construction is an approximation; the finite-$\mu$ core is not rematched
-self-consistently. To isolate the extra radial weighting, compare
+We keep this value of $q$ even at finite $\mu$. To isolate the effect of
+the radial distribution of mass within the shell, we compare
 \begin{align}
  \qpv&=e^{-\mu}(1-q^3),\\
  \qas&=\frac{3e^{-\mu}}{\mu^3}[g(\mu)-g(\mu q)],
  \qquad g(z)=z\cosh z-\sinh z.
  \label{eq:ablation}
 \end{align}
-Both have the same assumed active volume and point Yukawa factor; only
-$\qas$ includes the additional spherical radial weight. In the fully active
-limit the exact linear uniform-sphere result also contains the background
-subtraction $1-\delta^{-1}$:
+Both expressions use the same shell volume and Yukawa factor $e^{-\mu}$.
+The first treats the shell as a point at the center; the second weights each
+layer by its radius. In the linear problem the entire sphere contributes,
+and the exact solution for a uniform sphere includes a correction for the
+background density:
 \begin{equation}
  Q_{\rm lin}=(1-\delta^{-1})\frac{3e^{-\mu}}{\mu^3}g(\mu).
 \end{equation}
-The shell models omit this small background term on the high-contrast grid.
-It is retained in the weak-source verification.
+We approximate $1-\delta^{-1}$ by unity in the shell models at high
+density contrast. We retain it when testing the solver in the limit of
+a weak perturbation.
 
-\section{Asymptotic charge and local acceleration}
-In the linear exterior region define the numerical charge by
+\section{From the far-field charge to the local acceleration}
+Far enough from the sphere, the field equation becomes linear to good
+accuracy. We define the numerical charge $\qnum$ by
 \begin{equation}
  u=1-s\qnum\frac{e^{-\mu(x-1)}}x,\qquad s=\frac{\mu^2\delta}{6}.
 \end{equation}
-Two estimators, used only in a suitable tail interval, are
+The field value and its gradient give two estimates of the charge:
 \begin{equation}
  Q_A=\frac{x(1-u)e^{\mu(x-1)}}s,\qquad
  Q_\nabla=\frac{x^2u'e^{\mu(x-1)}}{s(1+\mu x)}.
 \end{equation}
-The reported $\qnum$ is the median of $Q_A$ where the nonlinear exterior source
-and its linearization differ by less than 2\%. Agreement with $Q_\nabla$
-checks tail extraction; it does not establish linearity near the source.
+We take $\qnum$ to be the median of $Q_A$ over the interval where the
+nonlinear source term in the exterior equation differs from its linear
+approximation by less than 2\%. We check that $Q_\nabla$ agrees with
+$Q_A$ over that interval.
 
-For a small, non-backreacting probe with a supplied response factor $Q_t$, the
-nonlinear reference and the Yukawa-tail prediction are respectively
+Consider a probe with response $Q_t$ that perturbs the field negligibly.
+We define the 5th force ratio as $\alpha=|a_5|/a_N$. The gradient of the
+nonlinear solution and the far-field Yukawa formula give, respectively,
 \begin{align}
  \ad(x)&=\left|\frac{a_5}{a_N}\right|_{\rm direct}
       =\frac{2\beta^2Q_t}{s}x^2u'_{\rm num}(x),\label{eq:direct}\\
  \at(Q,x)&=2\beta^2Q_tQ(1+\mu x)e^{-\mu(x-1)}.
  \label{eq:tail}
 \end{align}
-Here $a_N=GM_s/(R^2x^2)$ is the Newtonian acceleration from the total source
-mass $M_s$. We call $\alpha=|a_5|/a_N$ the 5th force ratio. The isolated-sphere
-comparison fixes $\beta=Q_t=1$; Section~\ref{sec:physical} computes probe
-responses from physical sizes and densities.
+Here $a_N=GM_s/(R^2x^2)$ is the Newtonian acceleration due to the total source
+mass $M_s$. We set $\beta=Q_t=1$ for the isolated sphere. For the laboratory
+calculations in Section~\ref{sec:physical}, we estimate $Q_t$ from the size
+and density of the probe.
 
-There are two distinct multiplicative errors:
+The ratio of the prediction for charge model $j$ to the direct calculation
+factors into two terms:
 \begin{equation}
  \frac{\at(Q_j,x)}{\ad(x)}
  =\frac{Q_j}{\qnum}\,\frac{\at(\qnum,x)}{\ad(x)}.
  \label{eq:factorization}
 \end{equation}
-Thus charge error and propagation error can reinforce or cancel each other.
-A charge-accuracy ranking need not be a local-force-accuracy ranking.
+The first factor isolates the charge error. The second measures the
+error of the far-field formula with the numerical charge. These errors
+can reinforce or cancel each other, so the most accurate charge model
+need not predict the local acceleration most accurately.
 
-\section{Numerical method and verification}
-The density jump at $x=1$ is preserved with separate inner and outer
-collocation domains mapped to a shared coordinate. The solver matches both
-$u$ and $u'$ at the surface. At the finite outer boundary it imposes the
-asymptotic Robin condition
-$u'(x_{\max})=(\mu+1/x_{\max})[1-u(x_{\max})]$.
-The charge-scaled variables $x(u-1)=sv$, or $u=\exp(sv/x)$ when positivity
-is helpful, improve conditioning. Both represent the same nonlinear equation;
-they are not thin-shell inputs to the BVP.
-The Robin condition is asymptotic: in the logarithmic representation it is
-imposed on $x\log u/s$ to the same linear-tail order. The domain audit checks
-the effect of the remaining nonlinear boundary terms.
+\section{Numerical solution and verification for an isolated sphere}
+To resolve the density jump at $x=1$, we solve the interior and exterior
+problems on separate domains mapped to a common coordinate interval.
+We require continuity of $u$ and $u'$ at the surface. The far-field Yukawa
+solution gives the Robin condition
+$u'(x_{\max})=(\mu+1/x_{\max})[1-u(x_{\max})]$ at the outer boundary.
+We improve numerical conditioning by setting $x(u-1)=sv$ and use
+$u=\exp(sv/x)$ when we need to enforce positivity. In the latter case we
+apply the boundary condition to $v=x\log u/s$ to the same order in the
+linear approximation. We test this approximation by moving the boundary outward.
 
-SciPy's fourth-order collocation algorithm solves a $25\times29$ logarithmic
-grid over $10^2\leq\delta\leq10^5$ and $10^{-3}\leq\mu\leq0.3$,
-nominally at $x_{\max}=160$ with
-tolerance $2\times10^{-4}$. Every point converges. The solution is sampled
-directly at \StudyRadiusSamples\ probe radii in $1.02\leq x\leq20$, including
-$1.05,1.5,2,3,5,10$. The weak-source uniform-sphere benchmark has maximum
-relative charge error $\StudyWeakError$.
+We solved \cref{eq:bvp} using the fourth-order collocation method in SciPy's
+\texttt{solve\_bvp}. The logarithmic grid contained $25\times29$ points over
+$10^2\leq\delta\leq10^5$ and $10^{-3}\leq\mu\leq0.3$. With a nominal
+$x_{\max}=160$ and tolerance $2\times10^{-4}$, the solver converged at all
+\StudyPoints\ points. For each solution we evaluated the acceleration at
+\StudyRadiusSamples\ radii from $1.02R$ to $20R$, including $r/R=1.05,1.5,2,3,5,10$.
+In the weak perturbation limit, the maximum relative error in $Q$ was
+$\StudyWeakError$ compared with the analytical solution for a uniform sphere.
 
 \begin{figure}[H]\centering
  \includegraphics[width=\textwidth]{verification.png}
- \caption{Analytic-limit, resolution, and tail-estimator checks. Agreement of
- the two tail estimators is a diagnostic within one BVP solution, not a second
- independent field solver.}
+ \caption{Comparison with the analytical solution, grid convergence and
+ agreement between the two charge estimates. We derive $Q_A$ and $Q_\nabla$
+ from the value and gradient of the same numerical solution.}
 \end{figure}
 
-The refined audit selects corners, representative points, points near the
-charge-model 10\% boundaries, the tail/direct threshold flips, and the largest
-local-force error. At \StudyAuditPoints\ points it compares $160R$ and $240R$
-with tightened tolerances. The largest charge change is \StudyAuditChargeMax\%.
-Across the sampled probe radii the largest local-force difference between the
-scan and refined solution is \StudyAuditForceMax\%; the direct threshold
-classification changes at \StudyAuditForceFlips\ audited points. This supports
-the reported contrasts but is not a convergence certificate for every grid
-point or a continuous parameter-space bound.
+We tightened the tolerances at \StudyAuditPoints\ points, including
+grid corners, representative cases, points near the 10\% charge error
+contour, threshold disagreements and the largest local error.
+Moving the outer boundary from $160R$ to $240R$ changed $Q$ by at most
+\StudyAuditChargeMax\%. The maximum change in local acceleration between
+the original and refined calculations was \StudyAuditForceMax\% across
+all sampled radii. Refinement changed the direct threshold classification
+at \StudyAuditForceFlips\ points.
 
-\input{physical_study_en.tex}
+\input{crossover_en.tex}
+\input{reversal_en.tex}
+\clearpage
 
-\section{Supporting dimensionless approximation benchmark}
+\section{Where the approximations fail for an isolated sphere}
 \label{sec:auxiliary}
-\subsection{Charge accuracy and what the ablation establishes}
+In a chamber, both the source and the wall contribute to the field gradient.
+Removing the wall lets us examine the two factors in \cref{eq:factorization}
+separately.
+\subsection{Does the distribution of mass within the shell matter?}
 \begin{figure}[H]\centering
- \includegraphics[width=.94\textwidth]{profiles_and_charge_extraction.png}
- \caption{Representative unscreened, transitional, and strongly screened
- solutions. The charge plateau is extracted from the exterior solution.}
+ \includegraphics[width=\textwidth]{profiles_and_charge_extraction.png}
+ \caption{(a) Field profiles for three degrees of screening. The dotted line
+ marks the surface. (b) Relative difference between the amplitude and gradient
+ estimates. Dots mark the first sample in each far-field interval.}
+ \label{fig:profilegap}
 \end{figure}
+The three far-field intervals in \cref{fig:profilegap} start at different
+radii. In each case $Q_A$ and $\qx$ agree more closely at larger radii.
+The largest relative difference was \StudyEstimatorMax\% over all three
+intervals and \StudyEstimatorFar\% for samples at $r\geq100R$.
 \begin{figure}[H]\centering
  \includegraphics[width=\textwidth]{accuracy_atlas.png}
- \caption{Signed charge errors against the numerical asymptotic charge.
- Black contours mark 10\% error. The first two panels compare finite-range
- amplitude hypotheses in one common normalization.}
+ \caption{Color shows $\log_{10}(Q_{\rm model}/\qnum)$. Positive values
+ indicate overestimates and negative values indicate underestimates.
+ Black contours mark an absolute relative error of 10\%. The first two panels
+ compare $\qsurf$ and $\qctr$ with the same normalization.}
 \end{figure}
 \begin{table}[H]\centering\small
- \caption{Charge errors on the logarithmic grid. Coverage counts are not probabilities.}
+ \caption{Absolute relative error in $Q$ compared with $\qnum$. The last
+ column counts grid points with errors no greater than 10\%.}
  \begin{tabular}{lrrr}\toprule
  Model & Median error & Maximum & Within 10\%\\\midrule
  \StudyChargeRowsEN
  \bottomrule\end{tabular}
  \label{tab:charge}
 \end{table}
-The simpler $\qpv$ and the radial integral both reach \StudyASWithin\%
-coverage. The former has the smaller median and maximum errors, whereas the
-integral has a slightly smaller 90th-percentile error (recorded in the data).
-The extra radial weight changes $\qpv$ by at most \StudyRadialMax\% on this grid.
-The evidence supports an effective combined finite-volume/Yukawa correction;
-it does not identify radial weighting as necessary for the observed improvement.
+The $\qpv$ model combines the shell volume with the Yukawa factor for a
+point source. Adding the radial weights in $\qas$ raised the predicted
+charge at every grid point. The median increase was \StudyRadialMedian\%
+and the largest was \StudyRadialMax\%. At fixed $\mu$, the weights could
+either reduce or increase the error, depending on the density contrast
+(\cref{fig:radialweight}b). Both models were within 10\% of $\qnum$ at
+\StudyASWithin\% of grid points.
 
 \begin{figure}[H]\centering
  \includegraphics[width=\textwidth]{charge_comparison.png}
- \caption{Ablation control added to the charge comparison. Dashed gray is the
- point-factor plus finite-volume model; shaded bands run from median to
- 90th-percentile error within bins of $\eps$.}
+ \caption{(a) Increase in $\qas$ relative to $\qpv$. The dashed line marks
+ the grid median. (b) Difference in absolute relative errors
+ $E_i^Q=100|Q_i/\qnum-1|$, in percentage points. AS is closer to $\qnum$
+ above zero and PV below zero.}
+ \label{fig:radialweight}
 \end{figure}
 
-The empirical long-range charge filter $\eps<0.1$, $m_cR>10$, $\mu<0.035$
-passes \StudyGatePoints\ grid points (\StudyGateCoverage\% coverage) and
-\StudyGateHeldout\ held-out log-midpoints at 10\% accuracy. It is a narrow
-empirical check, not a universal sufficient condition. On this high-contrast
-grid, $\eps(m_cR)^2=2(\sqrt\delta-1)$ makes $m_cR>10$ redundant once
-$\eps<0.1$ holds; the scan cannot independently establish the role of that cut.
+We also examined when the long-range estimate $\qlr$ works well. Only
+\StudyGatePoints\ grid points (\StudyGateCoverage\%) satisfied all three
+conditions $\eps<0.1$, $m_cR>10$ and $\mu<0.035$. Errors were within
+10\% at all of these points and at \StudyGateHeldout\ additional midpoints
+of the logarithmic grid that met the same conditions.
 
-\subsection{Distance-dependent validity of the tail force}
+Two of the conditions are linked on this grid. Since
+$\eps(m_cR)^2=2(\sqrt\delta-1)$ and $\delta\geq100$, the first condition
+already implies $m_cR>10$. Testing the effect of the mass condition
+separately would require calculations at lower density contrasts.
+
+\subsection{How far from the sphere is the far-field formula accurate?}
 \begin{figure}[H]\centering
  \includegraphics[width=\textwidth]{force_validity_map.png}
- \caption{(a) Force error at $1.5R$ using the numerical charge itself.
- (b) First sampled radius satisfying 10\% error at every later sampled radius
- through $20R$. (c) Error statistics versus radius. The sampled boundary is not
- a proof of continuous validity between samples or beyond $20R$.}
+ \caption{(a) Acceleration error at $1.5R$ using $\qnum$ in the far-field
+ formula. (b) Smallest sampled radius from which the error stays within 10\%
+ at every sampled radius through $20R$. (c) Error statistics for
+ \StudyRadiusSamples\ radii from $1.02R$ to $20R$.}
  \label{fig:distance}
 \end{figure}
 \begin{table}[H]\centering\small
- \caption{Numerical-charge tail force versus the direct nonlinear gradient.}
+ \caption{Error in the far-field acceleration using $\qnum$, relative to
+ the acceleration from the nonlinear field gradient.}
  \begin{tabular}{rrrr}\toprule
  $r/R$ & Median error & Maximum error & Points above 10\%\\\midrule
  \StudyDistanceRows
  \bottomrule\end{tabular}
 \end{table}
-Even exact knowledge of the asymptotic charge does not remove the near-source
-propagation error. At $1.5R$, \StudyForceNearFailures\ points exceed 10\% and
-the largest error is \StudyForceNearMax\%. On the sampled radial grid all points
-have reached the 10\% target by $r/R=\StudyValidityRadiusMax$, with all later
-samples also passing. The fixed $5R$ and $10R$ slices are stronger empirical
-checks at the corresponding sampled radii, with maximum errors of
-\StudyForceFiveMax\% and \StudyForceTenMax\%.
+Even with the numerical charge, the far-field formula can be inaccurate
+near the sphere. At $1.5R$ the error exceeded 10\% in \StudyForceNearFailures\
+of \StudyPoints\ cases and reached a maximum of \StudyForceNearMax\%.
+From $r/R=\StudyValidityRadiusMax$ through $20R$, the error stayed within
+10\% for all cases at every sampled radius. The maximum errors at $5R$
+and $10R$ fell to \StudyForceFiveMax\% and \StudyForceTenMax\%, respectively.
 
 \begin{table}[H]\centering\small
- \caption{The same charge models used to predict the local force at $1.5R$.}
+ \caption{Relative error in the acceleration at $1.5R$ using the charge
+ predicted by each model.}
  \begin{tabular}{lrrr}\toprule
  Model & Median error & Maximum & Within 10\%\\\midrule
  \StudyLocalForceRowsEN
  \bottomrule\end{tabular}
 \end{table}
-For example, $\qas$ gives \StudyASWithin\% charge coverage but
-\StudyASLocalWithin\% local-force coverage at this radius, with maximum local
-error \StudyASLocalMax\%. This change follows the error factorization in
-\cref{eq:factorization}; a favorable charge benchmark alone is insufficient.
+For $\qas$, the fraction of points with errors within 10\% fell from
+\StudyASWithin\% for the charge to \StudyASLocalWithin\% for the acceleration
+at $1.5R$. The maximum acceleration error was \StudyASLocalMax\%.
+This difference illustrates the importance of the second factor in
+\cref{eq:factorization}: the error in using the far-field formula.
 
-\subsection{Illustrative 5th force ratio classifications}
-The map now uses \cref{eq:direct} at $1.5R$ as its numerical reference and
-$\alpha_\star=\StudyThreshold$ as an illustrative threshold. The tail computed
-from $\qnum$ disagrees with that reference at \StudyTailFlips\ points. The
-surface-amplitude and center-point hypotheses disagree with the direct result
-at \StudySurfaceFlips\ and \StudyCenterFlips\ points, respectively. Their median
-contour shifts are $\StudySurfaceShift$ and $\StudyCenterShift$ dex; these are
-log-grid interpolations, not resolved continuous boundaries. Their mutual
-decision disagreement is \StudyAnsatzDisagreement\ points and both are wrong
-at \StudyBothWrong\ points for this threshold.
+\subsection{Sensitivity to the 5th force ratio threshold}
+We used an illustrative threshold $\alpha_\star=\StudyThreshold$ at $1.5R$
+to test how often the choice of approximation changes the classification.
+Section~\ref{sec:physical} uses the experimental acceleration limit $a_{95}$.
+
+With $\qnum$ in the far-field formula, the classification
+$\alpha\geq\alpha_\star$ differed from the direct calculation at
+\StudyTailFlips\ of \StudyPoints\ points. The predictions based on $\qsurf$
+and $\qctr$ fell on opposite sides at \StudyAnsatzDisagreement\ points
+(\cref{fig:decisions}). At A, B and D the center-point model fell below
+the threshold while the direct calculation exceeded it. At C the direct
+result was 0.9994 times the threshold, but the surface-amplitude model gave
+1.0155 times the threshold.
+
+For each density contrast, we interpolated on the logarithmic grid to find
+the first $\mu$ where $\alpha=\alpha_\star$. The median absolute shift
+$|\Delta\log_{10}\mu|$ from the direct result was $\StudySurfaceShift$ dex
+for $\qsurf$ and $\StudyCenterShift$ dex for $\qctr$.
 
 \begin{figure}[H]\centering
  \includegraphics[width=\textwidth]{detectability_map.png}
- \caption{Local force-ratio threshold map. White is the direct-gradient contour;
- the numerical-charge tail and two simple amplitude predictions are shown
- separately. The third panel divides the larger absolute bias of the two
- approximations by the selected threshold.}
+ \caption{(a) Direct 5th force ratio. The white contour marks $\ad=\alpha_\star$.
+ (b) Threshold contours in the orange box. The two approximate charges give
+ different classifications at A--D. (c) Ratios $\alpha/\alpha_\star$ at
+ these points. Orange cells disagree with the direct result on whether the
+ ratio reaches 1.}
+ \label{fig:decisions}
 \end{figure}
-The separate sensitivity table spans $\alpha_\star=0.001,0.003,0.01,0.03,0.1,0.3,1$.
-All-above and all-below cases are legitimate outputs: if no contour crosses the
-grid, contour displacement is recorded as null rather than causing a reduction
-of an empty array. No claim about arbitrary thresholds follows from one map.
+We repeated the comparison for $\alpha_\star=0.001,0.003,0.01,0.03,0.1,0.3,1$.
+We report a shift only where both contours cross the grid at the same
+density contrast. The data record \texttt{null} if no such pair exists.
 
-\section{Interpretation and reproduction}
+\input{physical_study_en.tex}
+
+\section{Scope and reproducibility}
 \label{sec:discussion}
-\subsection{Scope and next steps}
-We evaluate approximation accuracy at three stages: scalar charge, acceleration
-at the probe, and comparison with an experimental upper limit. The isolated
-sphere separates the first two stages; the dimensional chamber calculation
-places their difference on a measurement-uncertainty scale. Verification uses
-analytic solutions, published numerical results, and mesh and domain checks at
-selected points. Extensions to new parameters or geometries require these
-checks under the corresponding conditions.
-
-The following calculations are needed to extend each analysis.
+\subsection{What would stronger constraints require?}
+Three modeling choices limit the interpretation of these results.
 \begin{enumerate}
- \item \textbf{Laboratory constraints.} The map uses the 2015 atom-interferometer
- upper limit and a published 3D normalization. An independent prediction
- requires resolving the discrepancy for a centred sphere, then modelling
- the offset, bored source and near/far measurement sequence in three
- dimensions. A current combined allowed region also
- requires later atom-interferometer and bulk-sensor experiments, each with its
- own apparatus signal model.
- \item \textbf{Probe response.} The bulk probe is treated as a small uniform
- sphere in a prescribed surrounding field using a leading-order approximation.
- Resolving the field with the probe present would quantify its backreaction.
- The relation between an atom's quantum state and screening also requires work
- beyond the classical nucleus model.
- \item \textbf{Earth--Moon observations.} Each body is a uniform sphere in a
- common Galactic equilibrium field. Density factors of 0.1 and 10 test
- sensitivity to this assumption. Inferring solar-system constraints requires
- examining fields around the Sun and planets together with the atmosphere,
- solar wind, and Galactic environment, then connecting them to parameter fits
- of precision orbital data.
+ \item \textbf{Apparatus geometry.} The centered source comparison still
+ differs from the published result. The next step is to resolve this
+ discrepancy and model both positions of the offset, perforated sphere
+ in three dimensions. Other experiments require their own signal models.
+ \item \textbf{Probe response.} Solving for the field with the probe present
+ would quantify its effect on the field. The role of an atom's quantum
+ state in screening lies beyond the classical model of its nucleus.
+ \item \textbf{Solar system environment.} We assumed a common Galactic
+ background. An orbital fit would require a field model for the Sun and
+ planets that accounts for the atmosphere, solar wind and Galactic environment.
 \end{enumerate}
-The parameter grids explore signal sizes and approximation conditions.
-A combined physically allowed region additionally requires cosmological
-consistency and quantum-correction checks.
+Identifying the physically allowed region of parameter space also requires
+combining experiments and observations, checking cosmological consistency
+and assessing quantum corrections.
 
-\subsection{Reproduction procedure}
-From the repository root, run:
+\clearpage
+\subsection{Reproducing the calculations}
+Run the following commands from the repository root:
 \begin{verbatim}
 python -m Thin_Shell_Study.run_physical_study
 python -m Thin_Shell_Study.run_observability
+python -m Thin_Shell_Study.run_crossover
+python -m Thin_Shell_Study.crossover_figures
+python -m Thin_Shell_Study.run_reversal
+python -m Thin_Shell_Study.reversal_figures
 python -m unittest discover -v
 python scripts/build_study_documents.py
 \end{verbatim}
-The first command recalculates the laboratory and solar-system analyses.
-The second uses this output to bracket the crossings, resolves them on two
-meshes and records the chamber comparison. The remaining commands run the
-unit tests and build the four English/Korean documents with XeLaTeX.
-Recalculate the separate \StudyPoints-point isolated-sphere scan with:
+The first command computes the laboratory and solar system signals.
+The second finds the couplings at the experimental limit on two meshes and
+compares the chamber shapes. The next two commands locate switches in the saved
+scan, compute reference roots and predictions, and draw the figures. Commands five and six test the generalization,
+published formulas, limiting law and input sensitivity and plot the results.
+The last two commands run the unit tests and
+build both reports and slide decks with XeLaTeX. To repeat the separate
+\StudyPoints-point calculation for the isolated sphere, run:
 \begin{verbatim}
 python -m Thin_Shell_Study.run_study --workers 4 --force
 \end{verbatim}
-The scan writes the figures, CSVs, verification metrics and shared TeX
-inputs. A schema and model/settings fingerprint guard against stale caches.
-The JSON records the package versions, source hashes and Git revision.
-Tests also check the original adaptive RK45 trajectories against fixed-step
-RK4 and the harmonic oscillator's analytic solution. CI runs unit tests on
-Ubuntu and Windows and builds both languages from saved data. Full scans
-require the explicit commands above.
+After regenerating the scan, rerun all four crossover and reversal commands before the PDF build.
+The scan generates figures, CSV tables, verification metrics and TeX inputs.
+It records software versions in JSON and checks the data format and the
+hashes of the code and settings before reusing cached results. The tests compare the
+original RK45 trajectories with fixed-step RK4 and the analytical solution
+for a harmonic oscillator. GitHub Actions runs tests on Ubuntu and Windows
+and builds the documents in a separate job using saved results.
 
 \section{Conclusion}
-Thin-shell accuracy should be evaluated for both scalar charge and local
-acceleration. Even with a numerically extracted asymptotic charge, the far-field
-formula has a maximum error of \StudyForceNearMax\% at $1.5R$. Computing the
-charge accurately and computing the force at the observation point accurately
-are separate stages.
+For an isolated sphere, the better prediction depends on whether the local
+charge $\qx$ exceeds the midpoint of the two estimates. Because $\qx$
+decreases with distance, the ranking can switch at most once. The volume
+model won in \CrossNear\ cases at $1.5R$ but in only \CrossFar\ at $5R$.
+Cancellation can make a near-field test misleading at other distances.
 
-At $\Lambda=2.4$ meV and $\beta=10^3$, the approximation overpredicts the
-spherical acceleration by \PhysApproxPercent\%. At this $\Lambda$ the
-coupling at the 2015 limit falls by \RootShift\% on the baseline mesh. At the
-nonlinear crossing the acceleration difference is \PhysBoundaryBiasSigma\
-times the reported uncertainty. The shift in the inferred coupling and the
-ability to distinguish the predictions experimentally are thus measured
-on different scales.
+The maximum relative error in the independent crossover calculation was
+\CrossWorst\% on the original grid and \CrossWorstHeld\% off the grid.
+Reconstruction from one outer force sample was sensitive to input error.
+The gradient ratio decreases for every inverse power $n>0$. LBU and
+BCH follow the same ranking rule. Under Eq.~\eqref{eq:joint} at $n=1$,
+both pairs approach a crossing distance of $\RevLimit/m_\infty$.
+A chamber wall changes the boundary condition and requires a separate test.
 
-Changing chamber shape moves the zero of acceleration by \GeoZeroShift\,mm.
-Between the two zeros the predictions point in opposite directions, making
-probe placement important. At the near position, our \GeoContrast\% spherical
-excess differs from the published \GeoLit\%. We retain the published 3D
-prediction for interpreting the actual apparatus limit.
+At $\Lambda=2.4$ meV the spherical model reached the experimental limit
+at $\beta=\PhysSphereBetaLimit$ on the baseline mesh. The thin-shell
+estimate gave $\beta=\PhysThinBetaLimit$, a reduction of \RootShift\%.
+At the first coupling the two accelerations differed by only
+\PhysBoundaryBiasSigma\ times the measurement uncertainty. The shift in
+coupling thus tells us little on its own about whether an experiment can
+distinguish the predictions.
 
-In the assumed Galactic environment the Earth--Moon signal at the reference
-point is far below the reported uncertainty. A common inverse-square force
-can also be absorbed by fitting $GM$. In that case, distinguishing a fifth
-force requires a difference in response between bodies, a different distance
-dependence or an independent measurement of $GM$.
+Position matters even for an isolated sphere. With the numerical charge,
+the far-field formula still erred by up to \StudyForceNearMax\% at $1.5R$.
+Changing the chamber shape shifted the point of force reversal by
+\GeoZeroShift\,mm. At 18.3 mm, the spherical chamber gave a \GeoContrast\%
+larger acceleration than the cylinder. The difference from the published
+\GeoLit\% remains an open question.
+
+The predicted Earth--Moon signal at our reference point was far below the
+LLR uncertainty. A universal inverse-square force would be absorbed into
+the fitted $GM$. In either case, what matters for detection is the part
+of the signal that the measurement and orbital fit can distinguish.
 
 \clearpage
 \input{study_references.tex}

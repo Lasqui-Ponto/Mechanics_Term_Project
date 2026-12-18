@@ -71,7 +71,9 @@
       "mu_in": 3.1622776601683795,
       "q_num": 0.8849926196232265,
       "alpha_direct_1p5R": 1.9569633013468422,
-      "estimator_disagreement": 1.7977673924956207e-07
+      "estimator_disagreement": 1.7977673924956207e-07,
+      "max_sampled_estimator_gap": 0.001869820016721091,
+      "max_gap_beyond_100R": 4.305981026186956e-07
     },
     "transition": {
       "density_contrast": 10000.0,
@@ -80,7 +82,9 @@
       "mu_in": 32.0,
       "q_num": 0.4991804739325509,
       "alpha_direct_1p5R": 1.0556575596342865,
-      "estimator_disagreement": 0.00015810214332278048
+      "estimator_disagreement": 0.00015810214332278048,
+      "max_sampled_estimator_gap": 0.002373415609072671,
+      "max_gap_beyond_100R": 0.000122880123239133
     },
     "screened": {
       "density_contrast": 100000.0,
@@ -89,7 +93,9 @@
       "mu_in": 562.3413251903492,
       "q_num": 0.005471353688489561,
       "alpha_direct_1p5R": 0.01308342231495319,
-      "estimator_disagreement": 7.608542594088961e-07
+      "estimator_disagreement": 7.608542594088961e-07,
+      "max_sampled_estimator_gap": 0.003413385747182529,
+      "max_gap_beyond_100R": 1.9618020519196477e-07
     }
   },
   "verification": {
@@ -1350,14 +1356,14 @@
   "provenance": {
     "schema_version": 3,
     "scan_fingerprint": "114de5c7bd06f21bef942191c19249bb23b8bb372f332b221c89315a0479d634",
-    "git_revision_at_run": "9819135649ce531901fcec97ec952aef2d9b2fad",
+    "git_revision_at_run": "545f4bda562113458e55bed305a1479460385571",
     "git_worktree_dirty_at_run": true,
-    "generated_at_utc": "2026-10-19T06:41:01.615801+00:00",
+    "generated_at_utc": "2026-12-18T12:12:06.180836+00:00",
     "source_sha256": {
       "thin_shell_model.py": "e8097b639d5bfdc65d0392d6db675b1b005788110b124061bfe16e7487f2f58e",
       "study_analysis.py": "1f296f03a04f1e39b5e3c69479448d8dbba260d6b2afe8cef3ef05b9d5cc3e4b",
-      "run_study.py": "e4f14fefb117caeb3e502db83c65e0d690a4325a196e11173b2e0c9933e2ff19",
-      "study_figures.py": "3d6d7a9ece0bda5368d8885a34e0ac29e6fb9bb4e2c2c1bb04f5998fd2fac3ef"
+      "run_study.py": "3cf9e8cb29ddd8558778afb952d53122084017c05bfb23df2a0800038f38a755",
+      "study_figures.py": "1c17acb05ff54068591eb5186fc22f0c3f6a66bb891d5d9c802a7a84ce66c610"
     },
     "python": "3.12.14",
     "numpy": "2.5.1",

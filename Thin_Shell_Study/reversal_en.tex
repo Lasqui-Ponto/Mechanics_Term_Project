@@ -1,0 +1,274 @@
+\clearpage
+\subsection{A single-crossing theorem for general exterior fields}
+\label{sec:general}
+\paragraph{Theorem.}
+Let $u''+2u'/x=f(u)$ outside the sphere, with $f\in C^1$, $f(1)=0$ and
+$f'(1)=\mu^2>0$. Assume $0<u<1$, $p=u'>0$, $u(\infty)=1$ and $W(\infty)=0$.
+Compare two distinct constant charges $Q_+>Q_->0$ multiplying the same
+Yukawa kernel. If $f'(u)>\mu^2$ along the exterior solution, the smaller
+absolute relative error can switch at most once, from $Q_+$ to $Q_-$.
+Equation~\eqref{eq:crossroot}, with $\qmid=(Q_++Q_-)/2$, is necessary
+and sufficient for a switch in the open interval.
+
+\paragraph{Proof.}
+Replace $\mu^2u^{-3}$ in Eq.~\eqref{eq:gradcomp} by $f'(u)$ and integrate
+$W'$ to infinity. The comparison of solution ratios has precedents in
+other settings \cite{AvronHerbstSimon}. Here it gives the derivative of
+the charge needed to reproduce the local acceleration:
+\generalwronskian
+The denominator is positive, so $\qx$ strictly decreases. The midpoint
+test in Eq.~\eqref{eq:rank} holds for any two constants. If $f'(u)<\mu^2$
+throughout, the direction reverses. Equality throughout gives a fixed
+ranking. The pointwise inequality is sufficient: the sign of the weighted
+integral controls monotonicity.
+
+\paragraph{Inverse powers.}
+For $V=\Lambda^{4+n}/\phi^n$ with $n>0$ and linearized matter coupling,
+\generalpower
+In the exterior, $f'(u)=\mu^2u^{-n-2}>\mu^2$. The maximum and flux
+arguments above carry over to every $n>0$. In particular, matching
+$u=1$, $u'=0$ at the surface of an overdensity would imply
+$u''(1^-)=\mu^2(\delta-1)/(n+1)>0$, ruling out a constant exterior.
+
+Keep the exponential matter coupling instead and set
+$D=\phi_\infty/M_c\ge0$, with $\mu$ defined by the full exterior mass.
+For $0<u<1$, use $u^{-n-2}-1>(n+2)(1-u)$ and
+$1-e^{-D(1-u)}\le D(1-u)$ to obtain
+\fullcoupling
+Thus $D^2\le(n+1)(n+2)$ also suffices. Beyond this bound the sign near
+$u=1$ changes, so the integral must be examined separately. This result
+requires the same radial kernel and an acceleration proportional to $u'$.
+
+\clearpage
+\subsection{Numerical tests and a two-crossing counterexample}
+\paragraph{Changing the exponent.}
+For each $n=0.5,1,2,4$, we used all combinations of
+$\delta=10^2,10^3,10^4,10^5$ and $\mu=0.01,0.03,0.1,0.2,0.3$.
+We inserted $\eps$ from Eq.~\eqref{eq:generalpower} into the same MS
+and AS prescriptions throughout. This tests the ranking rule without
+assuming those prescriptions are optimal for each exponent.
+
+We collocated $w=x(1-u)$ and $w'$ on separate interior and exterior
+intervals. The exterior coordinate was logarithmic in $x$ with a Robin
+condition at $L=\max(40,14/\mu)$. We tightened the tolerance from
+$2\times10^{-4}$ to $2\times10^{-8}$ and computed the acceleration
+from $w-xw'$. We located zeros of the difference between absolute errors
+and compared them with independent midpoint crossings from linear
+finite elements.
+
+\begin{center}\small
+\begin{tabular}{@{}lccccr@{}}
+\toprule
+$n$ & 0.5 & 1 & 2 & 4 & Total\\\midrule
+Cases & 20 & 20 & 20 & 20 & \RevAll\\
+Switches & \RevByPower & \RevSwitch\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sampling 301 logarithmically spaced radii from $1.02R$ to $20R$ gave
+no increase in $\qx$ among 24,000 adjacent pairs. The two solvers agreed
+on every classification. Doubling the number of elements per domain
+from 1,024 to 2,048 reduced the maximum relative error in crossing
+distance from \RevPowerCoarse\% to \RevPowerMax\%. This test used $D=0$.
+
+\paragraph{Which assumption matters?}
+A smooth exterior approaching a Yukawa tail can still admit two
+switches. Set $\mu=1$, $s=1/2$ and construct an exterior solution:
+\contraprofile
+Since $1\le g\le1.025$ and $\int_1^\infty h\,dx=1$, we have $0<u<1$.
+Strict monotonicity of $u$ makes $f$ a single-valued function of $u$.
+Differentiation gives $f'=1+[g''-2(1+1/(x(1+x)))g']/g$.
+With $|g'|\le0.1$ and $|g''|\le0.3$, $f'\ge0.4$ and $f'(1)=1$,
+but $f'-1$ changes sign.
+
+Now $\qx=g$. With $Q_-=1$ and $Q_+=1.025$, equal errors occur at
+$y=(1\pm1/\sqrt2)/2$. The more accurate charge changes from $Q_-$ to
+$Q_+$ and back. This constructed exterior tests the hypotheses of the
+theorem. The sign condition proved for inverse powers excludes this behavior.
+\begin{figure}[H]\centering
+\includegraphics[width=.95\linewidth]{two_switches.png}
+\caption{Constructed exterior. (a) The curvature difference changes sign.
+(b) $\qx$ passes the midpoint twice. Blue favors $Q_-$ and orange favors $Q_+$.}
+\end{figure}
+
+\clearpage
+\subsection{Where do two published approximations switch rank?}
+\label{sec:published}
+We compare two published exterior solutions for a uniform sphere against
+the nonlinear acceleration of an isolated sphere with $n=1$. We put both
+in the form $u=1-sQe^{-\mu(x-1)}/x$ and retain $1+\mu x$ upon
+differentiation. The comparison concerns only the exterior profiles.
+
+\paragraph{Burrage, Copeland and Hinds (BCH).}
+Equations (A.15) and (A.16) of Ref.~\cite{BurrageCopelandHinds} assume
+$\mu\ll1$ and $u_c\ll1$. Their exponential is $e^{-\mu x}$, so the
+surface convention puts $e^{-\mu}$ into the coefficient:
+\pubBCH
+BCH keeps the shell fraction $1-t_B^3$. We label the further expansion
+on the right of Eq.~(A.19) BCH$_1$. We do not use Eq.~(A.21), which also
+requires $\mu x\ll1$. A small $\mu$ need not imply a small $\mu x$ far
+from the sphere.
+
+\paragraph{L\'evy, Berg\'e and Uzan (LBU).}
+Rescaling Eqs.~(33) and (34) of Ref.~\cite{LevyBergeUzan} and the matching
+condition below them gives a cubic for $t_L=R_{\rm TS}/R$:
+\pubLBU
+Since $P'(t)=t[1-\mu t/(1+\mu)]>0$ for $0<t\le1$ and $P(1)=\eps>0$,
+there is one physical root when $P(0)<0$. Otherwise set $t_L=0$.
+On the screened branch, the surface values $u_c+s(1/2+t_L^3-3t_L^2/2)$
+and $1-sQ_L$ agree, as do the slopes $s(1-t_L^3)$ and $s(1+\mu)Q_L$.
+The authors also discuss discrepancies between this approximation and
+the nonlinear solution.
+
+\paragraph{Samples and reference.}
+We applied the existing selection $\eps<0.1$, $\mu_{\rm in}=m_cR>10$ and
+$\mu<0.035$ to the original grid and all logarithmic cell centers.
+This study uses these cuts to select thin shells and long ranges;
+the papers give no such joint numerical boundary. The \RevGrid\ grid
+points and \RevMid\ midpoints all have $u_c<0.0065$, $\mu<0.032$ and
+lie on both screened branches.
+
+We held $\delta,\mu$ fixed and changed only the approximations.
+Changing $(L,\mathrm{tol})$ from $(10/\mu,2\times10^{-6})$ to
+$(16/\mu,2\times10^{-7})$ shifted the LBU--BCH crossing by at most
+\RevLitRef\%. Against the latter reference, the independent computation
+with 4,096 elements per domain had a maximum relative error of \RevLitMax\%.
+
+\clearpage
+\subsection{How a small charge difference shifts the crossing}
+The left table counts switches between $1.02R$ and $20R$. The right
+table gives median signed acceleration errors (\%) at the \RevGrid\
+original grid points. Positive values indicate overestimates.
+\pubTables{Pair & Grid & Midpoints}{Model & $1.5R$ & $20R$}
+Both samples have $Q_L>Q_B$. LBU wins near the source and BCH farther
+away. On the grid, $\xstar$ ranged from \RevLmin\ to \RevLmax.
+Replacing BCH with BCH$_1$ can change even the ordering of the two
+charges. Of the nine remaining switches on the grid, only six started
+with LBU ahead.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{published_pair.png}
+\caption{Replacing MS--AS with LBU--BCH at fixed nonlinear solution.
+(a) Points below the line correspond to a shorter LBU--BCH distance.
+(b) The percentage increase in midpoint charge and the corresponding
+percentage decrease in crossing distance.}
+\end{figure}
+On the original grid the midpoint increased by a median \RevSmall\%.
+Since $\qx$ decreases, it reaches a higher midpoint earlier.
+The local relation $\Delta\xstar\simeq\Delta\qmid/\qx'(\xstar)$ explains
+why a shallow slope can amplify a small change. The measured median
+decrease in distance was \RevShift\% on the grid and \RevMidShift\%
+at the midpoints.
+
+Replacing AS by PV removes only the radial weight within the shell.
+On the original grid this shifted crossings against MS by at most
+\RevPV\%. AS and PV never exchanged rank in either sample. Across all \StudyPoints\ grid points, MS--AS and MS--PV switched in the same
+\CrossSwitch\ cases, while AS--PV switched in \RevASPV. These labels use the
+\StudyRadiusSamples\ saved distances. Some AS--PV charges differed by as little
+as $6\times10^{-6}$ in relative terms, so counts alone do not measure effect size.
+Even the order of expansion in BCH affected the count. The reported
+distances therefore refer to these particular formulas and search intervals.
+
+\clearpage
+\subsection{A limiting distance with no numerical field input}
+\label{sec:limit}
+\paragraph{Proposition.}
+Take $n=1$, $D=0$ and the following joint limit. Here $z$ measures
+distance in units of the exterior interaction range:
+\scaledtarget
+Both MS--AS and LBU--BCH give the same limit for $m_\infty r_\times$.
+We first determine the far-field amplitude $A$ from the nonlinear problem.
+
+\paragraph{1. Surface field.}
+Write $u_s=u(1)$ and $p_s=u'(1)$. The interior minimum principle gives
+$u\ge u_c=\delta^{-1/2}$. Since $H'=-I\le0$, $H(x)\le H(1)=1-u_s$.
+Use $(1-y)^{-2}-1-2y=y^2(3-2y)/(1-y)^2$ in Eq.~\eqref{eq:exteriorN}:
+\surfacecontrol
+If $u_s$ is not $o(\mu)$, a subsequence has $u_s\ge c\mu$ for some $c>0$.
+Splitting the integral at $t=2$ bounds it by $O(1/u_s+|\log\mu|)$,
+hence $p_s=O(1)$. Inside, $0\le x^2u'\le p_s$, so $u\ge u_s/2$ over
+an inner layer of width $\ell=\min(1/2,u_s/(8p_s))$. There
+$u^{-2}\le4/u_s^2=o(\delta)$. Integrating the interior equation gives
+$p_s\ge c_1\mu^2\delta\ell\ge c_2\mu^3\delta\to\infty$, a contradiction.
+Thus $H(1)=1-o(\mu)$.
+
+\paragraph{2. Far-field amplitude.}
+The contribution from $1\le t\le2$ to $C(1)$ is
+$O(\mu^2[1+|\log u_s|])=o(\mu)$ by
+$1-e^{-2\mu(t-1)}\le2\mu(t-1)$ and $u_s\ge u_c$.
+For $t\ge2$, $w/t\le1/2$ gives $F(t)\le c_3\mu^2e^{-\mu(t-1)}/t$.
+Consequently $C(1)=O(\mu)$ and $A\le H\le H(1)$ implies $H\to1$
+uniformly. Set $v=\mu(t-1)$. The outer integrand for $C(1)/\mu$ is
+bounded by a constant times $(1-e^{-2v})e^{-v}/v$. Dominated convergence gives
+\limC
+Hence $A=1-\tfrac34\mu\log3+o(\mu)$. This determines the first
+correction without assuming that $1-u$ is small near the surface.
+
+\clearpage
+\paragraph{3. Crossing distance.}
+For fixed $z>0$, $w/t=O(\mu)$ on $t\ge z/\mu$. Keeping the quadratic
+source in $C+D$ in Eq.~\eqref{eq:exteriorH} leaves an $o(\mu)$ remainder.
+Insert the amplitude into Eq.~\eqref{eq:secondorder}. Related exponential
+integrals also occur in other scalar perturbation problems \cite{Hohmann}.
+\limQ
+Here $\eps,u_c=o(\mu)$ and $1-t_L=(1+\mu)\eps+O(\eps^2)$.
+Both $s\qms$ and $sQ_L$ equal $1+o(\mu)$, while $s\qas$ and $sQ_B$
+equal $1-\mu+o(\mu)$. Thus $s\qmid=1-\mu/2+o(\mu)$ for either pair.
+We have $G(0^+)=\log3$ and $G(\infty)=0$. Since $E_1(3z)<e^{-3z}/(3z)$,
+$G'=-2e^{-z}/(1+z)+2z^2e^{2z}E_1(3z)/(1+z)^2<0$.
+Opposite signs on either side of the unique root and monotonicity of
+$\qx$ imply convergence of the actual crossing:
+\limitresult
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{dense_limit.png}
+\caption{Along $\delta=\mu^{-4}$, $\mu$ decreases to the right.
+(a) Crossings for the two pairs of formulas. (b) Relative error of the
+limiting prediction and the change on doubling the element count.}
+\end{figure}
+At $\mu=0.03$ the limiting formula overpredicts the LBU--BCH distance by
+37.7\%. At $\mu=10^{-4}$ the MS--AS and LBU--BCH values of $z$ are
+\RevLimitMS\ and \RevLimitLB, with relative errors of \RevErrMS\% and
+\RevErrLB\% in the limiting prediction. Increasing the elements per
+domain from 65,536 to 131,072 changed the results by at most \RevMesh\%.
+We cross-checked only the four points with $\mu\ge0.006$ by separate
+collocation. For the four smaller values, the thin layer challenged
+collocation, so we report mesh sensitivity alone.
+
+\clearpage
+\subsection{Search window and sensitivity to the outer sample}
+\label{sec:audit}
+\paragraph{When no crossing is seen.}
+We added all combinations of $\delta=10^6,10^7,10^8$ and
+$\mu=0.006,0.01,0.02,0.03$. Only \RevExtend\ of 12 LBU--BCH pairs
+switched by $20R$. All 12 switched by $6/m_\infty$, the farthest at
+$\RevLong R$. Independent finite elements agreed within 0.01\%.
+At $\delta=10^6$, $\mu=0.02$, for example, LBU--BCH crosses at
+$18.77R$ and MS--AS at $20.19R$. A cutoff at $20R$ assigns different
+labels to the two pairs.
+
+\paragraph{When does reconstruction from one point converge?}
+In Eq.~\eqref{eq:anchored} set $b=20$ and $J[F]=C[F](b)+D[F](b)$,
+where $C,D$ are the linear integral operators in Eq.~\eqref{eq:exteriorH}.
+Iterate $T_B H=B+C[F(H)]-J[F(H)]$ on a finite interval $[a,L]$.
+For $0\le H\le M<ae^{\mu(a-1)}$ test the following conditions:
+\stablebox
+Both $F$ and $F_H$ are nonnegative and increasing in $H$, and
+$C[F]$ is largest at $a$. Thus $T_B$ preserves the box and the mean
+value theorem bounds its sup-norm Lipschitz constant by $q$. Positive
+trapezoid weights preserve this argument. In a common box the fixed
+point is unique and satisfies
+\stablebounds
+\paragraph{Field versus distance sensitivity.}
+Set $S_k=\partial_B H_k$, $S_0=1$ and differentiate the iteration.
+At a simple root the amplification of relative input errors is
+\tangentanchor
+\auditTable{Cases & $a=1.02$ & $a=2$ & Passing roots & Median $\kappa_4$ & Max.}
+The rows show the original and off-grid samples. The two $a$ columns
+count successful discrete box checks. Passing roots use $a=1.02$.
+Failure of this sufficient test is inconclusive. Starting at $a=2$
+omits any closer root. Relative differences between $\kappa_4$ and
+centered differences with $B$ perturbed by $\pm10^{-7}$ in relative
+terms were below 0.11\%. Even a convergent iteration can give a sensitive
+distance at a shallow crossing. The checks cover a finite grid; tail
+truncation and quadrature errors remain separate.

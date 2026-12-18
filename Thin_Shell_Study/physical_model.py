@@ -126,12 +126,16 @@ class ChamberSolution:
 
 
 def solve_chamber(parameters=PhysicalParameters(), chamber=Chamber(), *,
-                  cells_per_region=240, tolerance=2e-10, max_iterations=180):
+                  cells_per_region=240, tolerance=2e-10, max_iterations=180,
+                  fixed_inner_wall=False):
     """Solve -div(grad(phi)) + rho/M - Lambda^5/phi^2 = 0.
 
     Unknowns are positive cell-centre field values. Newton's Jacobian is an
     M-matrix. A positivity line search handles strong density contrasts.
     Cell volumes integrate r^2 exactly; material interfaces are mesh faces.
+    For the Elder Sec. 5.1 control only, fixed_inner_wall ends the domain at
+    the cavity radius and imposes the steel minimum there. Keep the same
+    mesh on the source and gas sides, including the wall-based length scale.
     """
     if cells_per_region < 30:
         raise ValueError("at least 30 cells per region are required")
@@ -145,6 +149,8 @@ def solve_chamber(parameters=PhysicalParameters(), chamber=Chamber(), *,
                  a.wall_density_kg_m3, a.air_density_kg_m3]
     regions, rho = [], []
     for k, density in enumerate(densities):
+        if fixed_inner_wall and k == 2:
+            break
         lo, hi = radii[k:k + 2]
         if hi <= lo:
             continue
@@ -158,7 +164,8 @@ def solve_chamber(parameters=PhysicalParameters(), chamber=Chamber(), *,
     x = (f[1:] + f[:-1]) / 2
     vol = (f[1:]**3 - f[:-1]**3) / 3
     eta = np.asarray(rho) * KG_M3_TO_EV4 * (scale_r / HBARC_EV_M)**2 / (p.coupling_ev * scale_phi)
-    boundary = float(p.equilibrium_ev(a.air_density_kg_m3) / scale_phi)
+    outer_density = a.wall_density_kg_m3 if fixed_inner_wall else a.air_density_kg_m3
+    boundary = float(p.equilibrium_ev(outer_density) / scale_phi)
     conductance = f[1:-1]**2 / np.diff(x)
     outer = f[-1]**2 / (f[-1] - x[-1])
     diag = np.r_[conductance, outer] + np.r_[0.0, conductance]

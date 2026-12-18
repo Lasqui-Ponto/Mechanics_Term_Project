@@ -1,32 +1,33 @@
-\subsection{Can chamber shape reverse the predicted force?}
+\subsection{Can chamber shape reverse the direction of the force?}
 \label{sec:geometry}
-Comparing a concentric sphere with the published apparatus changes both
-vessel shape and source placement. To isolate shape, we centre a solid
-9.5 mm radius aluminium sphere in each vessel. The spherical and cylindrical
-chambers both have inner radius 61 mm; the cylinder is 71 mm high
-\cite{Elder2016}. At $\Lambda=2.4$ meV and $\beta=10^3$ we evaluate the
-acceleration in the midplane perpendicular to the cylinder axis. The near
-position is 18.3 mm from the centre, or 8.8 mm from the source surface.
+To isolate the effect of shape, we placed a uniform aluminum sphere of
+radius 9.5 mm at the center of each chamber. Both chambers have an inner
+radius of 61 mm. The cylinder is 71 mm high \cite{Elder2016}.
+At $\Lambda=2.4$ meV and $\beta=10^3$ we computed the acceleration in the
+midplane perpendicular to the cylinder axis. Our reference position lies
+18.3 mm from the center, or 8.8 mm from the surface of the sphere.
 
-\paragraph{Matched boundary conditions.}
-Write $s,z$ for cylindrical radius and axial position in units of the chamber
-radius. We mesh only the gas, fixing the source and wall surface fields
-at their respective material minima. Symmetry applies at the axis and
-midplane. With the previous $u,\eta$ and a test function $v$ vanishing on
-fixed boundaries, the weak form is
+\paragraph{Axisymmetric finite elements.}
+We express the cylindrical coordinates $s,z$ in units of the chamber radius.
+We solve for the field only in the gas region $\Omega$, fixing its value
+on each metal surface to the equilibrium value in that material. We impose
+symmetry at the axis and midplane.
+\clearpage
+\noindent For any test function $v$ vanishing on both metal surfaces, the weak form is
 \begin{equation}
  \int_\Omega s\left[\nabla u\cdot\nabla v+(\eta-u^{-2})v\right]\,ds\,dz=0 .
  \label{eq:meridian}
 \end{equation}
-The factor $s$ accounts for azimuthal integration. We use bilinear
-quadrilaterals, $2\times2$ Gauss quadrature and nodal mass lumping for
-the nonlinear term. A damped Newton solve on a mesh graded toward both
-surfaces gives the field. We differentiate a cubic spline of its midplane
-trace and take inward acceleration as positive.
+The factor $s$ is the volume weight that remains after integration over
+the azimuthal angle. We use bilinear quadrilateral elements with $2\times2$
+Gauss quadrature and lump the nonlinear term at the nodes. We solve the
+system by damped Newton iteration on a mesh refined near both surfaces.
+To obtain the acceleration we differentiate a cubic spline fitted to the
+field along the midplane.
 
 \begin{table}[H]\centering\small
-\caption{Matched solutions. Distances are measured from the source centre;
- $r_0$ marks the zero of midplane acceleration.}
+\caption{Midplane acceleration is positive toward the center and negative
+ toward the wall. The force changes direction at a distance $r_0$ from the center.}
 \begin{tabular}{lrrr}\toprule
 Chamber & $a(18.3\,{\rm mm})$ & $r_0$ & $a(30\,{\rm mm})$\\
  & ($10^{-7}$ m\,s$^{-2}$) & (mm) & ($10^{-9}$ m\,s$^{-2}$)\\\midrule
@@ -37,29 +38,32 @@ Cylinder & \GeoCylinder & \GeoCylinderZero & $+\GeoCylinderAtThirty$\\\bottomrul
 
 \begin{figure}[H]\centering
 \includegraphics[width=\textwidth]{figures_physical/geometry_comparison.png}
-\caption{(a) Shading marks opposite predicted directions. (b) Six cylinder
-heights at fixed radius and near position. The blue line is the spherical
-result at the same resolution.}
+\caption{(a) The forces point in opposite directions in the shaded interval.
+(b) Acceleration at the reference position for six cylinder heights at
+fixed radius. The blue line shows the spherical result at the same resolution.}
 \label{fig:shape}
 \end{figure}
 
-At the near position, the spherical acceleration exceeds the cylindrical
-value by \GeoContrast\%. Farther out, the midplane field maxima are
-\GeoZeroShift\,mm apart. Between them the predicted accelerations have
-opposite signs. We compare signs and zero locations because a relative
-error becomes ill-conditioned near a zero.
+At the reference position, the acceleration in the spherical chamber is
+\GeoContrast\% larger than in the cylinder. The field reaches its maximum
+at radii that differ by \GeoZeroShift\,mm. At 30 mm, between the two maxima,
+the force points toward the wall in the sphere and toward the center in the
+cylinder. Relative errors become unstable near zero, so we compare the force
+directions and the locations of the zeros.
 
-\paragraph{Numerical checks and an unresolved discrepancy.}
-For the harmonic test field $z^2-s^2/2$, the volume-weighted RMS error
-fell from $3.77\times10^{-3}$ to $2.45\times10^{-4}$ as the radial
-element count increased from 16 to 64. This tests the cylindrical weight $s$.
-We used $64\times32$, $128\times64$ and $256\times128$ radial by angular
-elements. The largest change in near acceleration between the last two meshes
-was \GeoMesh\%. The spherical result differs by \GeoFVM\% from the
-four-region finite-volume calculation at 960 cells per region. Doubling both
-prescribed surface fields on the intermediate mesh changes
+\paragraph{Numerical checks and comparison with previous work.}
+We first solved Laplace's equation with the known solution $z^2-s^2/2$.
+Increasing the number of radial elements from 16 to 64 reduced the
+volume-weighted RMS error from $3.77\times10^{-3}$ to $2.45\times10^{-4}$.
+For the nonlinear problem we used meshes of $64\times32$, $128\times64$
+and $256\times128$ elements. The acceleration at the reference position
+changed by at most \GeoMesh\% between the two finest meshes. In the
+spherical chamber, the finite-element result differed by \GeoFVM\% from
+the finite-volume solution for all four regions (960 cells per region).
+Doubling both surface fields on the intermediate mesh changed
 $100(a_{\rm sph}/a_{\rm cyl}-1)$ by \GeoStress\ percentage points.
-Elder et al., Sec.~5.2 and Fig.~6, report the same ordering with a
-\GeoLit\% excess \cite{Elder2016}. We do not reproduce that magnitude.
-The checks above do not explain the \GeoGap\ percentage-point discrepancy,
-so we keep this comparison separate from the calibration of the experimental map.
+
+Elder et al. \cite[Sec.~5.2, Fig.~6]{Elder2016} found an \GeoLit\% larger
+acceleration in the spherical chamber. These checks leave a discrepancy of
+\GeoGap\ percentage points unexplained. For the comparison with the
+experimental limit, we use the published 3D calculation of the actual apparatus.

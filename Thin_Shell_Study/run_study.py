@@ -247,7 +247,9 @@ def compute_reference_profiles() -> tuple[dict, dict]:
         profiles[label] = {"density_contrast": density, "mu_out": mu, "epsilon_th": point.epsilon,
                            "mu_in": point.mu_in, "q_num": sol.q_num,
                            "alpha_direct_1p5R": float(sol.direct_force_ratio()),
-                           "estimator_disagreement": sol.estimator_disagreement}
+                           "estimator_disagreement": sol.estimator_disagreement,
+                           "max_sampled_estimator_gap": float(np.max(abs(g/a - 1))),
+                           "max_gap_beyond_100R": float(np.max(abs(g[x_charge >= 100]/a[x_charge >= 100] - 1)))}
     return references, profiles
 
 
@@ -404,6 +406,9 @@ def write_document_numbers(metrics: dict) -> None:
         "ASLocalWithin": pct(distance["local_force_approximations_at_1p5R"]["active_shell_integral"]["fraction_within_10_percent"]),
         "PointMedian": pct(charge["point_matched_shell"]["median_relative_error"]),
         "PointMax": pct(charge["point_matched_shell"]["max_relative_error"]),
+        "EstimatorMax": pct(max(case["max_sampled_estimator_gap"] for case in metrics["profiles"].values())),
+        "EstimatorFar": pct(max(case["max_gap_beyond_100R"] for case in metrics["profiles"].values())),
+        "RadialMedian": pct(metrics["ablation"]["median_extra_radial_weight"]),
         "RadialMax": pct(metrics["ablation"]["max_extra_radial_weight"]),
         "ForceNearMax": pct(radii[1.5]["max_relative_error"]),
         "ForceNearFailures": metrics["grid"]["total_points"] - radii[1.5]["points_within_10_percent"],

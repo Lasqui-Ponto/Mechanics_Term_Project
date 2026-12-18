@@ -1,0 +1,162 @@
+\clearpage
+\input{crossover_equations.tex}
+\section{Error cancellation and the distance at which rankings switch}
+\label{sec:cross}
+\subsection{When the better charge gives the worse force}
+We compare the shell-volume model (MS) with the active-shell integral (AS).
+They use the same shell thickness. At radius $t$ in units of $R$, AS weights
+each volume element by $e^{-\mu}\sinh(\mu t)/(\mu t)$. For $0<t\leq1$ this
+factor lies strictly between zero and one, so $\qms>\qas>0$.
+
+At all \StudyPoints\ grid points $\qas$ was closer to $\qnum$ than $\qms$ was.
+Yet MS predicted the acceleration at $1.5R$ more accurately in \CrossNear\
+cases. At $\delta=10^5$ and $\mu=0.3$, for example, MS overestimates $Q$
+by 23.04\%. With $\qnum$ the far-field formula underestimates the force
+by 16.60\% at this distance. The errors partly cancel:
+$1.2304\times0.8340-1\simeq+2.62\%$. AS underestimates $Q$ by 7.48\%,
+so the two errors compound and the force error reaches $-22.83\%$.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{cancellation.png}
+\caption{A reversal at $\delta=10^5$, $\mu=0.3$. (a) The charge $\qx$ needed
+to reproduce the local acceleration passes through the midpoint of the two
+estimates. (b) At $x=\CrossRef$ the force errors are equal in magnitude and
+opposite in sign. MS is closer in the orange region and AS in the blue region.}
+\label{fig:cancellation}
+\end{figure}
+
+\subsection{A criterion for the crossover distance}
+Substituting $\qx(x)$ into the far-field formula reproduces the nonlinear
+acceleration at $x$. Both models use the same Yukawa kernel. Their absolute
+relative errors $E_j$ therefore satisfy
+\rankcriterion
+MS wins when $\qx>\qmid$, and AS wins when $\qx<\qmid$.
+We define the crossover distance $r_\times=R\xstar$ by equality of the
+two error magnitudes. The predictions then bracket the true force.
+Neither prediction is exact there, and the force need not change direction.
+
+\clearpage
+\subsection{Why the ranking can switch at most once}
+Consider an isolated overdense sphere in a uniform exterior with $\mu>0$.
+Take the positive solution that is regular at the centre and approaches
+one at infinity. A maximum above one would contradict the positive
+right-hand side of the field equation there, even at the interface where
+$u,u'$ are continuous and $(x^2u')'>0$ on both sides if $u>1$.
+Touching one outside would give $u'=0$ there and force the exterior solution
+to be constant by uniqueness. But $u''(1^-)=\mu^2(\delta-1)/2>0$ would
+then give $u>1$ just inside. Thus $0<u<1$ outside, and
+$(x^2u')'=\mu^2x^2(1-u^{-2})/2<0$. Since the Yukawa tail
+has $x^2u'\to0$, the gradient $p=u'$ is positive at finite radii.
+
+Compare $p$ with the unit-amplitude Yukawa gradient
+$h=(1+\mu x)e^{-\mu(x-1)}/x^2$. Differentiating the exterior equation
+gives the equation for $p$. Multiplying the two equations by $x^2h$
+and $x^2p$ respectively and subtracting gives a weighted Wronskian:
+\gradientcomparison
+Both gradients and their derivatives decay exponentially.
+Hence $W(\infty)=0$ and $W(x)=-\int_x^\infty W'(t)\,dt<0$. It follows that
+\begin{equation}
+ \qx=\frac{p}{sh},\qquad \qx'=\frac{W}{sx^2h^2}<0 .
+ \label{eq:decrease}
+\end{equation}
+The continuous, strictly decreasing $\qx$ can pass the midpoint of two
+constant charges at most once. The necessary and sufficient condition
+for a crossing in the open interval $(a,b)$ is
+\rankroot
+A tie at an endpoint does not count as an interior switch. Equal charges
+tie at every radius. The proof requires a common radial kernel. A chamber
+wall or nonuniform exterior would require a fresh analysis of the
+gradient and the outer boundary condition.
+
+\paragraph{Observed order.}
+We compared both force errors directly at \StudyRadiusSamples\ distances
+over $1.02\leq x\leq20$. The ranking switched once from MS to AS in
+\CrossSwitch\ cases. AS was closer throughout the other \CrossFixed.
+There were no ties or reverse switches. The reconstructed $\qx$ showed
+small increases in \CrossSteps\ of \CrossPairCount\ adjacent pairs, at most
+$\CrossNoise\times10^{-6}$ in relative terms. We ranked the raw predictions
+without enforcing monotonicity.
+
+\paragraph{Reference distances.}
+For each observed switch we solved the boundary-value problem again at
+tolerance $2\times10^{-6}$ and used Brent's method on $E_{\rm MS}-E_{\rm AS}$.
+All \CrossSwitch\ roots fell inside the original pairs of bracketing samples,
+with $\CrossLeft\leq\xstar\leq\CrossRight$. We also solved the problem at
+$12\times14=\CrossTest$ additional points formed by taking the midpoint
+of every other interval along both logarithmic axes. Of these, \CrossHeld\
+had a switch.
+
+\clearpage
+\subsection{Three ways to predict the crossover distance}
+Equation~\eqref{eq:crossroot} reduces the comparison to finding $\qx$.
+To see which information each prediction requires, write the exterior equation as
+\exteriorN
+Setting $H=e^{\mu(x-1)}w$ gives $H''-2\mu H'=F$. Integrate twice with
+$H\to A$ and $H'\to0$ at infinity. Then $H'=-I$ and
+\exteriorH
+The second identity follows from
+$s\qx=e^{\mu(x-1)}(w-xw')/(1+\mu x)$. Each method below estimates
+$\qx$ and then solves $\qx=\qmid$.
+
+\paragraph{1. Quadratic expansion of the exterior solution.}
+For small $w/x$, $\mathcal N\simeq3\mu^2w^2/(2x)$. Substitute
+$w=Ae^{-\mu(x-1)}$ into this term and set $z=\mu x$ to obtain
+\secondorder
+We compare the estimate $A=s\qas$ with one supplied with the numerical
+far-field amplitude $s\qnum$. Near the surface the expansion parameter
+$1-u$ grows, reducing the accuracy of the truncation.
+
+\paragraph{2. Independent calculation from density contrast and interaction range.}
+Here only $\delta$ and $\mu$ enter. We discretized the interior and exterior
+with $N$ intervals each, concentrating nodes near the surface. We used
+linear finite elements and nodal quadrature for
+$w''=\mu^2x[(1-w/x)^{-2}-\widetilde\rho]/2$. At the density jump we weighted
+the two densities by the adjoining element lengths. We imposed $w(0)=0$,
+$w'(L)=-\mu w(L)$, $L=\max(40,12/\mu)$ and solved the tridiagonal systems
+by Newton iteration. We recovered $H$ from $w$ and integrated $I$ in
+\eqref{eq:exteriorH} inwards by the trapezoidal rule. This calculation
+uses no reference charge, gradient or crossing bracket.
+
+\paragraph{3. From one distant force sample.}
+The simulated acceleration at $x_b=20$ fixes $B=s\qx(x_b)$.
+Starting with $H_0=B$, evaluate $C_k,D_k$ from $H_k$ and update
+\begin{equation}
+ A_{k+1}=B-C_k(x_b)-D_k(x_b),\quad
+ H_{k+1}(x)=A_{k+1}+C_k(x),\quad
+ s\qx^{(k+1)}=H_{k+1}+D_k .
+ \label{eq:anchored}
+\end{equation}
+Each iterate preserves the outer sample exactly. The exterior quadrature
+uses 2048 logarithmic intervals on each of $[1.02,20]$ and
+$[20,\max(40,16/\mu)]$ and requires no interior solve. We varied the number
+of iterations $k$ and perturbed the outer sample by $\pm0.1\%$ to assess
+sensitivity.
+
+\clearpage
+\subsection{Prediction accuracy and sensitivity to the outer sample}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{crossing_validation.png}
+\caption{(a) Reference $\xstar$ on the original grid. Grey marks cases with
+no switch in the study window. (b) Off-grid distance errors where the
+prediction and reference both have a crossing.}
+\end{figure}
+\noindent A hit means that both methods found a crossing. A miss means only
+the reference did, and a false positive means only the predictor did.
+Distance errors $100|\widehat x_\times/\xstar-1|$ refer to hits only.
+The last two rows of each block perturb the outer force at $k=4$.
+\crossresultstable{Method & Hits & Misses & False positives & Median (\%) & Max (\%)}
+{Original grid: \CrossSwitch\ crossings in \StudyPoints\ cases}
+{Off-grid check: \CrossHeld\ crossings in \CrossTest\ cases}
+\noindent At $\delta=10^5$, $\mu=0.3$, the reference gave $\xstar=\CrossRef$,
+the independent calculation gave \CrossFEM, and four exterior iterations gave
+\CrossAnchor. Even with $\qnum$, the quadratic approximation missed 33
+crossings on the original grid. Doubling the radial resolution reduced the
+median distance error by a factor of about four on both grids.
+
+With unperturbed input, four iterations recovered every crossing. A 0.1\%
+change in that input raised the original grid's median error to about 2.7\%.
+Linearizing \eqref{eq:crossroot} gives
+$\Delta\xstar\simeq-\Delta\qx(\xstar)/\qx'(\xstar)$.
+When $\qx$ varies slowly near the midpoint, a small perturbation can move
+the crossing appreciably. This test perturbs simulated inputs; applying it
+to a sensor requires a measurement error model.

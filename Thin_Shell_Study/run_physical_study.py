@@ -21,6 +21,7 @@ import numpy as np
 import scipy
 from scipy.optimize import brentq
 
+from .benchmark_audit import audit_benchmark
 from .physical_model import (
     Chamber, PhysicalParameters, HBARC_EV_M, KG_M3_TO_EV4, MPL_EV,
     fitted_inverse_square_residual, published_lab_prediction, response_charge,
@@ -43,7 +44,20 @@ def write_csv(path, rows):
 
 def numeric_tex(metrics):
     b, s = metrics["benchmarks"], metrics["fiducial"]
+    a = b["refinement"]
     values = {
+        "BenchFinestN": f"{a['finest_cells']:,}",
+        "BenchFine": f"{a['finest_acceleration_m_s2']/1.e-10:.4f}",
+        "BenchFineDiff": f"{100*a['finest_difference']:.2f}",
+        "BenchLastStep": f"{100*a['last_change']:.4f}",
+        "BenchWallPct": f"{1.e7*abs(a['wall_shift']):.2f}",
+        "BenchFEM": f"{a['meridian_acceleration_m_s2']/1.e-10:.4f}",
+        "BenchFEMGap": f"{100*abs(a['meridian_to_finest']):.3f}",
+        "BenchFEMStep": f"{100*abs(a['meridian_last_change']):.3f}",
+        "BenchCartCoarse": f"{a['lattice_accelerations_m_s2'][-2]/1.e-10:.3f}",
+        "BenchCartFine": f"{a['lattice_accelerations_m_s2'][-1]/1.e-10:.3f}",
+        "BenchOffset": f"{a['farther_m_s2']/1.e-10:.3f}",
+        "BenchOffsetUm": f"{a['position_shift_to_printed_um']:.1f}" if a['position_shift_to_printed_um'] is not None else "n/a",
         "PhysXi": f"{b['empty_xi']:.4f}",
         "PhysBenchAccel": f"{b['acceleration_m_s2']/1e-10:.3f}",
         "PhysBenchDifference": f"{100*b['relative_difference_from_rounded_reference']:.2f}",
@@ -52,6 +66,8 @@ def numeric_tex(metrics):
         "PhysThinCoeff": f"{s['thin_shell_acceleration_m_s2']/1e-7:.3f}",
         "PhysApproxPercent": f"{100*s['thin_shell_relative_error']:.2f}",
         "PhysBulkCharge": f"{s['bulk_charge']:.3g}",
+        "PhysBulkCoeff": f"{s['bulk_charge']*s['sphere_acceleration_m_s2']/1e-7:.3f}",
+        "PhysBulkPercent": f"{100*s['bulk_charge']:.1f}",
         "PhysAtomRaw": f"{s['atom_unscreening_raw_charge']:.3g}",
         "PhysSphereBetaLimit": f"{s['sphere_beta_crossing']:.0f}",
         "PhysThinBetaLimit": f"{s['thin_beta_crossing']:.0f}",
@@ -184,6 +200,14 @@ def run(cells=480):
     enlarged_sol = solve_chamber(p0,enlarged,cells_per_region=cells)
     domain_change = abs(float(enlarged_sol.acceleration(chamber.near_m)) / float(sol0.acceleration(chamber.near_m))-1)
 
+    print("Checking the benchmark wall, probe position and spatial grids", flush=True)
+    checks, radial, fem, lattice = audit_benchmark(
+        bench_p, bench_a, ref["benchmark_acceleration_m_s2"], cells)
+    benchmarks["refinement"] = checks
+    write_csv(OUT/"benchmark_refinement.csv", radial)
+    write_csv(OUT/"benchmark_meridian.csv", fem)
+    write_csv(OUT/"benchmark_cartesian.csv", lattice)
+
     # Locate a physical (not arbitrary-alpha) boundary at the dark-energy scale.
     def crossing(which):
         return float(10**brentq(lambda logb: predictions(PhysicalParameters(p0.lambda_ev,10**logb))[2][which]/upper-1,3,6,xtol=2e-6))
@@ -242,7 +266,8 @@ def run(cells=480):
         python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,
         fingerprint_convention="SHA256 of UTF-8 source with CRLF normalized to LF",
         source_sha256={name:hashlib.sha256((HERE/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
-                       for name in ("physical_model.py","run_physical_study.py","physical_inputs.json","physical_figures.py")},
+                       for name in ("physical_model.py","run_physical_study.py","physical_inputs.json","physical_figures.py",
+                                    "axisymmetric.py","benchmark_audit.py")},
         constants=dict(hbarc_ev_m=HBARC_EV_M,mpl_ev=MPL_EV,kg_m3_to_ev4=KG_M3_TO_EV4),
         inputs=inputs, numerical=dict(cells_per_region=cells,method="spherical conservative finite volume + damped Newton",original_725_scan_rerun=False),
         benchmarks=benchmarks,audit=dict(points=len(audit_rows),

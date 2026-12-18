@@ -1,35 +1,111 @@
-# Chameleon Screening and Experimental Observability
+# 카멜레온 제5힘의 근사 오차와 정확도 역전
 
-카멜레온 차폐의 근사 정확도와 관측 가능성에 관한 재현 가능한 수치 연구입니다.
-전체 프로젝트 소개는 [저장소 메인 README](../README.md)에, 이 문서는 계산 모형,
-수치 결과, 데이터 위치, 재현 명령과 검증 범위를 정리합니다.
+[프로젝트 소개](../README.md) · [국문 보고서](thin_shell_report_ko.pdf) · [English report](thin_shell_report.pdf) · [재현 절차](#재현-절차)
 
-## 연구 질문과 기여
+## 정확도 순위가 바뀌는 조건
 
-> Thin-shell approximation은 scalar charge와 관측 위치의 가속도를 각각 얼마나
-> 정확히 예측하며, 그 차이는 실제 실험 상한·측정 불확실성에 비해 얼마나 큰가?
+주변보다 밀도가 높은 고립된 구에서, 같은 Yukawa 거리 함수를 사용하는 두 상수 계수를 비교합니다.
+MS는 차폐되지 않은 층의 부피를 쓰고 AS는 같은 층의 기여를 위치에 따라 적분합니다. 두 모형은 감쇠 인자도 다릅니다.
+반지름에 따른 가중치의 효과만 보려면 아래의 PV와 AS를 비교해야 합니다.
 
-1학기 프로젝트는 장 분포와 시험입자 궤도로 차폐를 시각화했습니다. 이번 연구는
-수치해법·코드 검증·물리적 단위·검출 감도에 대한 피드백을 바탕으로 다음을 연결합니다.
+- `Q∇(x)`: 해당 위치에서 수치해의 기울기를 재현하는 국소 계수. `x = r/R`.
+- `E_j = |Q_j / Q∇ − 1|`: 모형 j의 가속도에 대한 절대 상대오차.
+- `Q_mid = (Q_MS + Q_AS)/2`: 두 오차가 같아지는 중간값. 더 큰 계수인 MS는 `Q∇ > Q_mid`일 때 더 정확합니다.
 
-1. **근사 정확도:** 고립 구의 비선형 해로 scalar charge 오차와 원거리 공식을
-   근거리에 적용하는 오차를 분리합니다.
-2. **실험실의 측정 척도:** 실제 크기·밀도·챔버 벽을 포함한 장을 계산하고,
-   원자 간섭계의 발표된 상한과 근사 오차를 비교합니다.
-3. **장치 형상:** 같은 수치해법으로 구형과 원통형 챔버를 비교해 측정 위치에 따른
-   가속도의 크기와 방향을 구합니다.
-4. **관측량의 구별 가능성:** 지구–달의 물체별 응답 차이와, 공통 역제곱
-   추가 힘이 `GM` 적합에 흡수되는 구조를 살펴봅니다.
+외부 장 방정식을 미분해 실제 기울기와 Yukawa 기울기의 비가 감소함을 보였습니다.
+그래서 `Q∇(a) > Q_mid > Q∇(b)`일 때만 열린 구간 (a,b)에서 역전이 정확히 한 번 일어납니다.
+이는 균일한 외부 매질과 무한대의 평형 경계조건을 가정한 결과입니다.
+증명과 적분식은 [국문](crossover_ko.tex) · [영문](crossover_en.tex) · [공통 수식](crossover_equations.tex)에 있습니다(보고서 6절).
 
-이 연구는 선행 thin-shell 이론과 장치 계산을 바탕으로, 근사 오차가 실제 측정
-척도와 매개변수 경계에 미치는 영향을 하나의 검증 흐름으로 정량화합니다.
+![국소 계수와 오차의 상쇄](figures/cancellation.png)
+
+## 문헌 근사식과 일반화 검증
+
+[수식과 증명(국문)](reversal_ko.tex) · [English](reversal_en.tex) · [공통 수식](reversal_equations.tex) · [계산 모듈](reversal.py) · [집계](run_reversal.py) · [그림](reversal_figures.py) · [자동 검증](../tests/test_reversal.py) · [전체 지표](results/reversal/metrics.json)
+
+### 1. 정리: 최대 한 번과 정확히 한 번의 차이
+
+외부 방정식을 `u'' + 2u'/x = f(u)`, `f(1)=0`, `f'(1)=μ²>0`으로 놓습니다. 양의 외부 해가 1보다 작고 증가하며, 무한대에서 가중 Wronskian이 0이 되는 경우입니다. `p=u'`, `h=(1+μx)exp[−μ(x−1)]/x²`, `Q∇=p/(s h)`로 쓰면
+
+$$
+Q_\nabla'(x)=-\frac{1}{s x^2 h(x)^2}
+\int_x^\infty t^2 h(t)p(t)\,[f'(u(t))-\mu^2]\,dt .
+$$
+
+- 외부에서 `f'(u)>μ²`이면 더 큰 계수가 유리하다가 작은 계수가 유리해지는 방향으로만 바뀝니다. `f'(u)<μ²`이면 반대 방향입니다. 실제 역전에는 두 끝점이 중간값 양쪽에 있어야 합니다. 같은 계수는 항상 동률입니다.
+- `V ∝ φ⁻ⁿ`, 선형화한 물질 결합에서는 `f'(u)=μ² u⁻⁽ⁿ⁺²⁾`이므로 **모든 n>0**에 성립합니다. 지수형 물질 결합을 유지해도 `D² ≤ (n+1)(n+2)`이면 충분합니다. 여기서 D는 φ∞/M_c입니다. 이 부등식을 벗어나면 가중 적분을 다시 평가해야 합니다.
+- [두 번 역전되는 구성 예](figures/two_switches.png)는 양의 유효질량과 Yukawa 꼬리만으로는 결론을 보장하지 못하는 이유를 보여 줍니다. 서로 다른 작용 범위, 거리 의존 센서 반응, 유한 챔버는 별도로 검토해야 합니다.
+- [지수별 검증 80건](results/reversal/powers.csv): n=0.5, 1, 2, 4에 대해 각각 11, 13, 9, 9건 역전. 두 영역 collocation으로 구한 직접 기울기와 독립 유한요소 해의 외부 적분을 비교했습니다. 301개 반지름에서 24,000개 인접 구간의 증가·역방향 전환은 0건입니다. 지수를 바꾼 계산은 D=0이며 두 계수는 동일한 MS·AS 처방으로 정했습니다.
+
+### 2. 문헌의 원식, 정규화와 대조군
+
+모두 n=1에서 같은 δ, μ를 입력하고 `u=1−sQ exp[−μ(x−1)]/x`로 환산합니다. `s=μ²δ/6`, `u_c=δ⁻¹ᐟ²`, `ε=(1−u_c)/(3s)`입니다. 완전한 외부장 식을 미분하므로 거리 인자 `1+μx`를 유지합니다.
+
+| 표기 | 출처와 구현 |
+|---|---|
+| BCH | [Burrage, Copeland & Hinds, (A.15)–(A.16)](https://arxiv.org/pdf/1408.1409#page=12). `t_B² = 1−2ε/(1−u_c)`, `Q_B=exp(−μ)(1−t_B³)`. 논문의 중심 기준 감쇠를 표면 기준으로 바꿉니다. |
+| BCH₁ | 같은 논문의 (A.19)에서 부피를 한 차례 더 근사한 `Q_B1=exp(−μ)/s`. μx까지 작아야 하는 (A.21)과 구별합니다. |
+| LBU | [Lévy, Bergé & Uzan, (33)–(34) 및 바로 아래 삼차식](https://arxiv.org/pdf/2209.07226#page=18). `−μt³/[3(1+μ)] + t²/2 + ε − [1/(1+μ)+1/2]/3 = 0`에서 [0,1] 안의 근을 사용합니다. 근이 없으면 t=0입니다. `Q_L=(1−t³)/(1+μ)`. |
+| MS·AS·PV·LR | 프로젝트의 비교 기준입니다. MS와 PV는 감쇠 계수만, PV와 AS는 층 내부의 위치 가중치만 다릅니다. CSV의 `kw`는 보고서의 LR입니다. |
+
+[문헌 비교표](results/reversal/literature.csv)는 원래 격자와 24×28개 로그 중점에 프로젝트의 기존 조건 **ε<0.1, m_cR>10, μ<0.035**를 적용한 17+12건입니다. 두 문헌에서 합의한 유효 범위나 실험적 제약을 뜻하지 않습니다. 두 표본에서 모두 `u_c<0.0065`, `μ<0.032`입니다. 별도 연구에서 장치 전체에 대해 얻은 수치를 재현하는 대신, 같은 고립 구에 두 논문의 외부장 공식을 적용했습니다.
+
+- `*_near_pct`, `*_far_pct`: 1.5R, 20R에서 부호가 있는 상대오차(%). `*_x`: 두 절대 상대오차가 같아지는 r/R. 빈칸은 해당 열린 구간에 역전이 없다는 뜻입니다.
+- `lbu_bch_x`는 허용오차 2×10⁻⁷, 외부 경계 16/μ의 직접 기울기입니다. `base_x`는 2×10⁻⁶, 10/μ입니다. 두 계산의 차이는 최대 0.00016%, 독립 유한요소 해와 정밀 기준해의 차이는 최대 0.00189%입니다.
+- [기존 725개 조건의 대조군](results/reversal/controls.csv)은 저장된 71개 거리의 표본 비교입니다. MS–AS와 MS–PV의 역전 조건은 232곳으로 일치합니다. AS–PV는 전체 62곳에서 역전하지만 위의 두 선별 표본에서는 0곳입니다.
+- [밀도비를 확장한 12건](results/reversal/extended.csv)에서는 LBU–BCH가 20R 안에서 4번, 작용 범위의 6배 안에서 12번 역전합니다. `*_long_x`와 `long_x`가 확장된 구간의 결과입니다.
+
+### 3. 수치해를 쓰지 않는 극한식과 한 점 복원의 민감도
+
+**극한식.** n=1, D=0에서 `μ→0, δμ³→∞, μ log δ→0`으로 보내면 두 근사쌍 모두 `sQ_mid=1−μ/2+o(μ)`입니다. 표면 근처의 비선형 항을 따로 제어하면 원거리 진폭은 `A=1−(3/4)μ log 3+o(μ)`입니다. 따라서 `z=m∞ r`에 대한 다음 식의 유일한 양의 근이 임계 거리의 극한입니다.
+
+$$
+E_1(z)+\frac{z-1}{1+z}e^{2z}E_1(3z)=\log 3-\frac{2}{3},\qquad z_*=0.552092868\ldots
+$$
+
+[δ=μ⁻⁴ 경로 8건](results/reversal/limit.csv)에서 `*_fine_z`와 `*_coarse_z`는 영역당 각각 131,072개와 65,536개 구간을 쓴 값입니다. `*_prediction_pct`는 100(z*/z_fine−1), `*_mesh_pct`는 100|z_coarse/z_fine−1|입니다. 얇은 층의 부피 차를 안정적으로 계산하려고 1−t를 미지수로 쓰고 AS는 8점 Gauss–Legendre 적분으로 구했습니다. 별도 collocation으로 확인한 네 점에만 `*_reference_z`를 기록했습니다. 작은 μ 네 점의 빈칸은 검증용 해가 없다는 뜻입니다.
+
+**한 점 복원.** [893건의 수축 조건과 민감도](results/reversal/anchor.csv)는 앞선 n=1 격자와 추가 검증점의 20R 가속도만 입력으로 사용합니다. 4회 반복한 결과를 직접 미분해 상대 조건수 κ를 구하고 ±10⁻⁷의 상대 변화로 검산했습니다. `contraction`은 1.02R부터 계산한 수축률의 상한입니다. 충분조건을 만족하는 범위를 찾은 경우는 655/725, 157/168건입니다. 빈칸은 수렴을 판정하지 못한 경우입니다. 시작점을 2R로 바꾸면 전부 통과하지만 더 가까운 교차점을 놓칠 수 있습니다. `bound_h`는 유한 사다리꼴 격자에서 진폭 H의 반복 오차 상한입니다. 실제 임계 거리나 측정 불확실성의 상한으로 해석할 수 없습니다.
+
+[그림: 문헌 식으로 바꾼 결과](figures/published_pair.png) · [그림: 극한과 격자 오차](figures/dense_limit.png) · [보고서에 삽입한 수치](results/reversal/numbers.tex)
+
+## 임계 거리 검증 자료
+
+[기존 격자](results/crossover/grid.csv) · [새 검증점](results/crossover/off_grid.csv) · [거리별 집계](results/crossover/by_distance.csv) · [통계](results/crossover/metrics.json)
+
+기존 25×29 격자의 71개 거리에서 두 가속도 오차의 차이를 직접 비교했습니다.
+1.02R–20R 사이에서 232개는 MS에서 AS로 한 번 바뀌고 493개는 AS가 계속 우세했습니다.
+기존 자료에서 `Q∇`가 소폭 증가한 3,129쌍(최대 상대 증가 8.09×10⁻⁷)은 보정하지 않았습니다.
+역전 구간은 정밀한 collocation 해에서 두 절대오차의 차이를 Brent 방법으로 다시 풀어 확인했습니다.
+기존의 음성 사례는 저장된 기울기를 사용하고 독립 계산과 불일치하면 다시 풉니다.
+추가 12×14개는 양 축에서 번갈아 고른 로그 구간의 중점이며, 모두 새로 풀었습니다.
+
+| CSV 열 | 의미와 필요한 입력 |
+|---|---|
+| `reference_x` | 기준 거리 r/R. `solve_bvp` 허용오차 2×10⁻⁶, 520개 초기 절점, 외부 경계 max(100, min(1000, 10/μ)). 거리 열의 빈칸은 조사 구간 안에 교차점이 없다는 뜻입니다. |
+| `quadratic_as_x`, `quadratic_far_x` | 외부 장 2차 전개. 각각 AS와 수치해의 원거리 계수를 사용합니다. 기존 232개 중 55개, 33개를 놓칩니다. |
+| `radial_x`, `coarse_x` | δ, μ만 필요한 독립 유한요소 계산. 영역당 1024개와 512개 구간. 장을 적분해 복원한 계수와 중간값이 만나는 거리입니다. |
+| `anchored_x`, `one_step_x`, `eight_step_x` | 20R에서의 5th force ratio 한 점을 추가로 사용한 외부 적분. 각각 4, 1, 8회 반복합니다. 독립 예측과 구분합니다. |
+| `minus_x`, `plus_x` | 20R의 입력만 −0.1%, +0.1% 바꾼 4회 반복 결과입니다. 실제 장치의 오차 분포를 가정하지 않습니다. |
+
+기존 격자와 추가 검증점에서 독립 계산은 각각 232/232개, 48/48개의 역전을 찾았고 오탐은 없었습니다.
+기준 거리 대비 최대 상대 차이는 각각 0.0381%, 0.0265%입니다. 예측이 존재할 때만 거리 오차를 계산하므로
+누락과 오탐도 확인해야 합니다. 집계 열 `tp, fn, fp, tn`은 적중, 누락, 오탐, 역전 없음의 올바른 예측을 뜻합니다.
+
+![임계 거리와 추가 검증점의 상대오차](figures/crossing_validation.png)
+
+## 실험과의 연결
+
+원자 간섭계에서는 상한에 해당하는 결합상수의 변화를 측정 불확실성과 비교합니다.
+벽이 있는 챔버에서는 장의 기울기 자체가 부호를 바꿀 수 있습니다.
+태양계에서는 지구와 달의 상대 가속도를 관측 불확실성에 비추어 평가합니다.
 
 ## 보고서와 발표자료
 
 | 자료 | 한국어 | English |
 |---|---|---|
 | 전체 보고서 | [PDF](thin_shell_report_ko.pdf) · [TeX](thin_shell_report_ko.tex) | [PDF](thin_shell_report.pdf) · [TeX](thin_shell_report.tex) |
-| 최종 발표자료 · 표지 포함 5쪽 | [PDF](thin_shell_presentation_ko.pdf) · [TeX](thin_shell_presentation_ko.tex) | [PDF](thin_shell_presentation.pdf) · [TeX](thin_shell_presentation.tex) |
+| 기존 학기말 발표자료 · 표지 포함 5쪽, 역전 연구 이전 | [PDF](thin_shell_presentation_ko.pdf) · [TeX](thin_shell_presentation_ko.tex) | [PDF](thin_shell_presentation.pdf) · [TeX](thin_shell_presentation.tex) |
 
 [Term Progress Check PDF](Term_Progress_Check/term_progress_check_ko.pdf) ·
 [TeX](Term_Progress_Check/main.tex) ·
@@ -91,13 +167,19 @@ Newton iteration**으로 source·기체·벽·공기의 장을 함께 계산합�
 | 검증 | 자체 계산 | 비교 기준 |
 |---|---:|---:|
 | 빈 챔버 중심장의 계수 `ξ` | `0.5508` | Elder 등의 `0.55` |
-| 문헌의 구대칭 benchmark 가속도 | `5.083×10⁻¹⁰ m/s²` | 반올림된 문헌값 `5.0×10⁻¹⁰ m/s²` |
+| 구형 챔버의 가속도 (영역당 960 → 3,840셀) | `5.083 → 5.0848` | Elder 등의 `5.0` (단위: `10⁻¹⁰ m/s²`) |
 | 13개 기준점의 격자 수 두 배 검사 | 가속도 최대 변화 `0.167%` | 기본값: 영역당 480개 셀 |
 
-가속도 benchmark는 `Λ=0.1 meV, β=1000`, source 반지름 `10 mm`,
-챔버 반지름 `50 mm`에서 비교하며, 문헌값과의 상대 차이는 **1.67%**입니다.
-이 재현 계산에 문헌의 3차원 진폭을 맞추는 보정은 사용하지 않았습니다.
-격자 검사는 선택한 표본에서의 수치 안정성을 평가합니다.
+[Elder 등(2016) §5.1의 사례 3](https://arxiv.org/abs/1603.06587)과 같은 조건에서 비교했습니다.
+`Λ=0.1 meV, β=1000`이고, 반지름 50 mm의 챔버 중앙에 반지름 10 mm의 구를 놓고 표면에서 8.8 mm 떨어진 지점의 가속도를 구했습니다.
+[그림 12(a)](figures_physical/physical_validation.png)에서 [영역당 셀 수](results/physical/benchmark_refinement.csv)를
+1,920개에서 3,840개로 늘렸을 때 가속도는 **0.0058%** 변했지만, 문헌에 표시된 계산값과의 차이는 **1.70%**였습니다.
+
+[곡면을 따라 배치한 유한요소 격자](results/physical/benchmark_meridian.csv)에서는 가속도가 같은 단위로 5.0839였습니다.
+[3차원 직교격자](results/physical/benchmark_cartesian.csv)에서는 간격을 0.50 mm에서 0.25 mm로 줄이자
+4.954에서 5.025로 바뀌었습니다. 둘 다 유효숫자 두 자리로는 5.0입니다.
+곡면과 기울기를 계산하는 방식에 따라 이 정도 차이가 생길 수 있습니다. 원 논문은 이 사례의 격자 간격과 기울기 보간법을 명시하지 않았습니다.
+그림 12(b)의 [13개 조건](results/physical/mesh_audit.csv)은 표 4의 장치에서 격자에 따른 변화를 별도로 확인한 결과입니다.
 
 ### 실험 상한과 가속도 예측의 비교
 
@@ -275,7 +357,7 @@ $$
 거리 의존성, 독립적인 중력 매개변수 정보**가 관측에서 갖는 역할을 보여 줍니다.
 합성 입력의 `α=0.01`은 이 구조를 보이는 예시 진폭입니다.
 
-## 고립 구 보조 연구: 근사는 어디서 실패하나요?
+## 고립 구의 비교 분석: 근사는 어디서 실패하나요?
 
 ### 계산과 비교 모형
 
@@ -330,6 +412,10 @@ finite volume과 point-source Yukawa factor의 역할을 보여 줍니다.
 
 ## 코드와 데이터 안내
 
+### 정확도 역전
+
+[이론과 독립 해법](crossover.py) · [검증과 집계](run_crossover.py) · [그림](crossover_figures.py) · [테스트](../tests/test_crossover.py) · [보고서용 수치](results/crossover/numbers.tex)
+
 ### 실제 단위 분석
 
 | 파일 | 역할 |
@@ -350,7 +436,7 @@ finite volume과 point-source Yukawa factor의 역할을 보여 줍니다.
 | [`threshold_roots.csv`](results/observability/threshold_roots.csv) | 26개 Λ × 두 해상도의 교차점, 판정, 잔차, 이동률 |
 | [`geometry_audit.csv`](results/observability/geometry_audit.csv) · [`equatorial_profiles.csv`](results/observability/equatorial_profiles.csv) | 격자·표면값·높이 검사 및 중앙면 분포 |
 | [`metrics.json`](results/observability/metrics.json) · [`numbers.tex`](results/observability/numbers.tex) | 교차점·형상 지표, 입력 해시와 보고서 수치 |
-| [국문 형상 분석](geometry_ko.tex) · [영문 형상 분석](geometry_en.tex) | 보고서 6.6절의 해법·검증·문헌 비교 |
+| [국문 형상 분석](geometry_ko.tex) · [영문 형상 분석](geometry_en.tex) | 보고서 8.6절의 해법·검증·문헌 비교 |
 
 ### 고립 구 분석과 문서
 
@@ -463,14 +549,30 @@ reference·정밀 검사와 그림·문서 수치 생성은 수행합니다.
 .\.venv\Scripts\python.exe -m Thin_Shell_Study.render_korean_figures
 ```
 
+### 5. 임계 거리 계산과 그림 재현
+
+저장된 격자의 코드·설정·Python 및 라이브러리 버전이 일치하면 기존 725개 해를 그대로 읽습니다.
+`StaleScanError`가 발생하면 4단계에서 격자를 다시 생성해 주세요. 캐시에 있는 원래 해를 이 단계에서 덮어쓰지 않습니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m Thin_Shell_Study.run_crossover
+.\.venv\Scripts\python.exe -m Thin_Shell_Study.crossover_figures
+.\.venv\Scripts\python.exe -m Thin_Shell_Study.run_reversal
+.\.venv\Scripts\python.exe -m Thin_Shell_Study.reversal_figures
+```
+
+`run_reversal`은 `run_crossover`에서 생성한 두 CSV와 저장된 725점 격자를 읽습니다. 29개 문헌 비교점, 80개 지수 검증점, 12개 고밀도 점, 8개 극한 검증점은 별도로 계산합니다. 위 네 단계를 마친 뒤 2단계의 문서 빌드를 실행합니다.
+
 ## 자동 검증의 범위
 
 | 작업 | 실행 조건과 검사 | 전체 스캔 재실행 |
 |---|---|---|
-| [수치 CI](../.github/workflows/numerics.yml) | 루트·하위 폴더 README, Python·의존성·물리 입력 JSON·저장된 물리 결과·해당 워크플로 변경 시 Ubuntu/Windows, Python 3.12 단위 테스트 | 없음 |
+| [수치 CI](../.github/workflows/numerics.yml) | 루트·하위 폴더 README, Python·의존성·물리 입력 JSON·저장된 물리 결과·임계 거리 결과·고립 구 NPZ·해당 워크플로 변경 시 Ubuntu/Windows, Python 3.12 단위 테스트 | 없음 |
 | [문서 CI](../.github/workflows/documents.yml) | 루트·하위 폴더 README, `Thin_Shell_Study/**`·문서 빌드 도구·관련 테스트·해당 워크플로 변경 시 영·한 PDF 4종을 XeLaTeX로 빌드 | 없음 |
 | `run_physical_study` | 명시적으로 실행할 때 실제 단위 분석을 재계산 | 실험실 1092점 등 |
 | `run_observability` | 저장된 실험실 표로 교차 구간을 정하고 비선형 해를 다시 계산 | 26개 Λ × 두 해상도, 별도 챔버 비교 |
+| `run_reversal` | 일반화·문헌 근사·극한식·수축 조건 및 민감도 비교 | 원래 격자를 읽고 추가 검증점만 재계산 |
+| `run_crossover` | 기존 격자와 168개 추가 조건의 예측 및 기준 거리 대조 | 기존 격자 재사용, 역전 및 추가 검증점 정밀 해석 |
 | `run_study --force` | 명시적으로 실행할 때 고립 구 분석을 재계산 | BVP 725점 |
 
 두 워크플로는 관련 PR 변경과 `main` push에 반응하며, 문서 CI는 수동 실행도

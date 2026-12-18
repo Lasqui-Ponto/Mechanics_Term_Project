@@ -1,0 +1,57 @@
+% Shared notation for the two versions of the crossover study.
+\newcommand{\rankcriterion}{%
+\begin{equation}
+ E_j=\left|\frac{Q_j}{\qx}-1\right|,\quad
+ E_{\rm MS}^2-E_{\rm AS}^2=
+ \frac{2(\qms-\qas)(\qmid-\qx)}{\qx^2},\quad
+ \qmid=\frac{\qms+\qas}{2}.
+ \label{eq:rank}
+\end{equation}}
+\newcommand{\gradientcomparison}{%
+\begin{align}
+ p''+\frac2x p'-\frac{2p}{x^2}&=\mu^2u^{-3}p,
+ & h''+\frac2x h'-\frac{2h}{x^2}&=\mu^2 h,\label{eq:gradcomp}\\
+ W&=x^2(hp'-ph'),
+ & W'&=\mu^2 x^2hp(u^{-3}-1)>0.\label{eq:crossW}
+\end{align}}
+\newcommand{\rankroot}{%
+\begin{equation}
+ \exists !\,\xstar\in(a,b):\quad \boxed{\qx(\xstar)=\qmid}
+ \qquad\Longleftrightarrow\qquad
+ \qx(a)>\qmid>\qx(b)\quad(1<a<b).
+ \label{eq:crossroot}
+\end{equation}}
+\newcommand{\exteriorN}{%
+\begin{equation}
+ w=x(1-u),\quad w''-\mu^2w=\mathcal N(w,x),\quad
+ \mathcal N=\frac{\mu^2 x}{2}\left[(1-w/x)^{-2}-1-2w/x\right].
+ \label{eq:exteriorN}
+\end{equation}}
+\newcommand{\exteriorH}{%
+\begin{align}
+ F(t)&=e^{\mu(t-1)}\mathcal N(w(t),t),\qquad I(x)=\int_x^\infty e^{-2\mu(t-x)}F(t)\,dt,\notag\\
+ H(x)&=A+\underbrace{\frac{\int_x^\infty F(t)\,dt-I(x)}{2\mu}}_{C(x)},\qquad
+ s\qx(x)=H(x)+\underbrace{\frac{x I(x)}{1+\mu x}}_{D(x)}.
+ \label{eq:exteriorH}
+\end{align}}
+\newcommand{\secondorder}{%
+\begin{equation}
+ s\qx(x)\simeq A+\frac{3\mu A^2e^\mu}{4}
+ \left[E_1(z)+\frac{z-1}{z+1}e^{2z}E_1(3z)\right],
+ \qquad E_1(z)=\int_z^\infty \frac{e^{-t}}{t}\,dt.
+ \label{eq:secondorder}
+\end{equation}}
+\newcommand{\crossresultstable}[3]{%
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+#1\\\midrule
+\multicolumn{6}{@{}l}{\textbf{#2}}\\
+\CrossGridTable
+\midrule
+\multicolumn{6}{@{}l}{\textbf{#3}}\\
+\CrossTestTable
+\bottomrule
+\end{tabular}
+\end{center}}

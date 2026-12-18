@@ -6,7 +6,7 @@ import json
 import matplotlib as mpl
 import matplotlib.font_manager as fm
 import matplotlib.pyplot as plt
-from matplotlib.colors import BoundaryNorm, ListedColormap, TwoSlopeNorm
+from matplotlib.colors import TwoSlopeNorm
 import numpy as np
 
 from .study_analysis import probe_index, sampled_validity_radii, tail_force
@@ -15,8 +15,21 @@ from .study_analysis import probe_index, sampled_validity_radii, tail_force
 ROOT = Path(__file__).resolve().parent
 CASES = ("unscreened", "transition", "screened")
 COLORS = ("#2b8cbe", "#f39c34", "#b2182b")
-MODEL_COLORS = ("#b2182b", "#762a83", "#ef8a62", "#555555", "#2166ac")
-MODEL_KEYS = ("q_kw", "q_center", "q_ms", "q_point_ms", "q_yms")
+INK = "#16364B"
+CURVES = ("#13638D", "#008478", "#B54B15")
+
+
+TITLE = {"loc": "left", "color": INK, "weight": "bold", "fontsize": 12}
+
+
+def _style_panel(ax, title):
+    ax.set_title(title, **TITLE)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", color="#DAE2E8", lw=.8)
+    ax.tick_params(labelsize=10)
+    ax.xaxis.label.set_size(11)
+    ax.yaxis.label.set_size(11)
 
 
 def _configure(language):
@@ -48,6 +61,96 @@ def _contour(axis, x, y, values, level, **kwargs):
         axis.contour(x, y, values, levels=[level], **kwargs)
 
 
+def _threshold_figure(mu, density, direct, tail, surface, center, threshold, ko):
+    """Pair the global map with a log-grid zoom and the underlying sample values."""
+    from matplotlib.patches import Rectangle
+
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(13.4, 4.32),
+                                  gridspec_kw={"width_ratios": [1, .97, 1.48]})
+    fig.subplots_adjust(left=.058, right=.995, bottom=.16, top=.88, wspace=.226)
+    x, y = np.log10(mu), np.log10(density)
+    z = np.log10(direct)
+    im = a.pcolormesh(x, y, z, cmap="viridis", shading="nearest")
+    a.set_title((r"(a) 전체 격자: $\log_{10}\alpha_{\rm direct}$" if ko else
+                 r"(a) Full grid: $\log_{10}\alpha_{\rm direct}$"), **TITLE)
+    a.set(ylabel=r"$\delta=\rho_c/\rho_\infty$", xlabel=r"$\mu=m_\infty R$")
+    a.set_xticks([-3, -2, -1, np.log10(.3)], ["0.001", "0.01", "0.1", "0.3"])
+    a.set_yticks([2, 3, 4, 5], [rf"$10^{n}$" for n in (2, 3, 4, 5)])
+    fig.colorbar(im, ax=a, pad=.035, fraction=.05, ticks=[-2, -1, 0])
+    for axis in (a, b):
+        axis.tick_params(labelsize=11)
+        axis.xaxis.label.set_size(12)
+    b.yaxis.tick_right()
+    a.text(.055, .07, rf"$\alpha_\star={threshold:g}$", transform=a.transAxes, color=INK,
+           fontsize=13, bbox=dict(fc="white", ec="none", pad=2.5))
+    different = (surface >= threshold) != (center >= threshold)
+    hits = np.flatnonzero(different)
+    # For non-default thresholds, bound the number of printed rows but mark all
+    # disagreements on the map. Rank by distance from the direct threshold.
+    nearest = abs(z.ravel()[hits] - np.log10(threshold)).argsort()[:4]
+    shown = hits[nearest]
+    shown = shown[mu.ravel()[shown].argsort()]
+    level = np.log10(threshold)
+    if hits.size:
+        dx, dy = np.diff(x[0]).mean(), np.diff(y[:, 0]).mean()
+        bounds = []
+        for coord, step in ((x, dx), (y, dy)):
+            low, high = coord[different].min(), coord[different].max()
+            bounds.append((max(coord.min()-.5*step, low-1.6*step),
+                           min(coord.max()+.5*step, high+1.6*step)))
+        ((x0, x1), (y0, y1)) = bounds
+        a.add_patch(Rectangle((x0, y0), x1-x0, y1-y0, fill=False, ec="#FE9C49", lw=2.4, zorder=6))
+    else:
+        x0, x1, y0, y1 = x.min(), x.max(), y.min(), y.max()
+    b.set(xlim=(x0, x1), ylim=(y0, y1), xlabel=r"$\mu=m_\infty R$")
+    b.set_title("(b) 판정 경계 확대" if ko else "(b) Threshold region", **TITLE)
+    b.scatter(x, y, color="#CAD4DC", s=12, lw=0)
+    for values, color, ls, label in (
+        (direct, INK, "-", "직접 계산" if ko else "Direct"),
+        (tail, "#785091", ":", r"$Q_{\rm num}$"),
+        (surface, "#BF5011", "--", r"$Q_{\rm surf}$"),
+        (center, "#007B80", "-.", r"$Q_{\rm ctr}$"),
+    ):
+        # Contour in logarithmic coordinates, as in study_analysis._first_crossing.
+        if values is direct:
+            _contour(a, x, y, z, level, colors="white", linewidths=1.6, linestyles="solid")
+        _contour(b, x, y, np.log10(values), level, colors=color, linewidths=2, linestyles=ls)
+        b.plot([], [], color=color, ls=ls, lw=2, label=label)
+    b.legend(loc="lower left", facecolor="white", framealpha=.96, fontsize=11, labelspacing=.3, handlelength=2.0, edgecolor="none")
+    for axis, lo, hi, coords in ((b.xaxis, x0, x1, x[0]), (b.yaxis, y0, y1, y[:, 0])):
+        ticks = coords[(coords >= lo) & (coords <= hi)]
+        ticks = ticks[::max(1, int(np.ceil(len(ticks)/4)))]
+        axis.set_ticks(ticks)
+        axis.set_ticklabels([f"{10**v:.3g}" if axis is b.xaxis else f"{10**v:,.0f}" for v in ticks])
+    b.scatter(x[different], y[different], color=INK, edgecolors="white", lw=1.1, s=76, zorder=5)
+    for i, index in enumerate(shown):
+        b.annotate("ABCD"[i], (x.flat[index], y.flat[index]), xytext=(-15, -13),
+                   textcoords="offset points", ha="right", color=INK, fontsize=13, weight="bold",
+                   bbox=dict(facecolor="white", edgecolor="none", pad=.5))
+    c.axis("off")
+    c.set_title((r"(c) 표시한 점의 $\alpha/\alpha_\star$" if ko else
+                 r"(c) $\alpha/\alpha_\star$ at marked points"), **TITLE)
+    headers = ["직접" if ko else "Direct", r"$Q_{\rm num}$", r"$Q_{\rm surf}$", r"$Q_{\rm ctr}$"]
+    for j, label in enumerate(headers):
+        c.text(j+.5, .15, label, color=INK, fontsize=13, ha="center", weight="bold")
+    for i, index in enumerate(shown):
+        c.text(-.19, i+.8, "ABCD"[i], ha="center", va="center", color=INK, weight="bold", fontsize=13)
+        truth = direct.flat[index] >= threshold
+        for j, values in enumerate((direct, tail, surface, center)):
+            value = values.flat[index]
+            flip = (value >= threshold) != truth
+            c.add_patch(Rectangle((j, i+.34), 1, .92, ec="white", lw=1.6,
+                                  fc="#FBE2CE" if flip else "#EDF3F6"))
+            c.text(j+.5, i+.8, f"{value/threshold:.4f}", ha="center", va="center", fontsize=13.2,
+                   color="#933900" if flip else INK, weight="bold" if flip else "normal")
+    c.set(xlim=(-.4, 4), ylim=(4.9, -.35))
+    note = "주황색: 직접 계산과 다른 판정" if ko else "Orange: opposite side of the threshold"
+    if not hits.size:
+        note = "두 근사식의 판정 일치" if ko else "Both models agree at every grid point"
+    c.text(2, 4.65, note, ha="center", fontsize=11.5, color="#933900")
+    return fig
+
+
 def render_figures(data, metrics, references, language="en"):
     if language not in ("en", "ko"):
         raise ValueError("language must be en or ko")
@@ -58,9 +161,7 @@ def render_figures(data, metrics, references, language="en"):
     density, mu = data["density_grid"], data["mu_grid"]
     density_label = r"밀도 대비 $\delta=\rho_c/\rho_\infty$" if ko else r"density contrast $\delta=\rho_c/\rho_\infty$"
     radius_label = r"반지름 $x=r/R$" if ko else r"radius $x=r/R$"
-    model_labels = (["표면 진폭", "중심점", "유한 부피", "점원천+유한 부피", "활성 껍질 적분"] if ko else
-                    ["surface amplitude", "center point", "finite volume", "point + finite volume", "active-shell integral"])
-    case_labels = ["비차폐", "전이", "차폐"] if ko else list(CASES)
+    case_labels = ["약한 차폐", "전이", "강한 차폐"] if ko else ["Weak", "Intermediate", "Strong"]
     description = json.dumps({"language": language,
                               "scan_fingerprint": str(data["fingerprint"]),
                               "threshold": metrics["detectability"]["threshold"],
@@ -70,22 +171,28 @@ def render_figures(data, metrics, references, language="en"):
         figure.savefig(out / name, metadata={"Description": description})
         plt.close(figure)
 
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
-    for case, label, color in zip(CASES, case_labels, COLORS):
-        axes[0].plot(references["profile_x"], references[f"{case}_u"], color=color, lw=2, label=label)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.6, 3.85), layout="constrained")
+    for case, label, color, style in zip(CASES, case_labels, CURVES, ("-", "--", "-.")):
+        a.plot(references["profile_x"], references[f"{case}_u"], color=color,
+               lw=2.4, ls=style, label=label)
         x = references[f"{case}_charge_x"]
-        axes[1].plot(x, references[f"{case}_charge_A"], color=color, lw=2, label=label)
-        axes[1].plot(x, references[f"{case}_charge_G"], color=color, lw=1.3, ls="--")
-    axes[0].axvline(1, ls=":", color=".4")
-    axes[0].set(xlim=(0, 3), xlabel=radius_label, ylabel=r"$u=\phi/\phi_\infty$",
-                title="완전한 비선형 장" if ko else "Full nonlinear field")
-    axes[1].set(xlabel=radius_label, ylabel=r"$Q(x)$", yscale="log",
-                title="꼬리 추출: 진폭(실선), 기울기(점선)" if ko else "Tail extraction: amplitude / gradient dashed")
-    for axis, label in zip(axes, "ab"):
-        axis.legend(frameon=False)
-        axis.grid(alpha=.2)
-        _label(axis, label)
-    fig.tight_layout()
+        amplitude = references[f"{case}_charge_A"]
+        gradient = references[f"{case}_charge_G"]
+        gap = 100*abs(gradient/amplitude - 1)
+        b.plot(x, gap, color=color, lw=2.4, ls=style)
+        b.plot(x[0], gap[0], "o", color=color, ms=6.5)
+        b.annotate(f"{gap[0]:.3f}%", (x[0], gap[0]), xytext=(5, 6),
+                   textcoords="offset points", color=color, weight="bold",
+                   bbox=dict(facecolor="white", edgecolor="none", pad=.5))
+    a.axvline(1, ls=":", color="#647F8D", lw=1.4)
+    a.set(xlim=(0, 3), ylim=(-.035, 1.03), xlabel=radius_label, ylabel=r"$u=\phi/\phi_\infty$")
+    a.legend(frameon=False, loc="lower right", fontsize=10.5)
+    b.set(xscale="log", xlabel=radius_label, ylabel=r"$100\,|Q_\nabla/Q_A-1|$  [%]")
+    b.set_xticks([7, 10, 20, 40, 80, 160], ["7", "10", "20", "40", "80", "160"])
+    b.set_ylim(-.012, .40)
+    for axis, title in ((a, "(a) 구 안팎의 장" if ko else "(a) Field inside and outside the source"),
+                        (b, "(b) 두 추정값의 상대 차이" if ko else "(b) Amplitude vs. gradient estimates")):
+        _style_panel(axis, title)
     save(fig, "profiles_and_charge_extraction.png")
 
     fig, axes = plt.subplots(1, 3, figsize=(13.2, 4.15), sharex=True, sharey=True)
@@ -107,38 +214,36 @@ def render_figures(data, metrics, references, language="en"):
     fig.subplots_adjust(left=.075,right=.895,bottom=.18,top=.9,wspace=.08)
     save(fig, "accuracy_atlas.png")
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.35))
-    for key, label, color in zip(MODEL_KEYS, model_labels, MODEL_COLORS):
-        if key == "q_ms":
-            continue
-        axes[0].scatter(data["q_num"], data[key], s=9, alpha=.3, color=color, label=label)
-    identity = np.geomspace(data["q_num"].min(),1.1,200)
-    axes[0].plot(identity,identity,"k--",lw=1)
-    axes[0].set(xscale="log",yscale="log",xlabel=r"$Q_{\rm num}$",
-                ylabel="예측 전하" if ko else "predicted charge",
-                title="전하 예측 비교" if ko else "Charge prediction")
-    epsilon = data["epsilon"].ravel()
-    bins = np.geomspace(epsilon.min(),epsilon.max()*(1+1e-12),18)
-    centers = np.sqrt(bins[:-1]*bins[1:])
-    for key,label,color in zip(MODEL_KEYS,model_labels,MODEL_COLORS):
-        error = abs((data[key]/data["q_num"]-1).ravel())
-        median, p90 = np.full(centers.size,np.nan), np.full(centers.size,np.nan)
-        for i in range(centers.size):
-            mask = (epsilon>=bins[i]) & (epsilon<bins[i+1])
-            if mask.any():
-                median[i],p90[i] = np.median(error[mask]),np.quantile(error[mask],.9)
-        axes[1].plot(centers,median,color=color,lw=1.8,ls="--" if key=="q_point_ms" else "-",label=label)
-        axes[1].fill_between(centers,median,p90,color=color,alpha=.08)
-    axes[1].axhline(.1,color="black",ls=":",lw=1)
-    axes[1].set(xscale="log",yscale="log",xlabel=r"$\epsilon_{\rm th}$",
-                ylabel="상대 전하 오차" if ko else "relative charge error",
-                title="보정 요소를 분리한 대조군" if ko else "Ablation of volume and radial weight")
-    for axis,label in zip(axes,"ab"):
-        axis.legend(frameon=False,fontsize=7.5)
-        axis.grid(alpha=.18,which="both")
-        _label(axis,label)
-    fig.tight_layout()
-    save(fig,"charge_comparison.png")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.6, 3.9), layout="constrained")
+    pv, active, numeric = data["q_point_ms"], data["q_yms"], data["q_num"]
+    change = 100*(active/pv - 1)
+    gain = 100*(abs(pv/numeric - 1) - abs(active/numeric - 1))
+    a.scatter(mu, change, s=15, c=CURVES[0], linewidths=0, alpha=.65)
+    a.set(xscale="log", yscale="log", xlabel=r"$\mu=m_\infty R$",
+          ylabel=r"$100\,(Q_{\rm AS}/Q_{\rm PV}-1)$  [%]")
+    a.set_xticks([.001, .003, .01, .03, .1, .3], ["0.001", "0.003", "0.01", "0.03", "0.1", "0.3"])
+    med = np.median(change)
+    a.axhline(med, ls="--", color=INK, lw=1.3)
+    a.text(.025, med*1.35, ("중앙값 " if ko else "Median: ")+f"{med:.3g}%",
+           transform=a.get_yaxis_transform(), color=INK)
+    index = np.unravel_index(change.argmax(), change.shape)
+    a.annotate(("최대 " if ko else "Max: ")+f"{change[index]:.3g}%", (mu[index], change[index]),
+               xytext=(-9, 6), textcoords="offset points", ha="right", color=CURVES[0], weight="bold")
+    a.margins(x=.06, y=.095)
+
+    b.axhline(0, lw=1.2, color=INK)
+    for select, color, marker in ((gain > 0, CURVES[0], "o"), (gain < 0, CURVES[2], "v")):
+        b.scatter(mu[select], gain[select], color=color, s=22, marker=marker, alpha=.65, lw=0)
+    b.set(xlabel=r"$\mu=m_\infty R$",
+          ylabel=(r"$E^{Q}_{\rm PV}-E^{Q}_{\rm AS}$  [%p]" if ko else
+                  r"$E^{Q}_{\rm PV}-E^{Q}_{\rm AS}$  [percentage points]"))
+    for y, label, color in ((.82, "AS 오차가 작음" if ko else "AS closer", CURVES[0]),
+                            (.205, "PV 오차가 작음" if ko else "PV closer", CURVES[2])):
+        b.text(.04, y, label, transform=b.transAxes, weight="bold", color=color, fontsize=11)
+    for axis, title in ((a, "(a) 가중치에 따른 예측값의 변화" if ko else "(a) Change in predicted charge"),
+                        (b, "(b) 수치해에 더 가까운 근사식" if ko else "(b) Which estimate is more accurate?")):
+        _style_panel(axis, title)
+    save(fig, "charge_comparison.png")
 
     direct = data["alpha_direct"][...,probe_index(data)]
     tail = tail_force(data["q_num"],data)
@@ -174,39 +279,8 @@ def render_figures(data, metrics, references, language="en"):
 
     threshold = metrics["detectability"]["threshold"]
     surface,center = tail_force(data["q_kw"],data),tail_force(data["q_center"],data)
-    truth,s,c = direct>=threshold,surface>=threshold,center>=threshold
-    classification = np.zeros(truth.shape,dtype=int)
-    classification[(s==c)&truth&s] = 1
-    classification[s!=c] = 2
-    classification[(s==c)&(s!=truth)] = 3
-    bias = np.maximum(abs(surface-direct),abs(center-direct))/threshold
-    fig,axes = plt.subplots(1,3,figsize=(13.4,4.25),sharex=True,sharey=True)
-    image = axes[0].pcolormesh(mu,density,np.log10(direct),shading="auto",cmap="viridis")
-    lines = ((direct,"white","-","직접 기울기" if ko else "direct gradient"),
-             (tail,"#ff88dd","-.","수치 전하의 꼬리" if ko else "numerical-charge tail"),
-             (surface,"#ffcc33","--",model_labels[0]),(center,"#66c2ff",":",model_labels[1]))
-    for values,color,style,label in lines:
-        _contour(axes[0],mu,density,values,threshold,colors=color,linewidths=1.5,linestyles=style)
-        axes[0].plot([],[],color=color,ls=style,lw=1.5,label=label)
-    axes[0].legend(frameon=False,loc="lower left",fontsize=6.8)
-    fig.colorbar(image,ax=axes[0],pad=.02).set_label(r"$\log_{10}\alpha_{\rm direct}$")
-    cmap = ListedColormap(["#d9d9d9","#41ab5d","#ef8a62","#67a9cf"])
-    image = axes[1].pcolormesh(mu,density,classification,shading="auto",cmap=cmap,
-                              norm=BoundaryNorm([-.5,.5,1.5,2.5,3.5],cmap.N))
-    cb = fig.colorbar(image,ax=axes[1],ticks=[0,1,2,3],pad=.02)
-    cb.ax.set_yticklabels(["모두 미만","모두 이상","두 근사 불일치","두 근사 오판"] if ko else
-                          ["all below","all above","models differ","both wrong"])
-    image = axes[2].pcolormesh(mu,density,np.log10(np.maximum(bias,1e-5)),shading="auto",cmap="magma")
-    _contour(axes[2],mu,density,bias,1,colors="white",linewidths=1.3)
-    fig.colorbar(image,ax=axes[2],pad=.02).set_label(r"$\log_{10}(\max|\alpha_{\rm model}-\alpha_{\rm direct}|/\alpha_\star)$")
-    titles = (["직접 계산한 5th force ratio", "직접 힘을 기준으로 한 판정", "임계값 단위의 근사 편향"] if ko else
-              ["Direct nonlinear local force", "Decisions against direct force", "Approximation bias / threshold"])
-    for axis,title,label in zip(axes,titles,"abc"):
-        axis.set(xscale="log",yscale="log",xlabel=r"$\mu=m_\infty R$",title=title)
-        _label(axis,label)
-    axes[0].set_ylabel(density_label)
-    fig.subplots_adjust(left=.065,right=.98,bottom=.16,top=.9,wspace=.35)
-    save(fig,"detectability_map.png")
+    save(_threshold_figure(mu, density, direct, tail, surface, center, threshold, ko),
+         "detectability_map.png")
 
     v = metrics["verification"]
     fig,axes = plt.subplots(1,3,figsize=(13,3.95))

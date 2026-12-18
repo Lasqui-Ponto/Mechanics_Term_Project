@@ -1,17 +1,19 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-18T09:52:45.497509+00:00",
-  "git_revision": "6e3177579928c34dc59fec91f60854fc2d179511",
+  "generated_utc": "2026-12-18T12:06:21.303483+00:00",
+  "git_revision": "545f4bda562113458e55bed305a1479460385571",
   "working_tree_note": "source fingerprints identify uncommitted scientific changes",
   "python": "3.12.14",
   "numpy": "2.5.1",
   "scipy": "1.18.0",
   "fingerprint_convention": "SHA256 of UTF-8 source with CRLF normalized to LF",
   "source_sha256": {
-    "physical_model.py": "16d08c165e9cb1aa3109e43185e1a5fddd026fd86b0ee75d25f7c59b5d95b173",
-    "run_physical_study.py": "61c082803b1f25da06fa658c39e148132190ea22d9d521dd5d8fcb035c3c4e73",
+    "physical_model.py": "5753ddf7718b9e0938f6ceac8cf93c0bc7bfb10aad89390ebb63cf1a15957b98",
+    "run_physical_study.py": "fa5e7798e5067665667f1dc1af29a8555e02d186d62d61f69db21e9775e59efb",
     "physical_inputs.json": "3ee236db25fac08be0d2569c9ce828b63a1ac1392c3c642af463e2b93bb77635",
-    "physical_figures.py": "d2710f4414b9362a9bd7aaa400fb2a5b1ed0bb493cc13ef378ebc4b9eac24a78"
+    "physical_figures.py": "d79e1b8136c77e1f800194eac98ade3d5c9707f48301d3d4d25e2a366ac96ee6",
+    "axisymmetric.py": "291252eb29eec98c2cc5012f12cc486c6ed352858b6890f5ae465424f6250597",
+    "benchmark_audit.py": "77fdb3e9cb5e37745dff59fdcd93be8b2d8c4d7e3348aad14b2a81b794f073b0"
   },
   "constants": {
     "hbarc_ev_m": 1.973269804593025e-07,
@@ -132,7 +134,41 @@
     "acceleration_m_s2": 5.083340426762138e-10,
     "published_acceleration_m_s2": 5e-10,
     "relative_difference_from_rounded_reference": 0.016668085352427475,
-    "calibration_used": false
+    "calibration_used": false,
+    "refinement": {
+      "finest_cells": 3840,
+      "finest_acceleration_m_s2": 5.084810001021861e-10,
+      "finest_difference": 0.016962000204371996,
+      "baseline_to_finest": -0.00028901261982794413,
+      "last_change": 5.776954317271432e-05,
+      "wall_shift": -2.6385630147451877e-07,
+      "meridian_acceleration_m_s2": 5.083905385573834e-10,
+      "meridian_to_finest": -0.00017790545720386408,
+      "meridian_last_change": -0.0006274882898010814,
+      "offset_m": 5e-05,
+      "closer_m_s2": 5.140773694196059e-10,
+      "farther_m_s2": 5.029312120977096e-10,
+      "position_shift_to_printed_um": 76.57707913457517,
+      "lattice_spacings_mm": [
+        2.0,
+        1.0,
+        0.5,
+        0.25
+      ],
+      "lattice_accelerations_m_s2": [
+        4.575243113248554e-10,
+        4.813440667522537e-10,
+        4.953920069097877e-10,
+        5.024726766367016e-10
+      ],
+      "lattice_relative_to_meridian": [
+        -0.10005344980822584,
+        -0.05320018716689179,
+        -0.025568004637695596,
+        -0.011640385632420425
+      ],
+      "interpretation": "Grid sensitivity experiment, not a reconstruction of the authors' mesh."
+    }
   },
   "audit": {
     "points": 13,

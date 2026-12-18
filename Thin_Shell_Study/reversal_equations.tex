@@ -1,0 +1,116 @@
+% Equations shared by the two versions of the generalization and literature test.
+\input{results/reversal/numbers.tex}
+\newcommand{\generalwronskian}{%
+\begin{equation}
+ \qx'(x)=-\frac{\displaystyle\int_x^\infty
+ t^2 h(t)p(t)\big[f'(u(t))-\mu^2\big]\,dt}{s x^2 h(x)^2}.
+ \label{eq:generalW}
+\end{equation}}
+\newcommand{\generalpower}{%
+\begin{equation}
+ u''+\frac2x u'=\frac{\mu^2}{n+1}\big[\widetilde\rho-u^{-(n+1)}\big],
+ \quad u_c=\delta^{-1/(n+1)},\quad s=\frac{\mu^2\delta}{3(n+1)},\quad
+ \eps=\frac{1-u_c}{3s}.
+ \label{eq:generalpower}
+\end{equation}}
+\newcommand{\fullcoupling}{%
+\begin{equation}
+ f(u)=\frac{\mu^2}{n+1+D}\big[e^{D(u-1)}-u^{-n-1}\big],
+ \quad
+ \frac{(n+1+D)(f'(u)-\mu^2)}{\mu^2}
+ >\big[(n+1)(n+2)-D^2\big](1-u).
+ \label{eq:coupling}
+\end{equation}}
+\newcommand{\contraprofile}{%
+\begin{equation}
+ y=e^{-(x-1)},\quad g=1+0.1y(1-y),\quad p=shg,\quad
+ u=1-\int_x^\infty p(t)\,dt,\quad f(u(x))=p'(x)+2p(x)/x.
+ \label{eq:counter}
+\end{equation}}
+\newcommand{\pubBCH}{%
+\begin{equation}
+ t_B=\frac{S}{R}=\sqrt{1-\frac{2\eps}{1-u_c}},\quad
+ Q_B=e^{-\mu}(1-t_B^3),\qquad Q_{B1}=\frac{e^{-\mu}}{s}.
+ \label{eq:bch}
+\end{equation}}
+\newcommand{\pubLBU}{%
+\begin{equation}
+ P(t)=-\frac{\mu t^3}{3(1+\mu)}+\frac{t^2}{2}+\eps
+ -\frac13\left(\frac{1}{1+\mu}+\frac12\right),\qquad
+ Q_L=\frac{1-t_L^3}{1+\mu}.
+ \label{eq:lbu}
+\end{equation}}
+\newcommand{\pubTables}[2]{%
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule #1\\\midrule
+\RevPairs
+\bottomrule
+\end{tabular}\hspace{1cm}
+\begin{tabular}{@{}lrr@{}}
+\toprule #2\\\midrule
+\RevErrors
+\bottomrule
+\end{tabular}
+\end{center}}
+\newcommand{\scaledtarget}{%
+\begin{equation}
+ z=\mu x=m_\infty r,\qquad
+ \mu\to0,\quad\delta\mu^3\to\infty,\quad\mu\log\delta\to0.
+ \label{eq:joint}
+\end{equation}}
+\newcommand{\surfacecontrol}{%
+\begin{equation}
+ p_s=(1+\mu)H(1)+I(1)
+ \ \le\ 1+\mu+\frac{3\mu^2}{2}
+ \int_1^\infty \frac{t\,e^{-3\mu(t-1)}}{(t-1+u_s)^2}\,dt .
+ \label{eq:pbound}
+\end{equation}}
+\newcommand{\limC}{%
+\begin{equation}
+ \frac{H(1)-A}{\mu}
+ \longrightarrow\frac34\int_0^\infty\frac{e^{-v}-e^{-3v}}{v}\,dv
+ =\frac34\log 3.
+ \label{eq:limC}
+\end{equation}}
+\newcommand{\limQ}{%
+\begin{align}
+ s\qx(z/\mu)&=1+\tfrac34\mu\,[G(z)-\log3]+o(\mu),\notag\\
+ G(z)&=E_1(z)+\frac{z-1}{1+z}e^{2z}E_1(3z),\qquad
+ G(z_*)=\log3-\tfrac23.
+ \label{eq:limQ}
+\end{align}}
+\newcommand{\limitresult}{%
+\begin{equation}
+ \boxed{\displaystyle\lim m_\infty r_\times=z_*\simeq\RevLimit}
+ \qquad (n=1,\ \mathrm{MS\!-\!AS},\ \mathrm{LBU\!-\!BCH}).
+ \label{eq:limitresult}
+\end{equation}}
+\newcommand{\stablebox}{%
+\begin{align}
+ F_H(t,H)&=\mu^2\left[\big(1-H e^{-\mu(t-1)}/t\big)^{-3}-1\right],\notag\\
+ B&\ge J[F(M)],\quad B+C[F(M)](a)\le M,\notag\\
+ q&=C[F_H(M)](a)+J[F_H(M)]<1 .
+ \label{eq:contract}
+\end{align}}
+\newcommand{\stablebounds}{%
+\begin{equation}
+ \|H_*-H_k\|_\infty\le\frac{q}{1-q}\|H_k-H_{k-1}\|_\infty,
+ \qquad \|H_*(B_1)-H_*(B_2)\|_\infty\le\frac{|B_1-B_2|}{1-q}.
+ \label{eq:fixedbounds}
+\end{equation}}
+\newcommand{\tangentanchor}{%
+\begin{align}
+ S_{k+1}&=1+C[L_k]-J[L_k],\qquad L_k=F_H(t,H_k)S_k,\notag\\
+ \kappa_k&=\left|\frac{B}{\xstar^{(k)}}
+ \frac{S_k+D[L_{k-1}]}{\partial_x(H_k+D[F(H_{k-1})])}\right|_{x=\xstar^{(k)}} .
+ \label{eq:tangent}
+\end{align}}
+\newcommand{\auditTable}[1]{%
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule #1\\\midrule
+\RevAudit
+\bottomrule
+\end{tabular}
+\end{center}}

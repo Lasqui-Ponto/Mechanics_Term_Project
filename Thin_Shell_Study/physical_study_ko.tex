@@ -1,13 +1,15 @@
-\section{원자 간섭계 감도와 근사 오차의 비교}
+\section{원자 간섭계의 가속도 상한과 근사 오차}
 \label{sec:physical}
-제5힘의 관측 가능성은 source와 probe의 크기·위치, 측정량, 측정 불확실성에 따라
-달라진다. 이 절에서는 실제 단위로 계산한 장의 기울기를 원자 간섭계의 가속도
-상한과 비교한다. 기준 실험은 Hamilton 등의 2015년 측정이며,
-문헌의 3차원 장치 예측과 직접 계산한 구대칭 장을 나란히 살펴본다.
+Hamilton 등의 2015년 원자 간섭계 실험 \cite{Hamilton2015}은 알루미늄 구가
+원자를 끌어당기는 방향으로 작용하는 추가 가속도에 단측 95\% 상한 $a_{95}$를
+제시했다. 여기서는 두 가지를 묻는다. 예측 가속도가 이 상한에 도달하려면
+결합상수 $\beta$가 얼마나 커야 하는가? 같은 $\beta$에서 두 예측의 차이는
+실험의 측정 불확실성 $u_{2015}$에 비해 얼마나 큰가?
 
-\subsection{실험 장치의 입력과 단위 변환}
-$n=1$, universal matter coupling, $\phi/M_c\ll1$을 유지한다. 밀도를 kg\,m$^{-3}$,
-장을 eV, 거리를 m로 표현하면
+\subsection{실험 장치와 단위 변환}
+퍼텐셜의 지수는 $n=1$로 두고, 모든 물질에 같은 결합상수를 적용한다.
+$\phi/M_c\ll1$인 영역에서 질량 밀도 $\rho$를 kg\,m$^{-3}$, $\phi$와 $M_c$를
+eV, 거리 $r$을 m로 나타내면 다음과 같이 단위를 변환할 수 있다.
 \begin{align}
  \hbar c&=1.9732698\times10^{-7}\ {\rm eV\,m},&
  \mpl&=2.4353235\times10^{27}\ {\rm eV},\\
@@ -16,207 +18,244 @@ $n=1$, universal matter coupling, $\phi/M_c\ll1$을 유지한다. 밀도를 kg\,
  a_5&=-\frac{c^2Q_t}{M_c}\frac{d\phi}{dr}.
  \label{eq:si}
 \end{align}
-마지막 식의 $c^2$는 장의 기울기를 SI 가속도로 변환하는 인자다.
-단위 검사는 unscreened point source에서 $|a_5|/a_N=2\beta^2$를 재현하는지
-확인한다. 유효질량을 eV로 나타내면 SI 단위의 작용 범위는
-$\lambda_C=\hbar c/m_{\rm eff}$이다.
-$\Lambda=2.4$ meV는 문헌과 조건을 맞추기 위한 기준점이다.
-정적 장 방정식에는 퍼텐셜의 미분이 들어가므로 퍼텐셜에 더한 상수항과
-관계없이 같은 장 분포를 계산한다.
+가속도 식의 $c^2$는 장의 기울기를 SI 단위의 가속도로 바꾸는 데 필요하다.
+차폐가 없는 점입자 사이의 장거리 극한에서 $|a_5|/a_N=2\beta^2$가 되는지
+확인해 단위 변환을 검증했다. 유효질량을 eV로 나타내면 작용 범위는
+$\lambda_C=\hbar c/m_{\rm eff}$이다. 문헌과 비교할 때는 $\Lambda=2.4$ meV를
+기준으로 삼았다. 정적 장 방정식에는 퍼텐셜의 미분만 들어가므로 상수항은
+장 분포에 영향을 주지 않는다.
 
 \begin{table}[H]\centering\small
-\caption{Elder 등의 표 1과 그림 5의 장치 입력 \cite{Elder2016} 및
-Hamilton 등의 측정 방식과 상한 \cite{Hamilton2015}. 바깥 공기 영역의
-두께는 수치 계산 영역을 정하기 위한 선택이다.}
+\caption{장치의 크기와 밀도는 Elder 등 \cite[표 1, 그림 5]{Elder2016}, 측정 조건과
+가속도 상한은 Hamilton 등 \cite{Hamilton2015}을 따랐다. 외부 공기층의 두께는
+계산 영역을 정하기 위해 선택한 값이다.}
+\label{tab:labinputs}
 \begin{tabular}{lll}\toprule
-항목 & 채택한 값 & 역할\\\midrule
-알루미늄 source 반지름 / 밀도 & 9.5 mm / 2700 kg\,m$^{-3}$ & 물리적 source\\
-챔버 내부 반지름 & 61 mm & 실제 원통을 구로 대체\\
-강철 벽 두께 / 밀도 & 20 mm / 7000 kg\,m$^{-3}$ & 별도 물질 영역\\
-잔류 기체 밀도 & $6.6\times10^{-14}$ kg\,m$^{-3}$ & 방정식에 포함\\
-바깥 공기 밀도 / 두께 & 1 kg\,m$^{-3}$ / 20 mm & 외부 환경\\
-원자와 source 표면의 거리 & 8.8 mm & Effective near position\\
-인력 가속도 상한 $a_{95}$ & $5.5\times10^{-6}$ m\,s$^{-2}$ & one-sided 95\% upper limit\\
-보고된 총 불확실성 $u_{2015}$ & $3.7\times10^{-6}$ m\,s$^{-2}$ & approximation bias 비교 척도\\\bottomrule
+항목 & 값 & 계산에서의 의미\\\midrule
+알루미늄 구의 반지름 / 밀도 & 9.5 mm / 2700 kg\,m$^{-3}$ & 구의 질량 결정\\
+챔버 내부 반지름 & 61 mm & 두 형상에 공통\\
+강철 벽의 두께 / 밀도 & 20 mm / 7000 kg\,m$^{-3}$ & 벽 내부의 장 계산\\
+잔류 기체 밀도 & $6.6\times10^{-14}$ kg\,m$^{-3}$ & 챔버 안의 물질 밀도\\
+외부 공기 밀도 / 두께 & 1 kg\,m$^{-3}$ / 20 mm & 바깥 경계 설정\\
+원자와 구 표면 사이의 거리 & 8.8 mm & 비행 경로에 따른 유효 거리\\
+추가 가속도 상한 $a_{95}$ & $5.5\times10^{-6}$ m\,s$^{-2}$ & 단측 95\% 상한\\
+측정 불확실성 $u_{2015}$ & $3.7\times10^{-6}$ m\,s$^{-2}$ & 두 예측의 차이와 비교\\\bottomrule
 \end{tabular}
 \end{table}
-입력값과 출처의 위치, 계산상의 선택은 \texttt{physical\_inputs.json}에 기록한다.
-실제 장치는 원통형 챔버 안에 구멍이 뚫린 구가 중심에서 벗어나 놓인 형태이다.
-이를 비교하는 구대칭 계산에서는 챔버와 source의 중심을 일치시키고 source를
-균일한 구로 둔다.
+실제 장치에서는 관통 구멍이 있는 알루미늄 구가 원통형 챔버의 중심에서
+벗어나 있다. 구대칭 계산에서는 속이 찬 균일한 구를 구형 챔버의 중심에 놓았다.
+입력값과 출처는 \nolinkurl{physical_inputs.json}에 기록했다.
 
-\subsection{Conservative finite-volume method와 문헌 결과의 독립 재현}
-챔버 반지름을 $\ell$로 두고
-$\phi_0=[\Lambda^5(\ell/\hbar c)^2]^{1/3}$, $x=r/\ell$, $u=\phi/\phi_0$를
-사용하면 실제 단위를 갖는 입력이 다음 방정식으로 연결된다.
+\subsection{구형 챔버의 유한체적 해와 문헌값 비교}
+고립된 구와 달리 챔버에서는 내부 반지름 $\ell$을 길이의 기준으로 삼는다.
+$\phi_0=[\Lambda^5(\ell/\hbar c)^2]^{1/3}$로 두고 $x=r/\ell$, $u=\phi/\phi_0$로
+변수를 다시 정의하면 장 방정식은 다음과 같다.
 \begin{equation}
  u''+2u'/x=\eta(x)-u^{-2},\qquad
  \eta=\frac{\rho_{\rm nat}(\ell/\hbar c)^2}{M_c\phi_0}.
 \end{equation}
-이를 $-(x^2u')'+x^2(\eta-u^{-2})=0$ 형태로 spherical control volume에 적분하는
-finite-volume method로 푼다. source, 잔류 기체, 벽, 외부 공기의 경계가 격자 면과
-일치하도록 하고, 물질 경계 부근의 짧은 작용 범위를 기하급수적으로 세분한
-격자로 다룬다. 중심에서는 flux가 0이며, 바깥 경계에서 공기의 equilibrium field 값을
-사용한다. finite-volume discretization과 damped Newton iteration을 직접 구현하고,
-매 반복의 tridiagonal linear system은 SciPy의 \texttt{solve\_banded}로 푼다.
-damping은 장 값이 양수로 유지되도록 정한다. source와 벽 내부의 장도 미지수로
-두어 모든 셀을 함께 계산한다. shell structure와 장의 기울기는 이 해에서 얻는다.
+유한체적법으로 이 식을 풀기 위해 $-(x^2u')'+x^2(\eta-u^{-2})=0$을 구각 모양의
+각 셀에 대해 적분했다. 알루미늄 구, 잔류 기체, 강철 벽, 외부 공기의 경계와
+셀의 경계를 일치시켰다. 물질의 경계 부근에서는 장이 급격히 변하므로 셀의
+폭을 등비수열로 줄였다. 중심에서는 장의 기울기를 0으로, 바깥 경계에서는
+장을 공기 중의 평형값으로 두었다.
 
-$\Lambda=0.1$ meV, $\beta=10^3$, source 반지름 10 mm, 챔버 반지름 50 mm에서
-Elder 등의 5.1절은 원자 가속도 $5.0\times10^{-10}$ m\,s$^{-2}$를 보고한다.
-새 계산은 별도의 보정 없이 $\PhysBenchAccel\times10^{-10}$ m\,s$^{-2}$를
-얻어, 문헌의 반올림된 값과 \PhysBenchDifference\% 차이가 난다.
-빈 챔버의 장 계수도 $\xi=\PhysXi$로 문헌의 0.55와 가깝다.
-빈 챔버 중심의 장을 $\phi_{\rm vac}=\phi_{\rm empty}(0)$라 두고,
-$\xi\equiv\phi_{\rm vac}/(2^{1/3}\phi_0)$로 정의한다.
-두 값은 장 계산 구현의 정확도를 확인하는 수치 벤치마크로 사용한다.
+네 영역의 장을 동시에 구하기 위해 Newton 방법을 구현했다. 매 단계에서
+삼중대각 선형계를 SciPy의 \texttt{solve\_banded}로 풀고, 장이 양수로
+유지되도록 갱신 폭을 조절했다. 이렇게 구한 장 분포에서 차폐층의 구조와
+장의 기울기를 읽을 수 있다.
+
+\paragraph{구형 챔버에서의 가속도.}
+Elder 등 \cite[5.1절, 사례 3]{Elder2016}은 반지름 50 mm인 구형 챔버의 중심에
+반지름 10 mm인 알루미늄 구를 놓고, 표면에서 8.8 mm 떨어진 원자의 가속도를
+계산했다. 이 비교에서는 $\Lambda=0.1$ meV, $\beta=10^3$을 사용한다.
+가속도를 $10^{-10}$ m\,s$^{-2}$ 단위로 나타내면 문헌값은 5.0,
+영역당 960개 셀을 사용한 유한체적 해는 \PhysBenchAccel 이다.
+구를 제거한 빈 챔버의 중심장으로 구한
+$\xi=\phi_{\rm empty}(0)/(2^{1/3}\phi_0)$는 \PhysXi 로, 문헌값 0.55와 가깝다.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\textwidth]{figures_physical/physical_validation.png}
-\caption{문헌 결과의 독립 재현과 새 해법의 격자 검증. 기본 계산은 영역당
-480개 셀을 사용하며, 선택한 13개 매개변수에서 이를 두 배로 늘릴 때 원자
-가속도의 최대 변화는 \PhysRefinementMax\%이다. Newton 반복의 잔차와 별도로,
-격자 세분화에 따른 가속도 변화를 검사한다.}
+\caption{(a) 구형 챔버의 가속도와 Elder 등의 계산값(점선).
+(b) 표~\ref{tab:labinputs}의 장치 치수에서 별도로 조사한 13개 조건.
+영역당 셀 수를 480개에서 960개로 늘렸을 때의 변화율
+$100|a_{480}/a_{960}-1|$은 최대 \PhysRefinementMax\%였다.}
+\label{fig:benchcheck}
 \end{figure}
 
-\subsection{측정량과 실험 상한을 적용하는 방법}
-원자 간섭계는 일정한 가속도에 대해 대략
-$\Delta\varphi=k_{\rm eff}aT^2$인 위상 변화를 측정한다. Hamilton 실험은
-source의 가까운 위치와 먼 위치를 번갈아 비교하고 Raman 파수벡터를 반전하여
-systematic effects를 줄인다. 8.8 mm는 원자의 비행을 평균한 유효 거리이다.
-먼 위치에서는 source를 원자의 비행축에서 옆으로 이동한다. 이 측정 순서는
-source가 중심에 고정된 구대칭 해의 두 반지름을 비교하는 계산과 구별된다.
-실험 상한과 비교하는 예측값은 Elder 등이 실제 장치 배치를 반영해 계산한
-식 (19)의 effective near-source acceleration이다.
+\paragraph{격자를 세분해도 약 1.7\%의 차이가 남는가?}
+영역당 셀 수를 960개에서 \BenchFinestN 개로 늘리자 가속도가 \PhysBenchAccel 에서
+\BenchFine 로 증가했다. 마지막 두 격자 사이의 변화는 \BenchLastStep\%였지만,
+문헌값과의 차이는 \PhysBenchDifference\%에서 \BenchFineDiff\%로 커졌다.
+5.0으로 반올림되는 구간은 약 4.95에서 5.05까지다.
+격자 세분화와 문헌값의 반올림만으로는 남은 차이를 설명하기 어렵다.
+
+\textbf{벽과 측정 위치.}
+문헌처럼 챔버 안쪽 벽에서 장을 강철의 평형값으로 고정하자 가장 촘촘한
+격자의 가속도는 $\,\BenchWallPct\times10^{-5}\%$만 변했다.
+반면 장을 읽는 위치를 표면에서 8.80 mm 대신 8.85 mm로 정하면
+가속도는 \BenchOffset 로 줄었다. 문헌값 5.0을 얻으려면 같은 장에서 평가 위치를 약
+$\BenchOffsetUm\,\mu\mathrm{m}$ 옮겨야 한다. 이는 민감도 분석에서 구한 거리다.
+논문과 본 연구 모두 표면에서 8.8 mm를 기준으로 삼았다.
+
+\textbf{곡면을 격자로 표현하는 방식.}
+두 금속 표면에서 장을 각 물질의 평형값으로 고정하고 기체 영역만 풀었다.
+곡면을 따르는 축대칭 유한요소 격자를 $128\times64$에서 $256\times128$로
+세분하자 가속도는 \BenchFEMStep\% 변했다. 이때 얻은 \BenchFEM 은 네 영역의
+유한체적 해와 \BenchFEMGap\% 차이가 났다.
+
+3차원 직교격자에서는 금속 표면과 내부의 절점에 평형값을 지정했다.
+기체 영역에서 이웃한 여섯 점으로 라플라시안을 근사하고, 좌표축 위의 장을
+3차 스플라인으로 보간해 미분했다. 격자 간격이 0.50 mm일 때
+\BenchCartCoarse, 0.25 mm일 때 \BenchCartFine 를 얻었다.
+두 값 모두 유효숫자 두 자리로 쓰면 5.0이다.
+원 논문 \cite[4절 및 부록]{Elder2016}에는 이 사례의 격자 간격과 기울기 보간법이
+명시되어 있지 않다. 직교격자에서 곡면과 기울기를 근사하는 방식은 이 정도의
+차이를 낼 수 있지만, 논문의 차이가 실제로 여기서 비롯됐는지는 확인할 수 없다.
+\clearpage
+
+\subsection{원자 간섭계의 측정값과 제5힘 예측}
+가속도 $a$가 일정할 때 원자 간섭계의 위상차는
+$\Delta\varphi\simeq k_{\rm eff}aT^2$이다. 여기서 $k_{\rm eff}$는 유효 파수,
+$T$는 펄스 사이의 시간이다. Hamilton 등은 알루미늄 구를 원자의 비행 경로
+가까이에 놓았을 때와 옆으로 멀리 옮겼을 때의 위상차를 비교했다. Raman
+파수벡터의 방향을 반전해 계통오차를 줄였다. 가까운 배치에서 원자의 비행
+경로를 따라 평균한 구 표면까지의 유효 거리는 8.8 mm다.
+
+실험에서는 구를 옮기면 챔버 안의 장 분포도 변한다. 따라서 구를 고정한 채
+두 반지름에서 가속도를 계산하는 방식으로는 이 측정 절차를 재현할 수 없다.
+실험 상한과 비교할 때는 실제 장치를 3차원으로 계산한 Elder 등
+\cite[식 (19)]{Elder2016}의 근접 가속도 예측을 사용한다.
 \begin{equation}
  a_{\rm lit}(2.4\ {\rm meV},\beta)
  =1.2\times10^{-10}\beta\ {\rm m\,s^{-2}}.
  \label{eq:publishedlab}
 \end{equation}
-이 계수는 Elder 등의 3차원 장치 계산에서 가져온 입력이다.
-물질 경계가 충분히 차폐되고 기체의 밀도항이 작으면,
-진공 방정식의 rescaling에서 고정된 형상에 대해
-$\phi\propto\Lambda^{5/3}$를 얻는다. 따라서 다음의 조건부 확장을 사용한다.
+구와 벽이 충분히 차폐되고 잔류 기체의 밀도항을 무시할 수 있으면, 형상이
+같은 챔버에서 진공 장 방정식은 $\phi\propto\Lambda^{5/3}$을 따른다.
+이 조건에서 문헌의 예측을 다른 $\Lambda$ 값으로 확장하고, 예측 가속도를
+실험 상한으로 나눈 비를 $S_{95}$로 정의한다.
 \begin{equation}
  a_{\rm lit}(\Lambda,\beta)=1.2\times10^{-10}\beta
  \left(\frac{\Lambda}{2.4\ {\rm meV}}\right)^{5/3}\!{\rm m\,s^{-2}},
  \qquad S_{95}=a_{\rm lit}/a_{95}.
  \label{eq:physicalprojection}
 \end{equation}
-판정 기준은 원 논문이 발표한 one-sided 95\% acceleration upper limit $a_{95}$를 그대로 사용한다.
-지도에서 $S_{95}>1$은 해당 예측이 이 상한을 초과하는 영역,
-$S_{95}<1$은 상한 아래에 놓이는 영역이다. 이 비교의 범위는 2015년의 해당
-실험이다. 후속 실험 \cite{Sabulsky2019,Yin2022}과의 비교에는 각 장치의
-형상과 신호 모형을 적용해야 한다.
-이 source가 근접 위치에서 만드는 뉴턴 가속도는
-$\PhysNewtonAccel\times10^{-9}$ m\,s$^{-2}$이다. 실험의
-상한을 같은 source의 뉴턴 중력으로 나누면 $\alpha_{95}\simeq\PhysAlphaUpper$
-이다. 이 환산의 분모는 알루미늄 source의 뉴턴 가속도다.
-이처럼 특정 장치의 가속도 감도에 대응하는 5th force ratio는
-source의 질량과 probe 위치에 따라 정해진다.
+$S_{95}=1$은 예측 가속도가 2015년 실험의 상한과 같은 경우이고, $S_{95}>1$이면
+그 상한을 넘는다. 후속 실험 \cite{Sabulsky2019,Yin2022}을 해석하려면 각 장치의
+형상과 측정 방식에 맞춰 신호를 다시 계산해야 한다.
+
+같은 상한을 5th force ratio로 나타낼 수도 있다. 중심에서 18.3 mm 떨어진
+곳에서 알루미늄 구의 뉴턴 가속도는 $a_N=\PhysNewtonAccel\times10^{-9}$ m\,s$^{-2}$이므로
+$\alpha_{95}=a_{95}/a_N\simeq\PhysAlphaUpper$이다. 이 값은 구의 질량과 원자의
+위치에 따라 달라진다.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\textwidth]{figures_physical/laboratory_projection.png}
-\caption{물리적 매개변수 \PhysLabPoints 개 점에서 예측 신호와 실험 상한을 비교한 지도.
-(a) 색은 문헌의 3차원 정규화와 진공 scaling law에 따른 신호/실험 상한이다.
-검은 선은 $S_{95}=1$, 금색과 보라색 선은 독립적인 구대칭 비선형 해와
-thin-shell approximation이 같은 가속도 상한을 지나는 경계이다.
-(b) 두 구대칭 예측의 차이를 보고된 실험 불확실성으로 나눈 값이며,
-청록색 선은 1을 뜻한다. 회색은 근사 적용 조건을 벗어나 비교에서 제외한 영역이다.}
+\caption{(a) 실제 장치의 예측 가속도를 실험 상한으로 나눈 $S_{95}$.
+(b) 점선으로 표시한 $\Lambda=2.4$ meV에서 세 모형이 상한에 도달하는
+$\beta$를 확대해 비교했다. (c) 구형 챔버에서 두 예측의 차이를 측정 불확실성으로
+나눈 $|a_{\rm thin}-a_{\rm num}|/u_{2015}$. 두 지도의 색은 각 비율의 상용로그다.
+실선은 비율이 1인 경계, 회색은 적용 조건을 벗어난 영역이다.}
+\label{fig:labmap}
 \end{figure}
 
-scaling law의 진단 조건은 source와 벽의 equilibrium field가 빈 챔버 중심장의 1\% 미만,
-기체 밀도항/퍼텐셜항의 비가 1\% 미만, 원자 response factor의 상한 적용 전 값이
-10 초과, $\max\phi/M_c<10^{-3}$이다. 여기서 상한 적용 전 값은
-식 \eqref{eq:probephysical}의 분수 부분을 뜻한다.
-이 수치들은 scaling law를 적용할 영역을 고르는 조건이며, 검출 기준은 앞의
-$a_{95}$다. 각 조건의 허용 기준과 최종 가속도의 상대오차는 구분해 평가한다.
-이를 통과한 점은 \PhysLabValidPoints 개다. 기준점의 구대칭 가속도로 진폭을
-고정한 뒤 $\Lambda^{5/3}\beta$ 법칙을 적용하면, 이 점들의 구대칭 수치해와의
-차이는 최대 \PhysScalingMax\%이다. 이는 구대칭 모형 안에서 scaling law를 검증한 결과다.
+그림~\ref{fig:labmap}(a)의 실선 위쪽에서는 문헌의 장치 모형이 실험 상한보다
+큰 가속도를 예측한다. (c)의 실선 위쪽에서는 구형 챔버의 비선형 해와
+thin-shell 근사로 계산한 가속도의 차이가 측정 불확실성보다 크다.
 
-\subsection{가속도 예측의 차이와 측정 불확실성}
-구대칭 thin-shell prediction의 source 응답 $Q_s$는 식 \eqref{eq:probephysical}에
-source의 반지름·밀도와 빈 챔버 중심장 $\phi_{\rm env}=\phi_{\rm vac}$를 대입해 구한다.
-$Q_t=1$인 probe의 long-range 가속도는
-$|a_{\rm thin}(r)|=2\beta^2 Q_s GM_s/r^2$이며, $M_s$는 source의 총질량이다.
+비례 관계를 적용할 범위는 다음 네 조건으로 정했다. 구와 벽의 평형값은 각각
+빈 챔버 중심장의 1\% 미만, 기체 밀도항은 퍼텐셜 항의 1\% 미만이어야 한다.
+또한 원자에 대해 식 \eqref{eq:probephysical}의 분수 값이 10을 넘고
+$\max\phi/M_c<10^{-3}$이어야 한다.
 
-$\Lambda=2.4$ meV, $\beta=10^3$에서 구대칭 비선형 해와 thin-shell approximation의
-가속도 예측은 각각 $\PhysSphereCoeff\times10^{-7}$,
-$\PhysThinCoeff\times10^{-7}$ m\,s$^{-2}$이고, 비선형 해를 기준으로 한 상대오차는
-\PhysApproxPercent\%이다. 이 차이에는 scalar charge 근사와 장거리 힘 공식을 유한한
-챔버에 적용하는 효과가 함께 들어간다. 실제 장치에 대한 문헌 예측은
-$1.2\times10^{-7}$ m\,s$^{-2}$로, 독립적인 구대칭 결과가 약 11\% 크다.
-장치 형상·source 배치의 차이와 구대칭 모형에서의 근사 오차를 각각 비교해야 한다.
+$\Lambda=2.4$ meV, $\beta=10^3$에서 구한 구대칭 가속도를 기준으로
+$\Lambda^{5/3}\beta$에 비례하도록 가속도를 환산했다. 네 조건을 만족한
+\PhysLabValidPoints 개 점(전체 \PhysLabPoints 개)에서 구대칭 수치해와의 최대 상대
+차이는 \PhysScalingMax\%였다.
+
+\subsection{구형 챔버에서의 가속도 오차}
+비선형 수치해와 thin-shell 근사로 구한 가속도를 각각 $a_{\rm num}$과
+$a_{\rm thin}$이라 하자. 식 \eqref{eq:probephysical}에 구의 반지름과 밀도,
+빈 챔버의 중심장 $\phi_{\rm env}=\phi_{\rm vac}$를 넣어 $Q_s$를 추정한다.
+차폐되지 않은 원자($Q_t=1$)에 장거리 공식을 적용하면
+$|a_{\rm thin}(r)|=2\beta^2Q_s GM_s/r^2$이다.
+
+$\Lambda=2.4$ meV, $\beta=10^3$에서 중심으로부터 18.3 mm 떨어진 원자의
+가속도는 수치해에서 $\PhysSphereCoeff\times10^{-7}$ m\,s$^{-2}$,
+근사식에서 $\PhysThinCoeff\times10^{-7}$ m\,s$^{-2}$였다.
+근사식이 \PhysApproxPercent\% 크게 예측한 데에는 $Q_s$의 추정 오차와
+유한한 챔버에 장거리 공식을 적용한 영향이 함께 들어 있다.
+
+같은 조건에서 실제 장치에 대한 문헌의 예측은 $1.2\times10^{-7}$ m\,s$^{-2}$다.
+구형 챔버의 수치해가 이보다 약 11\% 크다. 이 비교에서는 챔버 형상과 구의 배치가
+함께 달라지므로 \ref{sec:geometry}절에서 형상의 영향만 따로 계산한다.
 
 \begin{table}[H]\centering\small
-\caption{$\Lambda=2.4$ meV에서 같은 실험 상한을 지나는 결합상수.
-첫 행은 문헌의 실제 장치 정규화, 나머지 두 행은 구대칭 모형의 예측을 사용한다.
-같은 상한을 서로 다른 예측 모형에 적용한 비교다.}
+\caption{$\Lambda=2.4$ meV에서 예측 가속도가 $a_{95}$와 같아지는 결합상수.
+첫 행은 실제 장치에 대한 문헌값을, 다음 두 행은 구형 챔버의 계산값을 사용했다.}
 \begin{tabular}{lr}\toprule
 예측 방법 & $a=a_{95}$인 $\beta$\\\midrule
-Elder 등의 3차원 계산 & \PhysPublishedBetaLimit\\
-독립적인 구대칭 비선형 해 & \PhysSphereBetaLimit\\
-구대칭 long-range thin-shell approximation & \PhysThinBetaLimit\\\bottomrule
+실제 장치: Elder 등의 3차원 계산 & \PhysPublishedBetaLimit\\
+구형 챔버: 비선형 수치해 & \PhysSphereBetaLimit\\
+구형 챔버: 장거리 thin-shell 근사 & \PhysThinBetaLimit\\\bottomrule
 \end{tabular}
 \end{table}
-식 \eqref{eq:publishedlab}의 계수를 그대로 사용하면 상한에 해당하는 값은
-$M_c/\mpl=2.18\times10^{-5}$이며, 문헌이 보고한 반올림된 제약값은
-$2.3\times10^{-5}$다.
-구대칭 비선형 해가 실험 상한을 지나는 점에서 thin-shell bias는
-$u_{2015}$의 \PhysBoundaryBiasSigma 배이다.
-같은 $\Lambda$에서 근사식은 더 작은 $\beta$로도 상한에 도달한다.
-따라서 두 교차점 사이에서는 근사식으로 구한 가속도만 상한을 넘는다.
-전체 지도에서 두 예측의 판정이 달라진
-표본은 \PhysLabValidPoints 개 중 \PhysPhysicalFlips 개다. 이 개수는 격자 간격과
-위치에 따라 달라지므로, 두 경계 사이의 폭을 직접 계산했다.
+실제 장치의 상한에서 식 \eqref{eq:publishedlab}로 구한 값은 $M_c/\mpl=2.18\times10^{-5}$,
+Elder 등 \cite{Elder2016}이 보고한 값은 $2.3\times10^{-5}$이다.
 
-\subsection{실험 상한을 지나는 결합상수는 얼마나 달라지는가?}
-각 $\Lambda$에서 $a_{\rm num}=a_{95}$와 $a_{\rm thin}=a_{95}$의 해를 각각
-$\beta_{\rm num}$과 $\beta_{\rm thin}$으로 두고 두 양을 비교한다.
+그림~\ref{fig:labmap}(b)에서 구형 챔버의 두 교차점 사이에서는 thin-shell 근사만
+상한을 넘는다. 비선형 해가 상한에 도달할 때 두 가속도의 차이는 측정 불확실성의
+\PhysBoundaryBiasSigma 배다. 두 예측이 상한을 기준으로 서로 다른 판정을 내린
+점은 \PhysLabValidPoints 개 중 \PhysPhysicalFlips 개였다. 이 개수는 격자 배치에
+따라 달라지므로 각 $\Lambda$에서 두 교차점 사이의 간격을 직접 구했다.
+
+\subsection{실험 상한에 해당하는 결합상수는 얼마나 달라지는가?}
+$\Lambda$를 고정하고 $a_{\rm num}=a_{95}$와 $a_{\rm thin}=a_{95}$를 만족하는
+결합상수를 각각 $\beta_{\rm num}$과 $\beta_{\rm thin}$이라 하자. 다음 두 양을 정의한다.
 \begin{equation}
  \Delta_\beta=\frac{\beta_{\rm thin}}{\beta_{\rm num}}-1,\qquad
  B_{95}=\frac{|a_{\rm thin}(\beta_{\rm num})-a_{95}|}{u_{2015}} .
  \label{eq:rootshift}
 \end{equation}
-첫째는 실험 상한에 해당하는 결합상수의 상대 변화, 둘째는 비선형 해가
-상한에 도달한 지점에서 측정 불확실성을 단위로 나타낸 가속도 차이다.
-기존 격자에서 상한을 사이에 둔 구간을 찾고, Brent 방법으로 $\beta$를
-바꿀 때마다 장을 다시 풀었다. 영역당 480개와 960개 셀에서 두 교차점이
-모두 근사 적용 조건을 통과한 경우는 \RootSlices 개 중 \RootValid 개다.
+$\Delta_\beta$는 같은 가속도에서 비교한 두 결합상수의 상대 차이다.
+$B_{95}$는 같은 결합상수 $\beta_{\rm num}$에서 두 가속도의 차이를
+측정 불확실성으로 나눈 값이다.
+
+기존 격자에서 해가 속한 구간을 찾고 Brent 방법으로 $\beta$를 바꿀 때마다
+장을 다시 풀었다. 영역당 480셀과 960셀에서 두 교차점이 모두 네 조건을
+만족한 $\Lambda$ 값은 \RootSlices 개 중 \RootValid 개였다.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\textwidth]{figures_physical/threshold_roots.png}
-\caption{같은 실험 상한에서 비교한 (a) 결합상수 경계 이동과 (b) 가속도 차이.
-점마다 실험 상한은 같고, 그 상한을 지나는 $\beta$는 $\Lambda$에 따라 달라진다.
-두 기호는 공간 격자의 해상도를 구분한다.}
+\caption{(a) 실험 상한 $a_{95}$에 해당하는 결합상수의 상대 변화.
+(b) $\beta_{\rm num}$에서 두 가속도의 차이를 측정 불확실성 $u_{2015}$로 나눈 값.
+기호는 두 격자 해상도를 구분한다.}
 \label{fig:roots}
 \end{figure}
-영역당 480개 셀을 쓴 기본 계산에서 $\Lambda=\RootMinLambda$--$\RootMaxLambda$ meV의
-해당 표본 모두 근사식의 경계가 \RootLow--\RootHigh\% 낮았다.
-$B_{95}$는 \RootBiasLow--\RootBiasHigh 였다. 셀 수를 두 배로 늘렸을 때
-$100\Delta_\beta$의 최대 변화는 \RootMesh\%p였다.
-$\Lambda=2.4$ meV에서 경계 이동의 크기는 기본 격자에서 \RootShift\%,
-세분한 격자에서 \RootFine\%다. 따라서 가장 일관된 결과는 약 7\%의 하향
-이동이다. $\Lambda$에 따른 작은 차이는 격자에 따른 변화와 함께 해석해야 한다.
+$\Lambda=\RootMinLambda$--$\RootMaxLambda$ meV의 해당 표본에서
+$\beta_{\rm thin}$은 $\beta_{\rm num}$보다 \RootLow--\RootHigh\% 작았고
+$B_{95}$는 \RootBiasLow--\RootBiasHigh 였다(기본 격자). 셀 수를 두 배로 늘리자
+$100\Delta_\beta$는 최대 \RootMesh\%p 변했다. $\Lambda=2.4$ meV에서 감소율은
+\RootShift\%에서 \RootFine\%로 바뀌었다. 약 7\%의 감소는 두 격자에서 공통으로
+나타났으나 $\Lambda$에 따른 작은 차이는 격자 해상도에도 민감했다.
 
-이 두 척도가 다른 이유는 간단하다. 상한 부근에서 두 가속도가 각각
-$a_i\simeq k_i\beta$라면, 같은 $\beta$에서 근사식이 가속도를
-$1+e$배로 예측할 때 경계는 $1/(1+e)$배가 된다.
-반면 $B_{95}\simeq |e|a_{95}/u_{2015}$이므로 측정 불확실성이 큰 실험에서는
-경계가 이동해도 그 지점의 가속도 차이는 불확실성보다 작을 수 있다.
+상한 부근에서 $a_i\simeq k_i\beta$이고 근사식의 가속도가 수치해의 $1+e$배라면
+$\beta_{\rm thin}/\beta_{\rm num}\simeq1/(1+e)$이고 $B_{95}\simeq |e|a_{95}/u_{2015}$이다.
+따라서 결합상수가 몇 퍼센트 달라져도 가속도 차이는 측정 불확실성보다 작을 수 있다.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\textwidth]{figures_physical/dimensional_profiles.png}
-\caption{기준 실험 조건에서 실제 단위를 갖는 장과 가속도.
-source에서 멀어지면 벽 방향의 인력이 우세해져 radial acceleration의 부호가 반전될 수 있다.
-이는 가속도를 구할 때 source뿐 아니라 챔버의 장 분포도 고려해야 함을 보여 준다.}
+\caption{$\Lambda=2.4$ meV, $\beta=10^3$에서 구형 챔버의 장과 가속도.
+구에서 멀어지면 벽 쪽 인력이 우세해져 가속도가 음수로 바뀐다.
+구만 고려한 장거리 공식은 이 변화를 포착하지 못한다.}
 \end{figure}
 
 \input{geometry_ko.tex}
 
-\subsection{원자와 bulk probe의 screening response}
-작은 균일 구형 probe의 leading-order screening response는
+\subsection{같은 장에서 원자와 구형 센서가 받는 가속도}
+반지름 $R_t$, 질량 $M_t$인 작은 균일한 구의 응답 $Q_t$를 thin-shell 근사의
+첫 항으로 추정하면
 \begin{equation}
  Q_t=\min\!\left[1,
  \frac{\max(\phi_{\rm env}-\phi_{\min,t},0)}
@@ -224,95 +263,97 @@ source에서 멀어지면 벽 방향의 인력이 우세해져 radial accelerati
  \Phi_{N,t}=\frac{GM_t}{R_t c^2}
  \label{eq:probephysical}
 \end{equation}
-로 추정한다. $Q_t=1$이면 주변 장에 완전히 반응하고,
-$Q_t<1$이면 차폐에 의해 가속도가 줄어든다. 물체의 크기·밀도와 probe 위치의
-장 값을 식에 넣으면 두 경우를 비교할 수 있다.
-반지름 100 $\mu$m, 밀도 2200 kg\,m$^{-3}$인 bulk probe의
-기준점 응답은 $Q_t=\PhysBulkCharge$이다.
-반지름 6 fm, 질량 $2.20695\times10^{-25}$ kg의 Cs 원자핵을 이용한
-classical self-screening 계산에서는 상한 1을 적용하기 전 응답이 약 $6.87\times10^5$다.
-이 진단은 기준 조건에서 $Q_t=1$인 atomic probe를 사용하는 것과 일치한다.
-식 \eqref{eq:si}에서 $Q_t=1$인 probe의 가속도는 probe 질량과 무관하다.
-이 조건에서 원자는 장에 완전히 반응하며, bulk probe는 차폐로 응답이 줄어든다.
+이다. $\phi_{\rm env}$는 구를 놓기 전 그 위치의 장이고, $\phi_{\min,t}$는 구의
+밀도에서 장의 평형값이다. $Q_t=1$이면 차폐가 없어 식 \eqref{eq:si}의 가속도는
+시험입자 질량과 무관하다. $Q_t<1$이면 가속도가 차폐되지 않은 값의 $Q_t$배로 줄어든다.
+
+$\Lambda=2.4$ meV, $\beta=10^3$에서 중심으로부터 18.3 mm 떨어진 곳에
+반지름 100 $\mu$m, 밀도 2200 kg\,m$^{-3}$인 구형 센서(bulk probe)를 놓으면
+$Q_t=\PhysBulkCharge$이다. 같은 위치에서 세슘 원자핵을 반지름 6 fm, 질량
+$2.20695\times10^{-25}$ kg인 고전적인 구로 취급하면, 식 \eqref{eq:probephysical}의
+분수 값이 약 $6.87\times10^5$이므로 원자에 대해서는 $Q_t=1$이다.
+그림~\ref{fig:probes}(b)의 기준점에서 구 중심을 향한 가속도는 원자가
+$\PhysSphereCoeff\times10^{-7}$ m\,s$^{-2}$, 구형 센서가
+$\PhysBulkCoeff\times10^{-7}$ m\,s$^{-2}$다. 같은 장에서 구형 센서가 받는
+가속도는 원자의 \PhysBulkPercent\%로 줄어든다.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\textwidth]{figures_physical/physical_probe_response.png}
-\caption{크기·밀도·주변 장에서 계산한 probe의 응답 비교. bulk probe의 곡선은
-probe를 넣기 전의 장 분포를 고정하고 leading-order thin-shell response를 적용한 결과다.
-기준 probe 반지름과 source 표면까지 거리의 비는 약 0.011이다.}
+\caption{(a) 중심에서 18.3 mm 떨어진 곳에서 센서 반지름에 따른 응답 $Q_t$.
+(b) 기준점 주변에서 원자(실선)와 반지름 100 $\mu$m인 구형 센서(파선)가 받는 가속도.
+점선은 기준점이다. 이곳에서 센서 반지름은 구 표면까지 거리의 약 0.011배로,
+센서가 주변 장에 미치는 영향은 무시했다.}
+\label{fig:probes}
 \end{figure}
 
-\section{태양계 관측에서 제5힘을 구별하는 조건}
-\subsection{태양 방향 differential acceleration과 관측 감도}
-제5힘이 지구와 달의 태양 방향 가속도에 추가하는 차이를
-공통된 태양 거리 $d$에서 leading-order approximation으로 계산한다.
+\section{태양계에서 제5힘을 구별하는 조건}
+\label{sec:solar}
+\subsection{태양을 향한 지구와 달의 가속도 차이}
+원자 간섭계에서는 알루미늄 구의 위치를 바꾸어 신호를 측정한다.
+태양계에서는 두 천체가 같은 태양의 장에 다르게 반응한다는 점을 이용할 수 있다.
+지구와 달이 태양에서 같은 거리 $d$에 있다고 하자. 제5힘이 만드는 태양 방향
+가속도를 각각 $a_{5,E}$, $a_{5,M}$이라 하고, 그 차이를 태양의 뉴턴 가속도
+$a_{N,\odot}$로 나누면 다음과 같다.
 \begin{equation}
  \eta_{EM}\equiv\frac{a_{5,E}-a_{5,M}}{a_{N,\odot}}
  \simeq2\beta^2Q_\odot(Q_E-Q_M)(1+m_{\rm env}d)e^{-m_{\rm env}d},
  \quad d=1\ {\rm au}
  \label{eq:llrphysical}
 \end{equation}
-$a_{5,E}$와 $a_{5,M}$은 각각 제5힘이 추가하는 태양 방향 가속도이며,
-$\eta_{EM}$은 그 차이를 태양의 뉴턴 가속도로 나눈 값이다.
-$m_{\rm env}d$는 자연단위로 계산한다. 실제 LLR 분석에서는 뉴턴 조석 성분과
-상대론적 효과를 포함한 기준 궤도 모형에 대해 추가 신호를 평가한다.
-태양, 지구, 달의 물리적 반지름과 JPL 중력 매개변수 \cite{JPL,IAU2015}에서
-평균 밀도를 구하고, 식 \eqref{eq:probephysical}의 leading-order spherical response를 사용한다.
-환경은 원 논문 \cite{KhouryPRD}의 관례인
-$\rho_{\rm env}=10^{-21}$ kg\,m$^{-3}$에서의 equilibrium field로 둔다.
-즉 각 천체를 균일한 구로 두고, 공통된 은하 환경의 equilibrium field에서 응답을 계산한다.
+$m_{\rm env}d$는 자연단위계에서 계산한다. 태양, 지구, 달을 밀도가 균일한 구로
+보고 각 천체의 반지름과 JPL 중력 매개변수 \cite{JPL,IAU2015}로 평균 밀도를 구했다.
+세 천체 모두 은하의 평균적인 환경을 나타내는 밀도
+$\rho_{\rm env}=10^{-21}$ kg\,m$^{-3}$ \cite{KhouryPRD}에서 장이 평형에 이르렀다고
+가정하고, 식 \eqref{eq:probephysical}로 각 천체의 응답을 추정했다.
 
-Williams 등은 보정한 지구--달의 중력질량/관성질량 비 차이를
-$(-0.8\pm1.3)\times10^{-13}$으로 보고한다 \cite{Williams2012}.
-lunar laser ranging (LLR)의 이 불확실성 $1.3\times10^{-13}$을 관측 감도의
-비교 척도로 사용한다. 실험실 지도가 발표된 95\% 상한과 비교하는 데 비해,
-여기서는 예측 신호가 문헌의 불확실성보다 얼마나 크거나 작은지를 평가한다.
-$\Lambda=2.4$ meV, $\beta=1$에서 위 환경 모형의 예측은
-$\eta_{EM}=-5.43\times10^{-20}$으로 이 척도의 약
-$4.18\times10^{-7}$배다. 이 기준점의 differential signal은 인용한 관측 불확실성보다
-훨씬 작다.
+달 레이저 거리 측정(lunar laser ranging, LLR)에서는 뉴턴 조석력과 상대론적
+효과를 포함한 기준 궤도와 관측 자료를 비교한다. Williams 등은 보정 후 지구와
+달의 중력질량 대 관성질량 비가 $(-0.8\pm1.3)\times10^{-13}$만큼 다르다고
+보고했다 \cite{Williams2012}. 여기서는 실험실의 단측 95\% 상한 대신
+이 측정의 불확실성 $1.3\times10^{-13}$과 예측값의 크기를 비교했다.
+$\Lambda=2.4$ meV, $\beta=1$에서 $\eta_{EM}=-5.43\times10^{-20}$이고,
+그 절댓값은 측정 불확실성의 약 $4.18\times10^{-7}$배다.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.83\textwidth]{figures_physical/solar_observability.png}
-\caption{제5힘이 만드는 differential acceleration의 크기를 LLR 문헌의 불확실성으로 나눈 지도.
-회색은 $m_{\rm env}d<0.1$, 세 천체의 상한 적용 전 응답 $<0.1$,
-$\phi_{\rm env}/M_c<10^{-3}$이라는 장거리·차폐 근사 적용 조건을 벗어난 영역이다.
-다른 곡선은 환경 밀도 입력을 기준값의 0.1배와 10배로 바꾼 민감도 비교다.}
+\caption{색은 $\log_{10}(|\eta_{EM}|/(1.3\times10^{-13}))$을 나타낸다.
+값이 0이면 예측 신호의 크기가 LLR 측정 불확실성과 같다. 세 곡선은 환경 밀도를
+기준값의 0.1배, 1배, 10배로 바꿨을 때 이 조건을 만족하는 경계다.
+회색은 $m_{\rm env}d<0.1$, 세 천체 각각에 대해 식 \eqref{eq:probephysical}의 분수
+값이 0.1 미만, $\phi_{\rm env}/M_c<10^{-3}$ 중 하나 이상을 만족하지 못한 영역이다.}
 \end{figure}
-지도에서 $\beta$가 커질수록 신호가 작아지는 구간은 차폐된 천체의 응답으로
-설명할 수 있다. 밀도와 반지름이 고정되고 세 천체가 모두 차폐되면,
-식 \eqref{eq:probephysical}의 분자는 $\Lambda^{5/2}\beta^{-1/2}$에,
-분모는 $\beta$에 비례한다. 따라서
+세 천체가 모두 차폐되면 물질과의 결합이 강해질수록 신호가 작아질 수 있다.
+천체의 반지름과 밀도, 주변 밀도를 고정하면 식 \eqref{eq:probephysical}에서
+분자는 $\Lambda^{5/2}\beta^{-1/2}$에, 분모는 $\beta$에 비례한다.
+이 관계를 식 \eqref{eq:llrphysical}에 대입하면
 \begin{equation}
  Q_i\propto\Lambda^{5/2}\beta^{-3/2},\qquad
  \frac{\eta_{EM}}{(1+m_{\rm env}d)e^{-m_{\rm env}d}}\propto\frac{\Lambda^5}{\beta}.
  \label{eq:screenedscaling}
 \end{equation}
-장거리 극한에서 $\beta$를 두 배로 늘리면 신호의 크기는 약 절반이 된다.
-직접 결합이 커지는 효과보다 세 천체의 차폐가 강해지는 효과가 더 크기 때문이다.
-지구와 환경 사이의 density contrast는 약 $5.5\times10^{24}$다.
-이 계산은 뒤의 isolated sphere 격자 $10^2$--$10^5$와 다른 밀도 범위에 놓이므로,
-태양계에서 leading-order approximation의 정확도를 평가하는 추가 검증이 필요하다.
+이다. 장거리 극한에서 $\beta$를 두 배로 늘리면 신호는 약 절반으로 줄어든다.
+결합이 강해지면서 세 천체의 차폐 효과가 더 크게 증가하기 때문이다.
+지구와 주변 환경의 밀도비는 약 $5.5\times10^{24}$로, 고립된 구에서 검증한
+$10^2$--$10^5$ 범위를 크게 벗어난다. 태양계에 적용한 근사식의 정확도는
+이처럼 큰 밀도비에서 별도로 검증해야 한다.
 
-\subsection{공통 역제곱 힘은 왜 \texorpdfstring{$GM$}{GM}과 구별하기 어려운가?}
-관측하는 모든 물체가 같은 응답을 보이고 추가 힘이 관측 구간에서 정확히
-역제곱 형태라면, $a=-GM(1+\alpha)/r^2$에서 궤도 자료만으로 얻는 값은
-$GM_{\rm fit}=GM(1+\alpha)$이다. 정밀도를 높이는 것만으로 $GM$과
-$\alpha$를 따로 결정할 수 없다. 이를 확인하기 위해 합성한 추가 가속도에서
-$r^{-2}$ 모형을 적합해 제거했다. 공통 역제곱 성분은 부동소수점 정밀도까지
-사라지는 반면, 유한한 작용 범위를 갖는 예는 거리 의존적인 잔차를 남긴다.
-이 검사는 같은 거리 의존성을 가진 두 가속도 성분이 매개변수 적합에서
-어떻게 겹치는지 보여 준다.
+\subsection{궤도만으로 역제곱 힘을 구별할 수 있는가?}
+모든 천체에 뉴턴 중력의 일정한 비율 $\alpha$만큼 인력이 추가되면 가속도는
+$a=-GM(1+\alpha)/r^2$이다. 이 경우 궤도 자료로 결정할 수 있는 양은
+$GM_{\rm fit}=GM(1+\alpha)$뿐이다. 관측 정밀도가 아무리 높아도 같은 궤도에서
+$GM$과 $\alpha$를 각각 구할 수는 없다.
+
+이를 확인하기 위해 두 가지 가상 신호에 $r^{-2}$ 곡선을 맞추고 잔차를 구했다.
+공통 역제곱 힘의 잔차는 수치 반올림 오차 수준이었지만, 작용 범위가 유한한 힘은
+거리에 따라 달라지는 잔차를 남겼다.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.86\textwidth]{figures_physical/gm_degeneracy.png}
-\caption{뉴턴 가속도의 1\% 진폭을 비교용 합성 입력으로 둔 $GM$ 적합 검사.
-공통 역제곱 성분은 적합에 흡수되고, 유한 작용 범위는 거리별 잔차를 남긴다.
-추가 힘을 구별하려면 differential response,
-유한 작용 범위에 따른 거리 의존성 또는 독립적인 정보가 필요하다.}
+\caption{중력 매개변수 $GM$을 추정한 뒤 남은 가속도를 뉴턴 가속도로 나눈 값.
+두 힘의 거리 의존성을 비교하기 위해 추가 가속도의 기준 진폭을 뉴턴 가속도의
+1\%로 정했다.}
 \end{figure}
 
-원자 간섭계에서는 source 배치를 바꾸었을 때의 가속도 변화가,
-지구--달 관측에서는 두 천체의 응답 차이가 제5힘을 구별하는 정보를 제공한다.
-각 계산의 적용 범위와 이를 확장하는 데 필요한 과제는
-\ref{sec:discussion}절에 정리한다.
+원자 간섭계는 구를 옮기기 전후의 차이를, 지구와 달의 궤도 관측은 두 천체가
+같은 장에 보이는 반응의 차이를 이용한다. 공통 역제곱 힘을 구별하려면
+궤도 자료와 독립적으로 측정한 $GM$이 필요하다.

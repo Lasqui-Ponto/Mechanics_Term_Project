@@ -43,6 +43,126 @@ def scientific_tex(value):
     return power if mantissa == "1" else rf"{mantissa}\times{power}"
 
 
+def log_edges(samples):
+    """Place cell faces halfway between neighboring samples on logarithmic axes."""
+    u = np.log(samples)
+    mid = (u[1:] + u[:-1])/2
+    return np.exp(np.r_[2*u[0]-mid[0], mid, 2*u[-1]-mid[-1]])
+
+
+def laboratory_projection(directory, m, dest):
+    """Use one color scale for both ratios and resolve the limit at fixed Lambda."""
+    from matplotlib.colors import TwoSlopeNorm
+
+    lab = table(directory/"lab_projection.csv")
+    upper = m["inputs"]["measurement"]["attractive_acceleration_upper_95_m_s2"]
+    x, y, signal = grid(lab, "a_literature_scaled_m_s2")
+    _, _, bias = grid(lab, "approximation_bias_over_reported_uncertainty")
+    good = boolean_grid(lab, "scaling_checks_pass")
+    ratios = [np.ma.log10(np.ma.masked_where(~good, v)) for v in (signal/upper, bias)]
+    # White means equality. Include every valid sample, even in the tails.
+    lo = min(-1, int(np.floor(min(z.min() for z in ratios))))
+    hi = max(1, int(np.ceil(max(z.max() for z in ratios))))
+    norm = TwoSlopeNorm(vcenter=0, vmin=lo, vmax=hi)
+    colors = plt.get_cmap("RdBu_r", 1024)
+    ink = "#16364B"
+    fiducial = m["fiducial"]
+    lam = 1000 * fiducial["lambda_ev"]
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(13.3, 4.55), layout="constrained",
+                                  gridspec_kw={"width_ratios": [1, .56, 1]})
+    for ax, z, title in (
+        (a, ratios[0], r"(a) Signal / upper limit  $S_{95}$"),
+        (c, ratios[1], r"(c) Bias / uncertainty  $|a_{\rm thin}-a_{\rm num}|/u_{2015}$"),
+    ):
+        ax.set_title(title, loc="left", color=ink, weight="bold", fontsize=11.5)
+        ax.set_facecolor("#C6CCD1")
+        ax.set(xscale="log", yscale="log", xlabel=r"$\Lambda$ [meV]", ylabel=r"$\beta$")
+        image = ax.pcolormesh(log_edges(1000*x), log_edges(y), z, cmap=colors, norm=norm)
+        contour(ax, 1000*x, y, z, 0, colors="#142E41", linewidths=1.9)
+        ax.set_xticks([.1, .3, 1, 3, 10], ["0.1", "0.3", "1", "3", "10"])
+        ax.set_yticks(10.**np.arange(0, 8))
+        ax.tick_params(labelsize=10)
+    a.axvline(lam, color=ink, lw=1.25, ls="--")
+    a.plot(lam, fiducial["published_beta_crossing"], "o", ms=7.5,
+           markerfacecolor="white", markeredgecolor=ink, markeredgewidth=1.8)
+    a.text(lam, .032, f"{lam:g}", transform=a.get_xaxis_transform(), ha="center",
+           color=ink, bbox=dict(facecolor="white", edgecolor="none", pad=1.3))
+    bar = fig.colorbar(image, ax=c, pad=.035, ticks=np.r_[np.arange(0,lo-1,-2)[::-1],
+                                                        np.arange(1,hi+1)])
+    bar.set_label(r"$\log_{10}$ ratio  (a, c)")
+    bar.ax.tick_params(labelsize=10)
+
+    # Use the saved roots, not the nearest pixels in the parameter scan.
+    b.set_title(rf"(b) $\Lambda={lam:g}$ meV", loc="left", color=ink, weight="bold", fontsize=11.5)
+    models = (("published", "3D apparatus", ink, "o"),
+              ("sphere", "Nonlinear sphere", "#006B70", "s"),
+              ("thin", "Thin shell", "#AB4714", "D"))
+    limits = np.array([fiducial[key+"_beta_crossing"] for key, *_ in models])
+    pad = .22*np.ptp(limits)
+    b.set(xlim=(0, 1), ylim=(limits.min()-pad, limits.max()+pad),
+          xticks=[], yticks=[], xlabel=r"$\beta$ at $a=a_{95}$")
+    b.spines[["left", "bottom"]].set_visible(False)
+    b.axvline(.075, lw=1.5, ymin=.05, ymax=.95, color="#B7C8D2")
+    for value, (_, label, color, marker) in zip(limits, models):
+        b.plot(.075, value, marker=marker, ms=8, color=color, mec="white", mew=.9)
+        b.text(.17, value, label, va="bottom", fontsize=10.5, color=color)
+        b.text(.17, value, f"{value:,.0f}", va="top", fontsize=13, weight="bold", color=color)
+    fig.savefig(dest/"laboratory_projection.png", dpi=240)
+    plt.close(fig)
+
+
+def probe_response_plot(directory, m, profiles, dest):
+    """Resolve the two probe signals near the reference position, away from the walls."""
+    from .physical_model import PhysicalParameters, response_charge
+
+    lab, probes = m["inputs"]["lab"], m["inputs"]["probes"]
+    f = m["fiducial"]
+    p = PhysicalParameters(f["lambda_ev"], f["beta"])
+    r0 = (lab["source_radius_m"] + lab["near_surface_m"])*1e3
+    r = profiles["radius_m"]*1e3
+    radius = probes["bulk_radius_m"]*1e6
+    q0 = f["bulk_charge"]
+    rows = table(directory/"probe_response.csv")
+    radii = np.array([float(row["radius_m"]) for row in rows])*1e6
+    qs = np.array([float(row["charge"]) for row in rows])
+    qt, _ = response_charge(p, profiles["field_ev"], probes["bulk_radius_m"],
+                            probes["bulk_density_kg_m3"])
+    atom = -profiles["acceleration_m_s2"]*1e7
+    a0 = f["sphere_acceleration_m_s2"]*1e7
+    blue, rust, ink = "#13638D", "#AE471A", "#16364B"
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.6, 4.05), layout="constrained")
+    for ax in (a, b):
+        ax.grid(axis="y", color="#DAE2E8", lw=.8)
+        ax.set_axisbelow(True)
+        ax.tick_params(labelsize=10)
+    a.set_title(rf"(a) Screening at $r={r0:g}$ mm", loc="left", weight="bold", color=ink)
+    a.loglog(radii, qs, color=blue, lw=2.5)
+    a.set(xlabel=r"Bulk probe radius [$\mu$m]", ylabel=r"Response $Q_t$", ylim=(qs.min()*.65, 1.45))
+    a.text(.045, .82, r"Unscreened: $Q_t=1$", transform=a.transAxes, color=blue, fontsize=10.5)
+    a.plot(radius, q0, "s", color=rust, ms=8, mec="white")
+    a.annotate(rf"{radius:g} $\mu$m"+"\n"+rf"$Q_t={q0:.3f}$", (radius, q0),
+               xytext=(13, -5), textcoords="offset points", color=rust, weight="bold")
+    b.set_title("(b) Acceleration near the reference position", loc="left", weight="bold", color=ink)
+    b.set(xlabel="Distance from source center [mm]",
+          ylabel=r"Inward acceleration [$10^{-7}$ m s$^{-2}$]")
+    span = min(3.3, .7*(r0-r.min()), .7*(r.max()-r0))
+    near = (r >= r0-span) & (r <= r0+span)
+    b.set(xlim=(r0-span, r0+span), ylim=(0, atom[near].max()*1.08))
+    b.axvline(r0, color="#627E8C", ls=":", lw=1.4)
+    b.text(r0, .92, f" {r0:g} mm", transform=b.get_xaxis_transform(), color=ink, ha="left")
+    for signal, value, color, style, marker, label in (
+        (atom, a0, blue, "-", "o", "Atom"),
+        (qt*atom, q0*a0, rust, "--", "s", "Bulk probe"),
+    ):
+        b.plot(r, signal, color=color, ls=style, lw=2.5)
+        b.plot(r0, value, marker, color=color, ms=8, mec="white")
+        b.annotate(f"{label}: {value:.3f}", (r0, value), xytext=(10, 6),
+                   textcoords="offset points", color=color, weight="bold", fontsize=10.5,
+                   bbox=dict(facecolor="white", edgecolor="none", pad=1))
+    fig.savefig(dest/"physical_probe_response.png", dpi=240)
+    plt.close(fig)
+
+
 def render(directory):
     directory = Path(directory)
     dest = directory.parents[1]/"figures_physical"
@@ -51,35 +171,8 @@ def render(directory):
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":11,
                          "axes.titlesize":12,"axes.labelsize":11,
                          "savefig.dpi":180,"axes.spines.top":False,"axes.spines.right":False})
-    upper = m["inputs"]["measurement"]["attractive_acceleration_upper_95_m_s2"]
     reference_lambda_mev = 1000*m["inputs"]["elder2016"]["lambda_ev"]
-    lab = table(directory/"lab_projection.csv")
-    x,y,signal = grid(lab,"a_literature_scaled_m_s2")
-    _,_,sphere = grid(lab,"a_sphere_m_s2")
-    _,_,thin = grid(lab,"a_thin_m_s2")
-    good = boolean_grid(lab,"scaling_checks_pass")
-    fig,axes = plt.subplots(1,2,figsize=(12.4,4.6),layout="constrained")
-    ax=axes[0]
-    ax.set_facecolor("#dedede")
-    z=np.ma.masked_where(~good,np.log10(signal/upper))
-    im=ax.pcolormesh(x*1000,y,z,cmap="RdBu_r",vmin=-4,vmax=2,shading="nearest",rasterized=True)
-    for zz,color,style in [(signal,"black","-"),(sphere,"#f0a202","--"),(thin,"#7b3294",":")]:
-        contour(ax,x*1000,y,np.ma.masked_where(~good,zz),upper,colors=[color],linestyles=style,linewidths=1.8)
-    ax.axvline(reference_lambda_mev,color="#555555",lw=.8,ls="--")
-    ax.set(title="(a) Signal / 2015 acceleration limit",xlabel=r"$\Lambda$ [meV]",ylabel=r"$\beta=M_{Pl}/M_c$")
-    fig.colorbar(im,ax=ax,label=r"$\log_{10}(a_{\rm published\ scaling}/a_{95})$")
-    axes[0].legend(handles=[Line2D([],[],c=c,ls=s,label=l) for c,s,l in [
-        ("black","-","Published 3D scaling"),("#f0a202","--","Spherical nonlinear"),("#7b3294",":","Spherical thin shell")]],fontsize=8,loc="lower left")
-    ax=axes[1]
-    _,_,bias=grid(lab,"approximation_bias_over_reported_uncertainty")
-    z=np.ma.masked_where(~good,np.log10(np.maximum(bias,1e-20)))
-    ax.set_facecolor("#dedede")
-    im=ax.pcolormesh(x*1000,y,z,cmap="magma",vmin=-5,vmax=1,shading="nearest",rasterized=True)
-    contour(ax,x*1000,y,z,0,colors="cyan",linewidths=1.3)
-    ax.set(title="(b) Thin-shell bias / measurement uncertainty",xlabel=r"$\Lambda$ [meV]",ylabel=r"$\beta$")
-    fig.colorbar(im,ax=ax,label=r"$\log_{10}(|a_{thin}-a_{sphere}|/u_{2015})$")
-    for ax in axes: ax.set_xscale("log");ax.set_yscale("log")
-    fig.savefig(dest/"laboratory_projection.png");plt.close(fig)
+    laboratory_projection(directory, m, dest)
 
     profiles=np.load(directory/"chamber_profiles.npz")
     r=profiles["radius_m"]
@@ -99,27 +192,7 @@ def render(directory):
         ax.grid(alpha=.16)
     fig.savefig(dest/"dimensional_profiles.png");plt.close(fig)
 
-    qrows=table(directory/"probe_response.csv")
-    radii=np.array([float(row["radius_m"]) for row in qrows])
-    qs=np.array([float(row["charge"]) for row in qrows])
-    fig,axes=plt.subplots(1,2,figsize=(11.5,3.9),layout="constrained")
-    axes[0].loglog(radii*1e6,qs,c="#2166ac",lw=2)
-    probes=m["inputs"]["probes"]
-    probe_radius_um=probes["bulk_radius_m"]*1e6
-    axes[0].scatter([probe_radius_um],[m["fiducial"]["bulk_charge"]],c="#d95f02",zorder=5,label=f"{probe_radius_um:g} um bulk probe")
-    axes[0].axhline(1,color="gray",ls="--",label="Unscreened response")
-    axes[0].set(xlabel="Silica-like probe radius [um]",ylabel=r"Calculated $Q_t$",title="(a) Probe size and screening")
-    axes[0].legend(fontsize=9)
-    axes[1].plot(r*100,-profiles["acceleration_m_s2"]*1e6,label="Unscreened atom",c="#2166ac")
-    from .physical_model import PhysicalParameters,response_charge
-    fiducial=PhysicalParameters(m["fiducial"]["lambda_ev"],m["fiducial"]["beta"])
-    qt,_=response_charge(fiducial,profiles["field_ev"],probes["bulk_radius_m"],probes["bulk_density_kg_m3"])
-    axes[1].plot(r*100,-qt*profiles["acceleration_m_s2"]*1e6,label="Bulk: local thin-shell response",c="#d95f02")
-    axes[1].axhline(0,color="gray",lw=.6)
-    axes[1].set(xlabel="Distance from source center [cm]",ylabel=r"Acceleration toward source [$\mu$m s$^{-2}$]",title="(b) Atom and bulk-probe acceleration")
-    axes[1].legend(fontsize=9)
-    for ax in axes: ax.grid(alpha=.16)
-    fig.savefig(dest/"physical_probe_response.png");plt.close(fig)
+    probe_response_plot(directory, m, profiles, dest)
 
     solar=table(directory/"solar_diagnostic.csv")
     solar_inputs=m["inputs"]["solar"]
@@ -153,16 +226,60 @@ def render(directory):
     ax.legend(fontsize=9);ax.grid(alpha=.15)
     fig.savefig(dest/"gm_degeneracy.png");plt.close(fig)
 
-    # Validation chart is generated from actual audit results, not mock data.
-    b=m["benchmarks"]
-    fig,axes=plt.subplots(1,2,figsize=(10.8,3.8),layout="constrained")
-    axes[0].bar(["Published\nrounded","Independent\nfinite volume"],[b["published_acceleration_m_s2"]/1e-10,b["acceleration_m_s2"]/1e-10],color=["#888888","#2166ac"],width=.55)
-    axes[0].set(ylabel=r"Acceleration [$10^{-10}$ m s$^{-2}$]",title="(a) Elder et al. spherical benchmark")
-    audit=table(directory/"mesh_audit.csv")
-    changes=np.array([float(row["acceleration_relative_change"]) for row in audit])*100
-    axes[1].bar(np.arange(1,len(changes)+1),changes,color="#2166ac")
-    axes[1].set(xlabel="Audited physical parameter point",ylabel="Force change on doubling resolution [%]",title="(b) Independent refinement of the new solver")
-    fig.savefig(dest/"physical_validation.png");plt.close(fig)
+    validation_plot(directory, m, dest)
+
+
+def validation_plot(directory, metrics, dest):
+    """Separate the spherical literature test from the apparatus mesh audit."""
+    history = table(directory/"benchmark_refinement.csv")
+    n = np.array([int(r["cells_per_region"]) for r in history])
+    accel = np.array([float(r["acceleration_m_s2"]) for r in history])/1.e-10
+    reference = metrics["benchmarks"]["published_acceleration_m_s2"]/1.e-10
+    base = metrics["numerical"]["cells_per_region"]
+    blue, rust, ink = "#13638D", "#AE471A", "#16364B"
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.6, 4.05), layout="constrained")
+    for ax in (a, b):
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", color="#DAE2E8", lw=.8)
+        ax.tick_params(labelsize=10)
+    a.set_title("(a) Spherical benchmark", loc="left", color=ink, weight="bold")
+    a.set_xscale("log", base=2)
+    a.plot(n, accel, "o-", color=blue, lw=2.1, ms=6.2, label="Four-region finite volume")
+    a.axhline(reference, ls="--", color=rust, lw=1.7, label=f"Elder et al. (2016): {reference:.1f}")
+    a.set_xticks(n, [str(t) for t in n])
+    a.set(xlabel="Cells per region", ylabel=r"Inward acceleration [$10^{-10}$ m s$^{-2}$]")
+    a.margins(x=.075, y=.22)
+    a.legend(loc="center right", bbox_to_anchor=(1., .48), fontsize=10, frameon=False)
+    for i, align, offset in [(0, "left", (9, -5)), (-1, "right", (0, 9))]:
+        a.annotate(f"{accel[i]:.4f}", (n[i], accel[i]), xytext=offset,
+                   textcoords="offset points", ha=align, color=blue, weight="bold")
+
+    audit = table(directory/"mesh_audit.csv")
+    lams = np.array([float(r["lambda_ev"]) for r in audit])*1.e3
+    changes = np.array([float(r["acceleration_relative_change"]) for r in audit])*100
+    betas = np.array([float(r["beta"]) for r in audit])
+    fid = ((lams == 1.e3*metrics["fiducial"]["lambda_ev"]) &
+           (betas == metrics["fiducial"]["beta"]))
+    corner = (np.isin(lams, [lams.min(), lams.max()]) &
+              np.isin(betas, [betas.min(), betas.max()]) & ~fid)
+    b.set_title(f"(b) Separate mesh audit: {base} to {2*base} cells", loc="left",
+                color=ink, weight="bold")
+    b.set_xscale("log")
+    for mask, label, color, marker in (
+        (corner, "Grid corners", blue, "s"),
+        (~(corner | fid), "Near the upper limit", "#128071", "o"),
+        (fid, "Reference point", rust, "D"),
+    ):
+        b.scatter(lams[mask], changes[mask], label=label, color=color, marker=marker, s=48)
+    b.set(xlabel=r"$\Lambda$ [meV]", ylabel="Relative change in acceleration [%]",
+          ylim=(0, changes.max()*1.15))
+    b.set_xticks([.1, .3, 1., 3., 10.], ["0.1", "0.3", "1", "3", "10"])
+    b.legend(loc="upper right", fontsize=9.5, frameon=False)
+    j = changes.argmax()
+    b.annotate(f"{changes[j]:.3f}%", (lams[j], changes[j]), xytext=(9, -3),
+               textcoords="offset points", ha="left", color=ink, weight="bold")
+    fig.savefig(dest/"physical_validation.png", dpi=240)
+    plt.close(fig)
 
 
 if __name__ == "__main__":
