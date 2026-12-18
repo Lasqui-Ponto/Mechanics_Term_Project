@@ -23,6 +23,8 @@
     "convention": "Use published one-sided 95% upper limit directly; do not reconstruct its likelihood from rounded numbers. Near-source effective acceleration follows Elder2016 Eq19. Far source is moved sideways, not radially toward a wall."
   },
   "elder2016": {
+    "cylinder_height_m": 0.071,
+    "centered_sphere_excess_over_cylinder": 0.18,
     "lambda_ev": 0.0024,
     "acceleration_per_beta_m_s2": 1.2e-10,
     "published_mc_over_mpl_limit_rounded": 2.3e-5,
@@ -58,7 +60,7 @@
   },
   "sources": [
     {"key": "Hamilton2015", "url": "https://doi.org/10.1126/science.aaa8883", "locators": "apparatus figure, near/far measurement, published one-sided upper limit; final Science version", "role": "measurement and protocol"},
-    {"key": "Elder2016", "url": "https://arxiv.org/html/1603.06587v1", "locators": "Eq18, Eq19, Table1, Fig5, Sec5.1 and Sec6", "role": "densities, dimensions, independent numerical benchmarks and published 3D normalization"},
+    {"key": "Elder2016", "url": "https://arxiv.org/html/1603.06587v1", "locators": "Eq18, Eq19, Table1, Figs5-6, Sec5.1, Sec5.2 and Sec6", "role": "densities, dimensions, independent numerical benchmarks, centered geometry comparison and published 3D normalization"},
     {"key": "KhouryPRD", "url": "https://arxiv.org/abs/astro-ph/0309411", "locators": "spherical thin-shell response and homogeneous Galactic density convention", "role": "conditional solar screening approximation"},
     {"key": "Williams2012", "url": "https://arxiv.org/html/1203.2150v1", "locators": "Eq1, Sec4 after Table2", "role": "Earth-Moon differential solar acceleration and quoted uncertainty"},
     {"key": "JPL", "url": "https://ssd.jpl.nasa.gov/astro_par.html", "locators": "rounded reference gravitational parameters", "role": "solar-system physical scales; adopted values are fixed, not a live ephemeris"},

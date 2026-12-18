@@ -10,6 +10,7 @@ on:
       - 'requirements.txt'
       - 'Thin_Shell_Study/physical_inputs.json'
       - 'Thin_Shell_Study/results/physical/**'
+      - 'Thin_Shell_Study/results/observability/**'
       - '.github/workflows/numerics.yml'
   pull_request:
     paths:
@@ -19,6 +20,7 @@ on:
       - 'requirements.txt'
       - 'Thin_Shell_Study/physical_inputs.json'
       - 'Thin_Shell_Study/results/physical/**'
+      - 'Thin_Shell_Study/results/observability/**'
       - '.github/workflows/numerics.yml'
 
 permissions:

@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-28",
+  "revision": "2026-12-18",
   "term_progress_modified": false,
   "items": [
     {"feedback": "Explain methods, link source, verify analytic limits", "status": "implemented", "evidence": ["README.md", "physical_study_en.tex", "../tests/test_numerics.py", "../tests/test_physical_study.py"], "remaining": "CI and numerical convergence do not constitute experimental validation."},
@@ -8,7 +8,8 @@
     {"feedback": "Compare atoms and bulk sensors in a vacuum chamber", "status": "physical_response_estimate_implemented", "evidence": ["results/physical/probe_response.csv", "figures_physical/physical_probe_response.png"], "remaining": "Bulk uses a leading local thin-shell response; no resolved two-body backreaction. Atomic self-screening check is classical, not a quantum simulation."},
     {"feedback": "Explain an actual detection protocol", "status": "published_protocol_and_limit_implemented", "evidence": ["physical_study_en.tex", "physical_inputs.json"], "remaining": "Measured near/far modulation is not replaced with radial subtraction; a new optimized experiment is not claimed."},
     {"feedback": "Assess Earth and solar-system detectability", "status": "conditional_observability_diagnostic_implemented", "evidence": ["results/physical/solar_diagnostic.csv", "results/physical/gm_degeneracy.csv"], "remaining": "Uniform-body/common-environment approximation; no atmosphere, halo, solar-wind or ephemeris refit; no new LLR exclusion confidence region."},
-    {"feedback": "Quantify whether approximation errors matter for inference", "status": "implemented_with_geometry_separated", "evidence": ["results/physical/physical_metrics.json", "figures_physical/laboratory_projection.png"], "remaining": "Spherical classification changes are not automatically mistakes in the published apparatus exclusions."},
+    {"feedback": "Quantify whether approximation errors matter for inference", "status": "crossings_checked_at_two_resolutions", "evidence": ["run_observability.py", "results/observability/threshold_roots.csv", "figures_physical/threshold_roots.png", "../tests/test_observability.py"], "remaining": "The shift concerns the spherical projection of a historical upper limit. It does not revise an apparatus exclusion."},
+    {"feedback": "Separate the effect of the measurement location and chamber shape from the thin-shell error", "status": "centred_sphere_and_cylinder_compared", "evidence": ["axisymmetric.py", "geometry_en.tex", "geometry_ko.tex", "results/observability/geometry_audit.csv", "results/observability/equatorial_profiles.csv"], "remaining": "The 5.90% near-position excess does not reproduce the published 18%. The off-centre bored source and near/far sequence still require an independent 3D model."},
     {"feedback": "Verify chaos instead of inferring it from a complex trajectory", "status": "earlier_unsupported_claim_corrected", "evidence": ["../README.md", "../chameleon_numerics.py"], "remaining": "No deterministic chaos claim for the static autonomous one-dimensional model."}
   ]
 }

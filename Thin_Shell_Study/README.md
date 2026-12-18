@@ -16,7 +16,9 @@
    근거리에 적용하는 오차를 분리합니다.
 2. **실험실의 측정 척도:** 실제 크기·밀도·챔버 벽을 포함한 장을 계산하고,
    원자 간섭계의 발표된 상한과 근사 오차를 비교합니다.
-3. **관측량의 구별 가능성:** 지구–달의 물체별 응답 차이와, 공통 역제곱
+3. **장치 형상:** 같은 수치해법으로 구형과 원통형 챔버를 비교해 측정 위치에 따른
+   가속도의 크기와 방향을 구합니다.
+4. **관측량의 구별 가능성:** 지구–달의 물체별 응답 차이와, 공통 역제곱
    추가 힘이 `GM` 적합에 흡수되는 구조를 살펴봅니다.
 
 이 연구는 선행 thin-shell 이론과 장치 계산을 바탕으로, 근사 오차가 실제 측정
@@ -162,6 +164,57 @@ $$
 영역입니다. `S95<1`은 이 과거 실험의 상한 아래에 있다는 뜻이며, 후속 실험과
 다른 물리적 제약까지 반영한 현재의 전역 허용 영역을 구하려면 별도 결합 분석이 필요합니다.
 
+### 같은 실험 상한에 해당하는 결합상수의 이동
+
+`4/938`은 지정한 격자점에서 두 판정이 달랐던 횟수입니다. 격자 위치에 덜 민감한
+비교를 위해 고정된 `Λ`마다 `a_num(β_num)=a95`, `a_thin(β_thin)=a95`를 풉니다.
+저장된 가속도 표에서 상한을 사이에 둔 구간을 찾고, Brent 방법의 각 단계에서
+장을 다시 계산합니다. 근을 찾는 상대 허용오차는 `10⁻⁹`이며, 모든 교차점에서
+`|a/a95−1|`은 `2.2×10⁻¹⁰` 미만이었습니다. 이 잔차는 근을 찾은 정밀도입니다.
+장 계산의 이산화 오차는 공간 격자를 별도로 세분해 검사합니다.
+
+| 지표 | 무엇을 측정하나요? | 기본 격자 결과 |
+|---|---|---:|
+| `100(β_thin/β_num−1)` | 상한에 해당하는 결합상수의 상대 이동 | −7.23% ~ −7.03% |
+| `B95 = abs(a_thin(β_num)−a95)/u2015` | 비선형 해가 상한에 도달할 때 두 예측의 차이 | 0.113 ~ 0.116 |
+
+두 교차점 모두 영역당 480셀과 960셀에서 근사 조건을 통과한 경우는 26개 중
+**21개**입니다(`Λ=0.261–10 meV` 범위의 이산 표본). 세분화에 따른 이동률 변화는
+최대 **0.106%p**입니다. `Λ=2.4 meV`에서는 −7.15%에서 −7.09%로 변했습니다.
+따라서 약 7% 낮아지는 경향이 핵심이며, 표본 사이의 미세한 변화는 수치 해상도에도
+민감합니다. 제외한 5개 조건의 교차점과 진단 결과도 CSV에 남겨 두었습니다.
+
+![두 공간 격자에서 다시 계산한 결합상수 경계 이동률과 측정 불확실성 대비 편차](figures_physical/threshold_roots.png)
+
+### 챔버 형상과 힘의 방향
+
+`Λ=2.4 meV, β=1000`에서 균일한 알루미늄 구(반지름 9.5 mm)를 중심에 놓고
+내부 반지름 61 mm의 구형과 원통형(높이 71 mm) 챔버를 비교합니다.
+기체 영역에서 축대칭 장을 계산하고 두 금속 표면의 장을 각 물질의 평형값으로
+고정합니다. 축과 중앙면에는 대칭조건을 둡니다. 원통 좌표의 부피 가중치 `s`를
+포함한 쌍선형 사각형 요소, 2×2 Gauss 적분과 비선형 항의 절점 가중치를 사용합니다.
+중앙면의 장을 cubic spline으로 보간해 미분한 뒤 중심 쪽을 양수로 표시합니다.
+
+![중앙면의 가속도 영점과 원통 높이에 따른 기준점 가속도 변화](figures_physical/geometry_comparison.png)
+
+| 검사 | 결과 |
+|---|---|
+| 해석해 `z²−s²/2`를 갖는 Laplace 문제 | 반지름 방향 16→64 요소에서 부피 가중 RMS 오차 3.77×10⁻³→2.45×10⁻⁴ |
+| 64×32, 128×64, 256×128 격자 | 뒤의 두 격자에서 기준점 가속도 변화 최대 0.055% |
+| 구형 해법 교차 검증 | 기체만 푼 유한요소 해와 영역당 960셀로 네 영역을 푼 유한체적 해의 기준점 차이 0.0155% |
+| 두 표면 장을 모두 2배로 변경 | 중간 격자에서 `100(a_sph/a_cyl−1)` 변화 0.00025%p |
+
+가속도가 0이 되는 반지름은 구형 **29.21 mm**, 원통형 **30.55 mm**입니다.
+두 영점 사이인 30 mm에서는 각각 **−5.09×10⁻⁹**, **+3.00×10⁻⁹ m/s²**로
+힘의 방향이 다릅니다. 0 부근에서는 상대오차가 불안정해 부호와 영점 위치를 봅니다.
+
+중심에서 18.3 mm 떨어진 기준점의 구형 가속도는 원통형보다 **5.90%** 큽니다.
+[Elder 등 5.2절·그림 6](https://arxiv.org/html/1603.06587v1#S5.SS2)의 **18%**와는
+**12.1%p** 차이가 남습니다. 원인을 확인하려면 두 계산의 벽·물질 처리와 측정점
+정의를 대조하고 독립적인 해법으로 검증해야 합니다. 실제 장치는 구의 중심이
+치우쳐 있고 관통 구멍도 있습니다. 위 계산은 형상만 분리한 비교이며,
+실험 지도는 문헌의 3차원 장치 예측을 사용합니다.
+
 ### 원자와 bulk probe
 
 작은 균일 구형 probe의 크기·밀도·국소 장에서 leading-order screening response를
@@ -198,6 +251,11 @@ response `<0.1`, `φ_env/M_c<10⁻³`인 장거리·차폐 근사 조건을 벗�
 실제 LLR 분석은 뉴턴 조석 성분과 상대론적 효과를 포함한 기준 궤도에 대해
 추가 신호를 적합합니다. 여기서는 가정한 환경에서 신호가 발표된 불확실성에
 비해 얼마나 큰지를 평가합니다.
+
+**왜 결합상수가 커져도 신호가 작아질까요?** 밀도와 반지름이 고정되고 세 천체가
+모두 차폐되면 `Q_i ∝ Λ^(5/2) β^(−3/2)`입니다. `η_EM`은 `β² Q_sun (Q_E−Q_M)`에
+거리 감쇠 인자를 곱한 값에 비례합니다. 따라서 장거리 극한에서 `η_EM ∝ Λ⁵/β`가 되어,
+결합상수를 두 배로 늘릴 때 신호는 약 절반이 됩니다.
 
 태양계의 density contrast는 고립 구 725점 격자보다 훨씬 큽니다. 해당 격자의
 정확도를 천체에 그대로 적용하지 않고, 환경 장과 천체 response에 대한 후속
@@ -287,6 +345,12 @@ finite volume과 point-source Yukawa factor의 역할을 보여 줍니다.
 | [`results/physical/solar_diagnostic.csv`](results/physical/solar_diagnostic.csv) | 환경 밀도별 지구–달 관측 감도 진단 |
 | [`results/physical/gm_degeneracy.csv`](results/physical/gm_degeneracy.csv) | `GM` 적합 뒤 남는 합성 가속도 잔차 |
 | [`results/physical/physical_numbers.tex`](results/physical/physical_numbers.tex) | 영·한 문서가 공유하는 자동 생성 수치 |
+| [`axisymmetric.py`](axisymmetric.py) | 축대칭 유한요소 조립, 감쇠 Newton 방법, 중앙면 가속도 |
+| [`run_observability.py`](run_observability.py) · [`observability_figures.py`](observability_figures.py) | 교차점 계산과 형상 비교, 그림·보고서 수치 생성 |
+| [`threshold_roots.csv`](results/observability/threshold_roots.csv) | 26개 Λ × 두 해상도의 교차점, 판정, 잔차, 이동률 |
+| [`geometry_audit.csv`](results/observability/geometry_audit.csv) · [`equatorial_profiles.csv`](results/observability/equatorial_profiles.csv) | 격자·표면값·높이 검사 및 중앙면 분포 |
+| [`metrics.json`](results/observability/metrics.json) · [`numbers.tex`](results/observability/numbers.tex) | 교차점·형상 지표, 입력 해시와 보고서 수치 |
+| [국문 형상 분석](geometry_ko.tex) · [영문 형상 분석](geometry_en.tex) | 보고서 6.6절의 해법·검증·문헌 비교 |
 
 ### 고립 구 분석과 문서
 
@@ -357,17 +421,21 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error thin_shell_presentation
 
 ```powershell
 .\.venv\Scripts\python.exe -m Thin_Shell_Study.run_physical_study
+.\.venv\Scripts\python.exe -m Thin_Shell_Study.run_observability
 ```
 
-실험실 1092점과 태양계 진단, probe response, 문헌 benchmark와 격자 검사,
-표·그림·공유 TeX 수치를 갱신합니다. 고립 구의 기존 725점 스캔은 실행하지 않습니다.
-영역당 셀 수는 `--cells-per-region`으로 지정하며 기본값은 `480`입니다.
+첫 명령은 실험실 1092점과 태양계 진단, probe response, 문헌 benchmark와 격자 검사,
+표·그림·공유 TeX 수치를 갱신합니다. 영역당 셀 수는 `--cells-per-region`으로 지정하며
+기본값은 `480`입니다. 두 번째 명령은 물리 입력과 코드 해시를 확인한 후 교차점과
+챔버 형상을 계산합니다. 저장된 물리 결과가 최신이면 두 번째 명령만 실행해도 됩니다.
+두 명령 모두 고립 구의 기존 725점 스캔은 실행하지 않습니다.
 재계산은 저장된 결과를 덮어쓰므로 수치 비교 후 PDF를 다시 빌드합니다.
 
 저장된 물리 결과의 그림만 다시 만들 때는 다음을 사용합니다.
 
 ```powershell
 .\.venv\Scripts\python.exe -m Thin_Shell_Study.physical_figures
+.\.venv\Scripts\python.exe -m Thin_Shell_Study.observability_figures
 ```
 
 ### 4. 고립 구 725점 보조 연구 재계산
@@ -402,6 +470,7 @@ reference·정밀 검사와 그림·문서 수치 생성은 수행합니다.
 | [수치 CI](../.github/workflows/numerics.yml) | 루트·하위 폴더 README, Python·의존성·물리 입력 JSON·저장된 물리 결과·해당 워크플로 변경 시 Ubuntu/Windows, Python 3.12 단위 테스트 | 없음 |
 | [문서 CI](../.github/workflows/documents.yml) | 루트·하위 폴더 README, `Thin_Shell_Study/**`·문서 빌드 도구·관련 테스트·해당 워크플로 변경 시 영·한 PDF 4종을 XeLaTeX로 빌드 | 없음 |
 | `run_physical_study` | 명시적으로 실행할 때 실제 단위 분석을 재계산 | 실험실 1092점 등 |
+| `run_observability` | 저장된 실험실 표로 교차 구간을 정하고 비선형 해를 다시 계산 | 26개 Λ × 두 해상도, 별도 챔버 비교 |
 | `run_study --force` | 명시적으로 실행할 때 고립 구 분석을 재계산 | BVP 725점 |
 
 두 워크플로는 관련 PR 변경과 `main` push에 반응하며, 문서 CI는 수동 실행도
@@ -409,6 +478,8 @@ reference·정밀 검사와 그림·문서 수치 생성은 수행합니다.
 README 감지 패턴은 `README*`와 `**/README*`입니다. 수치 테스트는 저장된 물리
 결과와 코드·입력·그림 생성기의 정규화한 소스 해시를 비교하고, 문헌 정규화
 계수·기준 `Λ`·LLR 불확실성의 입력 연결도 회귀 검사합니다.
+[추가 검증](../tests/test_observability.py)은 축대칭 해석해, 구형 해법 간 비교,
+경계 탐색과 적용 조건, 지구–달 신호의 비례 관계 및 CSV·JSON·TeX 수치의 일치를 검사합니다.
 
 문서 CI는 종료 상태, 최종 로그의 미정의 참조·누락 문자/글꼴, PDF 생성과
 페이지 정보를 검사합니다. PDF·로그·`build-report.json`은 Actions artifact로
@@ -423,6 +494,7 @@ README 감지 패턴은 `README*`와 `**/README*`입니다. 수치 테스트는 
 | 수치 방법·직접 구현·코드 검증 | FVM/Newton 구현, BVP 설정 공개, 초기 RK4/RK45·해석해 검증 | 더 넓은 매개변수의 오차 검사 |
 | 단위·유효질량·`β`의 물리적 의미 | SI/eV 변환, `λ_C`, 실제 장치 입력과 결합상수의 연결 | 우주론·양자 보정 등과 결합한 허용 영역 |
 | 실제 검출 감도와의 비교 | 발표된 원자 간섭계 상한과 LLR 불확실성에 대한 지도 | 후속 실험별 장치·신호 모형 적용 |
+| 근사 오차가 실험 해석에 미치는 영향 | 두 해상도의 상한 교차점과 중심이 일치하는 챔버 비교 | 문헌의 18%와 차이 규명, 비대칭 장치의 3차원 해석 |
 | Atom과 bulk sensor의 차이 | 실제 크기·밀도·국소 장에서 `Q_t` 계산 | 두 물체가 장에 미치는 영향의 동시 계산 |
 | 지구·태양계에서 구별되는 신호 | Fifth-force differential acceleration과 `GM` degeneracy | 대기·태양풍·은하 환경 연결, 다체 장과 궤도력 재적합 |
 | 복잡한 궤적을 chaos로 해석한 주장 | 초기 정적 자율 1차원 모형의 integrability에 맞게 수정 | 현재 연구는 근사 오차·관측량 분석에 집중 |

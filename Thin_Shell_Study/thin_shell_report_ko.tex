@@ -18,22 +18,20 @@
 \renewcommand{\tablename}{표}\renewcommand{\refname}{참고문헌}
 \maketitle
 \begin{abstract}
-Thin-shell approximation의 오차는 제5힘의 관측 가능성을 판단할 때 얼마나 중요한가?
-이를 알아보기 위해 $V=\Lambda^5/\phi$ 모형에서 source·잔류 기체·챔버 벽·외부
-공기를 포함한 구대칭 장을 finite-volume method (FVM)로 계산한다. 문헌의 구대칭 수치값
-$5.0\times10^{-10}$ m\,s$^{-2}$를 \PhysBenchDifference\% 차이로 재현하며,
-빈 챔버의 장 계수는 \PhysXi 로 문헌값 0.55에 가깝다.
-2015년 원자 간섭계가 발표한 one-sided 95\% acceleration upper limit을 기준으로,
-문헌의 3차원 장치 예측과 직접 계산한 구대칭 해, thin-shell approximation을 비교한다.
-$\Lambda=2.4$ meV, $\beta=10^3$에서 두 구대칭 가속도 예측의 상대 차이는
-\PhysApproxPercent\%이다. 같은 $\Lambda$에서 비선형 예측이 실험 상한에
-도달할 때 그 차이는 보고된 측정 불확실성의 \PhysBoundaryBiasSigma 배이다.
-원자와 bulk probe의 screening response는 크기·밀도·주변 장에서 추정한다.
-지구--달 분석에서는 2012년 lunar laser ranging의 불확실성과 예측한 differential acceleration을
-비교하고, 공통 역제곱 성분이 $GM$ 적합에 흡수되는 경우를 확인한다.
-기존 isolated sphere 계산의 \StudyPoints 개 조건은 scalar charge 근사 오차와 원거리 공식을 근거리에
-적용할 때 생기는 오차를 분리하는 보조 검증으로 활용한다.
-이 연구는 정해진 장치와 환경 모형에서 근사 오차를 실제 측정 척도와 연결한다.
+제5힘의 크기를 근사식으로 계산하면 실험 상한에 도달하는 결합상수 $\beta$가
+얼마나 달라질까? $V=\Lambda^5/\phi$ 모형에서 구형 진공 챔버의 비선형 장을
+풀고, 2015년 원자 간섭계의 가속도 상한에 해당하는 $\beta$를 구했다.
+두 격자에서 근사 적용 조건을 만족한 $\Lambda$ 표본 \RootValid 개 모두에서
+thin-shell 근사는 이 경계를 약 7\% 낮게 예측했다. 기본 격자에서 비선형 해가
+상한에 도달할 때 두 가속도의 차이는 측정 불확실성의 \RootBiasLow--\RootBiasHigh 배였다.
+한편 챔버의 모양만 바꾸어도
+힘의 방향이 달라질 수 있다. $\Lambda=2.4$ meV, $\beta=10^3$에서 중심에
+알루미늄 구를 놓고 계산한 결과, 중심에서 30 mm 떨어진 지점에서 구형
+챔버는 바깥쪽, 원통형 챔버는 안쪽을 향하는 가속도를 예측했다. 중심에서
+18.3 mm 떨어진 기준점에서는 구형의 가속도가 \GeoContrast\% 더 컸다.
+선행연구가 보고한 \GeoLit\%와의 차이는 아직 설명되지 않았다.
+지구--달의 사례에서는 두 천체의 차폐 정도와 궤도 자료에서 $GM$을
+추정하는 방식이 관측 가능한 신호에 어떤 영향을 주는지 살펴보았다.
 \end{abstract}
 
 \section{연구 질문과 범위}
@@ -52,22 +50,20 @@ $\Lambda=2.4$ meV, $\beta=10^3$에서 두 구대칭 가속도 예측의 상대 �
 ``힘이 얼마나 약해지는가''에서 ``그 예측을 얼마나 정확히 계산해야 하며,
 실제 관측에서 어떤 흔적을 구별할 수 있는가''로 질문을 확장한다.
 
-중심 질문은 두 가지다. 첫째, thin-shell approximation은 scalar charge와 probe 위치의 가속도를
-각각 얼마나 정확히 예측하는가? 둘째, 그 오차는 실제 실험의 가속도 상한과
-측정 불확실성에 비해 얼마나 큰가? 지구--달의 differential acceleration과 $GM$ 적합은
-관측값에서 제5힘을 구별할 수 있는 조건을 살펴보는 추가 사례다.
+중심 질문은 세 가지다. 첫째, thin-shell 근사는 scalar charge와 probe 위치의
+가속도를 각각 얼마나 정확히 예측하는가? 둘째, 이 오차로 실험 상한에 해당하는
+결합상수가 얼마나 달라지는가? 셋째, 근사식을 쓰지 않고 같은 방정식을 풀어도
+챔버의 모양에 따라 힘의 크기나 방향이 달라지는가?
 가속도는 국소 장의 기울기로 정해지고, 간섭계는 가속도가 만든 위상차를
 측정한다. 따라서 관측 가능성은 장치의 측정 방식과 오차를 기준으로 평가한다.
 
-물체 내부의 유효질량을 유한하게 고려한 thin-shell 및 no-shell matched solution이 연구되었고
-\cite{TamakiTsujikawa}, 실제 장치의 geometry에 대한 수치 계산도 존재한다
-\cite{Elder2016,Schlogel2016}. 본 연구는 이 선행 연구를 바탕으로 scalar charge 근사,
-근거리 가속도, 측정 불확실성을 하나의 검증 흐름으로 연결한다.
-문헌 결과의 재현을 출발점으로 삼고, 직접 계산한 구대칭 해와 문헌의 3차원
-장치 예측을 비교한다. 실험과의 정량 비교는 \ref{sec:physical}절에서,
-isolated sphere 격자의 상세한 오차 분석은 \ref{sec:auxiliary}절에서 제시한다.
-코드와 데이터는
-\href{https://github.com/Lasqui-Ponto/Mechanics_Term_Project/tree/agent/improve-chameleon-project/Thin_Shell_Study}{공개 GitHub 저장소}에 있다.
+유한한 내부 유효질량을 고려한 해석적 근사 \cite{TamakiTsujikawa}와 실제 실험
+장치의 수치해 \cite{Elder2016,Schlogel2016}는 이미 연구되었다. 여기서는 같은
+구형 챔버에서 근사식과 비선형 해를 비교한 뒤, 같은 수치해법으로 구형과
+원통형 챔버를 비교한다. 이렇게 계산 방법과 챔버 형상의 영향을 따로 살핀다.
+\ref{sec:physical}절에서는 원자 간섭계의 측정값과 비교하고,
+\ref{sec:auxiliary}절에서는 고립된 구에서 두 종류의 근사 오차를 구분한다.
+\href{https://github.com/Lasqui-Ponto/Mechanics_Term_Project/tree/main/Thin_Shell_Study}{GitHub 저장소}에 코드와 수치 결과를 공개했다.
 
 \section{물리 모형과 정규화}
 자연단위계 $\hbar=c=1$과 reduced Planck mass $\mpl=(8\pi G)^{-1/2}$을 사용한다.
@@ -349,8 +345,9 @@ $\StudyCenterShift$ dex이다. 경계 위치는 로그 격자 사이를 보간�
 각 분석을 확장하는 데 필요한 계산은 다음과 같다.
 \begin{enumerate}
  \item \textbf{실험실의 제약 범위.} 지도는 2015년 원자 간섭계의 발표된 상한과
- 문헌의 3차원 정규화를 기준으로 한다. 독립적인 장치 예측에는 원통형 챔버,
- 중심에서 벗어난 source, 가까운 위치와 먼 위치의 측정 순서를 반영한 3차원
+ 문헌의 3차원 정규화를 기준으로 한다. 먼저 중심에 구를 둔 계산에서 나타난
+ 문헌과의 차이를 해소해야 한다. 이어서 실제 장치처럼 옆으로 치우친 구와
+ 관통 구멍, 가까운 위치와 먼 위치의 신호 차이를 반영한 3차원
  계산이 필요하다. 여러 실험을 종합한 현재의 허용 범위를 구하려면 후속
  원자 간섭계와 bulk sensor 실험도 각 장치의 신호 모형으로 비교해야 한다.
  \item \textbf{Probe response.} bulk probe는 주어진 주변 장에 놓인 작은 균일 구의
@@ -371,27 +368,23 @@ $\StudyCenterShift$ dex이다. 경계 위치는 로그 격자 사이를 보간�
 저장소 루트에서 다음을 실행한다.
 \begin{verbatim}
 python -m Thin_Shell_Study.run_physical_study
+python -m Thin_Shell_Study.run_observability
 python -m unittest discover -v
 python scripts/build_study_documents.py
 \end{verbatim}
-첫 명령은 실제 단위의 실험실·태양계 분석을 재계산한다. 두 번째 명령은 전체
-단위 테스트를, 세 번째 명령은 저장된 결과를 사용하는 영·한 문서 4종의
-XeLaTeX 빌드를 실행한다. 기존 isolated sphere \StudyPoints 개 문제를 재계산할 때는
-다음 명령을 별도로 실행한다.
+첫 명령은 실험실·태양계 분석을 재계산한다. 두 번째 명령은 첫 계산의
+결과로 교차점이 있는 구간을 찾고, 두 해상도에서 경계를 구한 뒤 챔버 형상을
+비교한 결과와 함께 저장한다. 이어서 단위 테스트와 영·한 문서 4종의 XeLaTeX
+빌드를 실행한다. 고립된 구의 \StudyPoints 개 조건은 아래 명령으로 별도 계산한다.
 \begin{verbatim}
 python -m Thin_Shell_Study.run_study --workers 4 --force
 \end{verbatim}
-이 명령은 두 언어의 그림, scalar charge·국소 힘 CSV, 거리 및 임계값 민감도 표, 정밀
-검증, JSON 지표, 두 보고서와 발표자료가 공유하는 수치 TeX 입력을 생성한다.
-캐시에는 스키마와 수치 모형·설정의 해시를 저장하며, scalar charge만 있거나 코드·설정이
-다른 캐시는 다시 계산한다. JSON에는 패키지 버전, 해시와 실행 시점의 Git
-리비전도 기록한다. 한국어 그림만 다시 만드는 명령도 같은 지표와 임계값을
-읽어 같은 수치를 표시한다.
-
-저장소에 보존한 1학기 입자 궤도 계산은 적응형 RK45로 적분하며, 직접 구현한
-고정 간격 RK4와 조화진동자의 해석해로 검증한다. 이 검사도 위 단위 테스트에
-포함된다. CI는 Ubuntu·Windows 수치 테스트와 영·한 문서 빌드를 나누어 수행하며,
-전체 매개변수 탐색은 재계산 명령으로 분리한다.
+이 명령은 그림, CSV, 검증 지표와 문서에서 공유하는 TeX 수치를 생성한다.
+캐시를 읽을 때 스키마와 모형·설정의 해시를 확인하며, JSON에는 패키지 버전,
+소스 해시와 Git 리비전을 기록한다. 단위 테스트에는 1학기 프로젝트의
+적응형 RK45 궤도를 고정 간격 RK4 및 조화진동자의 해석해와 비교하는 검사도
+포함된다. CI는 Ubuntu와 Windows에서 단위 테스트를 실행하고 저장된 결과로
+영·한 문서를 빌드한다. 전체 매개변수 탐색은 위의 재계산 명령으로 실행한다.
 
 \section{결론}
 Thin-shell approximation의 성능은 scalar charge와 국소 가속도에서 각각 평가해야 한다.
@@ -399,20 +392,22 @@ Thin-shell approximation의 성능은 scalar charge와 국소 가속도에서 �
 오차가 최대 \StudyForceNearMax\%에 이른다. scalar charge를 정확히 구하는 것과
 관측 위치의 힘을 정확히 구하는 것은 별개의 계산 단계다.
 
-실제 단위의 챔버에서는 $\Lambda=2.4$ meV, $\beta=10^3$에서 구대칭 비선형
-가속도와 long-range thin-shell prediction이 \PhysApproxPercent\% 차이 난다.
-같은 $\Lambda$에서 비선형 예측이 2015년 실험 상한에 도달할 때,
-그 차이는 보고된 측정 불확실성의 \PhysBoundaryBiasSigma 배다.
-이 $\Lambda$에서 thin-shell prediction의 $\beta$ 경계는 비선형 해의 경계보다
-약 7.15\% 낮다.
-이는 근사의 상대오차와 관측 판정에 미치는 영향을 구분해 평가한 결과다.
+구형 챔버에서 $\Lambda=2.4$ meV, $\beta=10^3$일 때 근사식은 가속도를
+\PhysApproxPercent\% 크게 예측했다. 그 결과 같은 $\Lambda$에서 실험 상한에
+도달하는 $\beta$는 기본 격자에서 \RootShift\% 낮아졌다. 비선형 해가 상한에
+도달했을 때 두 가속도의 차이는 측정 불확실성의 \PhysBoundaryBiasSigma 배다.
+근사식이 결합상수에 미치는 영향과 실험에서 두 예측을 구별할 수 있는 정도는
+이처럼 서로 다른 척도로 나타난다.
 
-지구--달의 사례는 주어진 환경에서 differential signal이 관측 불확실성에 비해 얼마나
-작은지 보여 준다. $GM$ 적합의 사례는 공통 역제곱 성분이 관측에서 중력
-매개변수로 흡수되는 구조를 설명한다. 따라서 제5힘의 관측 가능성을 판단하려면
-가속도의 크기와 함께 물체별 응답 차이, 거리 의존성, 독립적으로 아는
-중력 매개변수를 살펴야 한다. 본 연구의 기여는 이러한 조건을 재현 가능한
-수치 계산으로 비교하고, 근사 오차를 실제 측정 척도에 연결한 데 있다.
+챔버의 모양에 따라 가속도가 0이 되는 위치는 \GeoZeroShift\,mm 달라졌다.
+그 사이에서는 두 예측의 방향이 반대이므로 측정 위치도 중요하다.
+기준점에서 구형과 원통형의 차이는 \GeoContrast\%로, 문헌의 \GeoLit\%와
+차이가 남아 있다. 실제 장치의 상한을 해석할 때는 문헌의 3차원 예측을 사용했다.
+
+가정한 은하 환경에서 지구와 달의 가속도 차이는 기준점에서 관측 불확실성보다
+훨씬 작았다. 두 천체에 같은 비율로 작용하는 역제곱 힘은 $GM$ 적합에 흡수된다.
+이때 제5힘을 구별하려면 천체마다 반응이 다르거나 힘의 거리 의존성이 달라야 한다.
+$GM$을 독립적으로 측정할 수 있다면 그 값과 궤도에서 추정한 값을 비교할 수도 있다.
 
 \clearpage
 \input{study_references.tex}

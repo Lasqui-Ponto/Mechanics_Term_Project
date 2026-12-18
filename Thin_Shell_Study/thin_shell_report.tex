@@ -11,26 +11,21 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How important is thin-shell approximation error when assessing fifth-force
-observability? For $V=\Lambda^5/\phi$, we solve a spherical field containing a
-source, residual gas, chamber wall, and exterior air using a finite-volume
-method. We reproduce the published spherical acceleration
-$5.0\times10^{-10}$ m\,s$^{-2}$ with a \PhysBenchDifference\% difference;
-the empty-chamber coefficient is \PhysXi, close to the published 0.55.
-Using the one-sided 95\% acceleration upper limit reported by a 2015 atom
-interferometer, we compare the published 3D apparatus prediction, our spherical
-nonlinear solution, and the thin-shell approximation. At $\Lambda=2.4$ meV and
-$\beta=10^3$, the two spherical accelerations differ by \PhysApproxPercent\%.
-At the same $\Lambda$, when the nonlinear prediction reaches the experimental
-limit, the difference is \PhysBoundaryBiasSigma\ times the reported uncertainty.
-Atom and bulk-probe responses are estimated from size, density, and surrounding
-field. The Earth--Moon analysis compares a predicted differential acceleration
-with the uncertainty reported by lunar laser ranging in 2012. A fitted-$GM$
-example shows how a common inverse-square component is absorbed into the fit.
-The existing \StudyPoints-point isolated-sphere calculation separates charge
-error from the error of applying a far-field formula near the source.
-The study connects approximation errors to measurement scales for specified
-apparatus and environmental models.
+How much does a force approximation shift the matter coupling $\beta$ at
+which a prediction reaches an experimental limit? For $V=\Lambda^5/\phi$
+we solve the nonlinear field in a spherical vacuum chamber and locate
+the crossing of the 2015 atom-interferometer acceleration limit. At all
+\RootValid\ values of $\Lambda$ passing the applicability checks on both
+meshes, the thin-shell approximation places the crossing about 7\% lower.
+At the nonlinear crossing, the acceleration difference amounts to
+\RootBiasLow--\RootBiasHigh\ times the reported uncertainty on the baseline mesh.
+Chamber shape can also change the predicted direction. With a central
+aluminium sphere at $\Lambda=2.4$ meV and $\beta=10^3$, the acceleration
+30 mm from the centre points outward in a spherical chamber and inward in a
+cylindrical one. At 18.3 mm, the spherical prediction is \GeoContrast\%
+larger. The difference from the published \GeoLit\% excess remains unresolved.
+An Earth--Moon example examines how differences in screening and the fitting
+of $GM$ affect the observable signal.
 \end{abstract}
 
 \section{Research question and scope}
@@ -50,25 +45,25 @@ to actual detection sensitivities. This study extends the question from how
 much the force is suppressed to how accurately it must be predicted and what
 signatures can be distinguished in an observation.
 
-There are two central questions. First, how accurately does the thin-shell
-approximation predict the scalar charge and the acceleration at the probe?
-Second, how large are these errors relative to an experimental acceleration
-limit and measurement uncertainty? Earth--Moon differential acceleration and
-$GM$ fitting provide further examples of the conditions needed to distinguish
-a fifth force. Local acceleration depends on the field gradient, while an
-interferometer measures the resulting phase shift. Observability is assessed
-using the apparatus's measurement protocol and uncertainty.
+We ask three questions. How accurately does the thin-shell approximation
+predict the scalar charge and the acceleration at the probe? How much does
+this error shift the coupling at which the prediction reaches an experimental
+limit? Finally, how does chamber shape affect the magnitude and direction
+of the force when we solve the same nonlinear equation in both chambers?
+The local acceleration depends on the field gradient. An interferometer
+measures the resulting phase shift, so we use its measurement protocol
+and uncertainty to assess observability.
 
 Thin-shell and no-shell matched solutions with finite interior effective mass
 have been studied \cite{TamakiTsujikawa}, as have numerical fields in realistic
-apparatus geometries \cite{Elder2016,Schlogel2016}. Building on this work, we
-connect charge approximations, near-source acceleration, and measurement
-uncertainty in one verification workflow. We start by reproducing published
-results and compare our spherical solution with published 3D apparatus
-predictions. Section~\ref{sec:physical} presents the experimental comparison;
-Section~\ref{sec:auxiliary} gives the supporting isolated-sphere error analysis.
-Code and data are available in the
-\href{https://github.com/Lasqui-Ponto/Mechanics_Term_Project/tree/agent/improve-chameleon-project/Thin_Shell_Study}{public study repository}.
+apparatus geometries \cite{Elder2016,Schlogel2016}. We first compare the
+approximation and the nonlinear solution in the same sphere, then compare
+spherical and cylindrical vessels using the same solver. These comparisons
+separate the effects of approximation and chamber shape.
+Section~\ref{sec:physical} presents the experimental comparison;
+Section~\ref{sec:auxiliary} separates two sources of error in the isolated
+sphere. Code and data are available in the
+\href{https://github.com/Lasqui-Ponto/Mechanics_Term_Project/tree/main/Thin_Shell_Study}{public study repository}.
 
 \section{Physical model and normalization}
 Use natural units $\hbar=c=1$ and the reduced Planck mass
@@ -358,9 +353,10 @@ checks under the corresponding conditions.
 The following calculations are needed to extend each analysis.
 \begin{enumerate}
  \item \textbf{Laboratory constraints.} The map uses the 2015 atom-interferometer
- upper limit and a published 3D normalization. An independent apparatus
- prediction requires a 3D calculation of the cylindrical chamber, offset source,
- and near/far measurement sequence. A current combined allowed region also
+ upper limit and a published 3D normalization. An independent prediction
+ requires resolving the discrepancy for a centred sphere, then modelling
+ the offset, bored source and near/far measurement sequence in three
+ dimensions. A current combined allowed region also
  requires later atom-interferometer and bulk-sensor experiments, each with its
  own apparatus signal model.
  \item \textbf{Probe response.} The bulk probe is treated as a small uniform
@@ -383,29 +379,25 @@ consistency and quantum-correction checks.
 From the repository root, run:
 \begin{verbatim}
 python -m Thin_Shell_Study.run_physical_study
+python -m Thin_Shell_Study.run_observability
 python -m unittest discover -v
 python scripts/build_study_documents.py
 \end{verbatim}
-The first command recalculates the dimensional laboratory and solar-system
-analyses. The second runs the full unit-test suite; the third builds all four
-English/Korean documents with XeLaTeX using the saved results. Recalculate the
-separate \StudyPoints-point isolated-sphere scan with:
+The first command recalculates the laboratory and solar-system analyses.
+The second uses this output to bracket the crossings, resolves them on two
+meshes and records the chamber comparison. The remaining commands run the
+unit tests and build the four English/Korean documents with XeLaTeX.
+Recalculate the separate \StudyPoints-point isolated-sphere scan with:
 \begin{verbatim}
 python -m Thin_Shell_Study.run_study --workers 4 --force
 \end{verbatim}
-This command generates both languages' figures, charge and local-force CSVs,
-distance and threshold-sensitivity tables, refined audits, JSON metrics, and
-the numeric TeX inputs shared by both reports and decks. Cached data carry a
-schema and numerical-model/settings fingerprint; charge-only or stale caches
-are recomputed. The JSON records package versions, source fingerprints, and
-the Git revision at the run. The Korean-only rendering command reads the same
-metrics and threshold and displays the same numerical results.
-
-The preserved first-semester particle trajectories use adaptive RK45, verified
-against a directly implemented fixed-step RK4 method and the harmonic
-oscillator's analytic solution. These checks are included in the unit tests
-above. CI separates Ubuntu/Windows numerical tests from English/Korean document
-builds; full parameter scans use the explicit reproduction commands.
+The scan writes the figures, CSVs, verification metrics and shared TeX
+inputs. A schema and model/settings fingerprint guard against stale caches.
+The JSON records the package versions, source hashes and Git revision.
+Tests also check the original adaptive RK45 trajectories against fixed-step
+RK4 and the harmonic oscillator's analytic solution. CI runs unit tests on
+Ubuntu and Windows and builds both languages from saved data. Full scans
+require the explicit commands above.
 
 \section{Conclusion}
 Thin-shell accuracy should be evaluated for both scalar charge and local
@@ -414,24 +406,25 @@ formula has a maximum error of \StudyForceNearMax\% at $1.5R$. Computing the
 charge accurately and computing the force at the observation point accurately
 are separate stages.
 
-In the dimensional chamber at $\Lambda=2.4$ meV and $\beta=10^3$, the spherical
-nonlinear acceleration and long-range thin-shell prediction differ by
-\PhysApproxPercent\%. At the same $\Lambda$, when the nonlinear prediction
-reaches the 2015 experimental limit, the difference is
-\PhysBoundaryBiasSigma\ times the reported measurement uncertainty.
-At this $\Lambda$, the thin-shell $\beta$ boundary is about 7.15\% below the
-nonlinear boundary. This distinguishes relative approximation
-error from its impact on an observational
-decision.
+At $\Lambda=2.4$ meV and $\beta=10^3$, the approximation overpredicts the
+spherical acceleration by \PhysApproxPercent\%. At this $\Lambda$ the
+coupling at the 2015 limit falls by \RootShift\% on the baseline mesh. At the
+nonlinear crossing the acceleration difference is \PhysBoundaryBiasSigma\
+times the reported uncertainty. The shift in the inferred coupling and the
+ability to distinguish the predictions experimentally are thus measured
+on different scales.
 
-The Earth--Moon example shows how small the differential signal is relative to
-observational uncertainty in the assumed environment. The fitted-$GM$ example
-shows how a common inverse-square component is absorbed into a gravitational
-parameter. Assessing fifth-force observability therefore requires examining
-body-dependent responses, distance dependence, and independently known
-gravitational parameters alongside acceleration magnitude. The contribution is
-a reproducible numerical comparison of these conditions and a connection
-between approximation errors and measurement scales.
+Changing chamber shape moves the zero of acceleration by \GeoZeroShift\,mm.
+Between the two zeros the predictions point in opposite directions, making
+probe placement important. At the near position, our \GeoContrast\% spherical
+excess differs from the published \GeoLit\%. We retain the published 3D
+prediction for interpreting the actual apparatus limit.
+
+In the assumed Galactic environment the Earth--Moon signal at the reference
+point is far below the reported uncertainty. A common inverse-square force
+can also be absorbed by fitting $GM$. In that case, distinguishing a fifth
+force requires a difference in response between bodies, a different distance
+dependence or an independent measurement of $GM$.
 
 \clearpage
 \input{study_references.tex}

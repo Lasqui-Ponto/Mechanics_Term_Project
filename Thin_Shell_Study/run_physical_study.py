@@ -72,16 +72,19 @@ def numeric_tex(metrics):
         encoding="utf-8")
 
 
-def run(cells=480):
-    OUT.mkdir(parents=True, exist_ok=True)
-    inputs = json.loads((HERE / "physical_inputs.json").read_text(encoding="utf-8"))
-    chamber = Chamber(**inputs["lab"])
+def apparatus_prediction(inputs):
     ref = inputs["elder2016"]
-    literature_prediction = partial(
+    return partial(
         published_lab_prediction,
         coefficient=ref["acceleration_per_beta_m_s2"],
         reference_lambda_ev=ref["lambda_ev"],
     )
+
+
+def laboratory_solver(inputs, cells):
+    """Bind one input set for both the grid and off-grid threshold solves."""
+    chamber = Chamber(**inputs["lab"])
+    literature_prediction = apparatus_prediction(inputs)
     measurement = inputs["measurement"]
     probes = inputs["probes"]
     upper = measurement["attractive_acceleration_upper_95_m_s2"]
@@ -118,6 +121,19 @@ def run(cells=480):
             thin_above_published_upper=bool(thin > upper),
             iterations=sol.iterations, relative_residual=sol.relative_residual,
         )
+
+    return predictions
+
+
+def run(cells=480):
+    OUT.mkdir(parents=True, exist_ok=True)
+    inputs = json.loads((HERE / "physical_inputs.json").read_text(encoding="utf-8"))
+    chamber = Chamber(**inputs["lab"])
+    ref = inputs["elder2016"]
+    upper = inputs["measurement"]["attractive_acceleration_upper_95_m_s2"]
+    probes = inputs["probes"]
+    literature_prediction = apparatus_prediction(inputs)
+    predictions = laboratory_solver(inputs, cells)
 
     # Reproduce a published spherical case independently, before any calibration.
     bench_p = PhysicalParameters(ref["benchmark_lambda_ev"], ref["benchmark_beta"])

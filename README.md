@@ -15,8 +15,15 @@
 받아, 현재는 **근사 정확도와 관측 가능성을 정량적으로 비교하는 연구**로
 확장했습니다. 최신 보고서와 연구 코드는 [`Thin_Shell_Study/`](Thin_Shell_Study/README.md)에 있습니다.
 
-[개선본 작업 브랜치](https://github.com/Lasqui-Ponto/Mechanics_Term_Project/tree/agent/improve-chameleon-project) ·
-[PR #1](https://github.com/Lasqui-Ponto/Mechanics_Term_Project/pull/1)
+**같은 실험 상한에 도달하는 결합상수는 얼마나 달라질까요?** 구형 챔버에서
+thin-shell 근사를 쓰면 약 **7% 더 작은 결합상수**로 같은 상한에 도달합니다.
+비선형 해가 상한에 도달할 때 가속도 예측 차이는 당시 측정 불확실성의 약 **0.11배**입니다.
+챔버의 모양만 바꾸는 별도 계산에서는 **측정 위치에 따라 힘의 방향**까지 달라졌습니다.
+
+[국문 보고서](Thin_Shell_Study/thin_shell_report_ko.pdf) ·
+[English report](Thin_Shell_Study/thin_shell_report.pdf) ·
+[계산 코드와 재현 절차](Thin_Shell_Study/README.md#재현-절차) ·
+[경계·형상 비교 데이터](Thin_Shell_Study/results/observability/)
 
 ## 보고서와 발표자료
 
@@ -27,7 +34,8 @@
 
 이전 단계의 [Term Progress Check](Thin_Shell_Study/Term_Progress_Check/term_progress_check_ko.pdf)와
 [소개문](Thin_Shell_Study/Term_Progress_Check/topic_intro_ko.txt)은 진행 당시의 기록으로 보존합니다.
-최신 연구 내용은 위의 전체 보고서를 기준으로 확인하실 수 있습니다.
+경계의 이동과 챔버 형상을 다룬 새 분석은 전체 보고서 6절에 있습니다.
+발표자료는 이전 학기말 발표 시점의 요약입니다.
 
 ## 무엇을 알아보는 연구인가요?
 
@@ -87,9 +95,38 @@ Source·잔류 기체·챔버 벽·외부 공기를 포함한 구대칭 장을 �
 경계입니다. 오른쪽은 두 구대칭 예측의 차이를 측정 불확실성으로 나눈 값입니다.
 1092개 매개변수 조합 중 근사 적용 조건을 통과한 **938개**를 비교하며, 이 중
 **4개 격자점**에서 두 구대칭 예측의 상한 초과 여부가 달라집니다.
-장치 형상의 차이와 구대칭 모형 내부의 근사 오차는 따로 평가합니다.
+이 개수는 격자를 어디에 놓느냐에 따라 달라집니다. 그래서 `Λ`를 고정한 뒤
+가속도가 정확히 상한에 도달하는 `β`를 두 모형에서 각각 찾았습니다.
 
-### 3. 원자·bulk probe·천체가 남기는 신호를 구분했습니다
+두 해상도에서 적용 조건을 모두 만족한 **26개 중 21개**의 `Λ` 표본에서,
+기본 격자로 계산한 근사식의 경계는 **7.03–7.23%** 낮았습니다. 셀 수를 두 배로
+늘리면 경계 이동률은 최대 **0.106%p** 변했습니다. 비선형 해가 상한에 도달할 때
+두 가속도의 차이는 측정 불확실성의 **0.113–0.116배**입니다.
+[모든 교차점과 적용 조건](Thin_Shell_Study/results/observability/threshold_roots.csv)을 공개합니다.
+
+### 3. 챔버 모양을 바꾸면 힘의 방향도 바뀔까요?
+
+알루미늄 구를 챔버 중심에 두고 반지름을 `61 mm`로 맞춘 뒤, 구형과 높이
+`71 mm`인 원통형 챔버의 장을 같은 축대칭 유한요소법으로 풀었습니다.
+`Λ=2.4 meV, β=1000`에서 중앙면을 따라 중심에서 멀어지면 장은 어느 지점에서
+최대가 됩니다. 그 양쪽에서는 장의 기울기가 반대이므로 제5힘의 방향도 바뀝니다.
+
+| 중심에서 잰 거리와 물리량 | 구형 | 원통형 |
+|---|---:|---:|
+| 18.3 mm에서 중심 방향의 가속도 | 1.327 × 10⁻⁷ m/s² | 1.253 × 10⁻⁷ m/s² |
+| 힘의 방향이 바뀌는 위치 | 29.21 mm | 30.55 mm |
+| 30 mm에서의 방향 | 바깥쪽 | 중심 쪽 |
+
+![왼쪽 음영 구간에서 반대로 작용하는 제5힘과 오른쪽 원통 높이에 따른 가속도 변화](Thin_Shell_Study/figures_physical/geometry_comparison.png)
+
+**남은 문제:** 18.3 mm에서 구형의 가속도는 원통형보다 **5.90%** 컸습니다.
+[Elder 등(2016), 5.2절](https://arxiv.org/html/1603.06587v1#S5.SS2)의 **18%**와는
+차이가 남습니다. 격자를 세분하고 표면 경계값을 바꿔도 차이가 해소되지 않아,
+실제 장치의 신호에는 기존 문헌의 3차원 계산값을 유지했습니다.
+[형상별 검증표](Thin_Shell_Study/results/observability/geometry_audit.csv) ·
+[중앙면의 가속도](Thin_Shell_Study/results/observability/equatorial_profiles.csv)
+
+### 4. 원자·bulk probe·천체가 남기는 신호를 구분했습니다
 
 - **원자와 bulk probe:** 크기·밀도·주변 장에서 screening response `Q_t`를
   추정합니다. 기준 실험 조건에서 원자는 `Q_t=1`로 반응하며, 반지름 `100 μm`,
@@ -121,6 +158,8 @@ LLR 지도는 예측 신호의 크기를 관측 불확실성과 비교합니다.
 | 분석 | 방법 | 확인한 내용 |
 |---|---|---|
 | 실제 단위의 챔버 | 직접 구현한 spherical finite-volume discretization + damped Newton, SciPy banded solver | 단위 변환, 균일 밀도 해, 문헌 벤치마크, 격자 세분화 |
+| 실험 상한의 교차점 | Brent 방법으로 결합상수를 바꿀 때마다 장을 다시 계산 | 두 해상도, 교차점의 잔차와 근사 조건 |
+| 구형·원통형 챔버 비교 | 축대칭 유한요소법과 중앙면의 장 기울기 | Laplace 방정식의 해석해, 구형 유한체적 해, 3단계 격자 검사 |
 | 고립 구 보조 연구 | 두 영역 collocation BVP, SciPy `solve_bvp` | 약한 source의 해석해, 원거리 scalar charge 추출, 영역·허용오차 변화 |
 | 초기 1차원 궤도 모형 | adaptive RK45와 직접 구현한 RK4 | 조화진동자 해석해, RK4 수렴 차수, 적분법 간 일치, 에너지 보존 |
 
@@ -161,11 +200,14 @@ Linux/macOS에서는 `python3 -m venv .venv`로 환경을 만들고, Python 실�
 # 실제 단위의 실험실·태양계 분석 재계산: 기존 725점 계산과 독립
 .\.venv\Scripts\python.exe -m Thin_Shell_Study.run_physical_study
 
+# 위 결과를 이용해 실험 상한 교차점과 축대칭 챔버 비교 재계산
+.\.venv\Scripts\python.exe -m Thin_Shell_Study.run_observability
+
 # 고립 구의 725점 BVP 보조 연구 전체 재계산
 .\.venv\Scripts\python.exe -m Thin_Shell_Study.run_study --workers 4 --force
 ```
 
-두 명령은 각 분석의 저장 결과·그림·문서용 수치 입력을 갱신합니다.
+각 명령은 해당 분석의 저장 결과·그림·문서용 수치 입력을 갱신합니다.
 수치 결과를 변경한 뒤에는 PDF도 다시 빌드해야 합니다.
 [상세 재현 안내와 CI 검증 범위](Thin_Shell_Study/README.md#재현-절차)를 확인해 주세요.
 
@@ -179,6 +221,7 @@ Ubuntu·Windows 수치 테스트와 영·한 PDF 4종 빌드를 실행합니다.
 |---|---|
 | [`Thin_Shell_Study/`](Thin_Shell_Study/README.md) | 현재 연구의 코드, 실제 단위 입력, 수치 결과, 영·한 보고서와 발표자료 |
 | [`Thin_Shell_Study/results/physical/`](Thin_Shell_Study/results/physical/) | 실험실·태양계 표, 격자 검사, 실행 지표와 자동 생성 TeX 수치 |
+| [`Thin_Shell_Study/results/observability/`](Thin_Shell_Study/results/observability/) | 상한 교차점, 챔버 형상·경계조건 검사, 가속도 분포와 보고서 수치 |
 | [`Thin_Shell_Study/results/`](Thin_Shell_Study/results/) | 725점 고립 구 연구, 거리별 오차, 수치적 분류 기준의 민감도 |
 | [`Thin_Shell_Study/Term_Progress_Check/`](Thin_Shell_Study/Term_Progress_Check/) | 이전 진행 보고 자료 |
 | [`term_project_paper.pdf`](term_project_paper.pdf) · [`presentation.pdf`](presentation.pdf) | 1학기 프로젝트 계열의 보고서와 발표자료 |
@@ -196,11 +239,12 @@ Ubuntu·Windows 수치 테스트와 영·한 PDF 4종 빌드를 실행합니다.
 
 ## 연구 범위와 다음 단계
 
-현재 결과는 `V(φ)=Λ⁵/φ`, universal matter coupling, 정적 구대칭 장과 명시한
+현재 결과는 `V(φ)=Λ⁵/φ`, universal matter coupling, 정적 구대칭·축대칭 장과 명시한
 환경을 대상으로 합니다. 실험실에서는 자체 구대칭 해와 문헌의 3차원 장치
 예측을 구분하고, 태양계에서는 공통 환경에서의 leading-order response를 사용합니다.
 
-다음 단계는 실제 장치의 원통형 형상·source 이동을 포함한 독립 계산,
+다음 단계는 구형·원통형 비교에서 문헌과의 차이 규명, 중심에서 벗어난 source와
+관통 구멍 및 실제 측정 순서를 포함한 독립적인 3차원 계산,
 probe가 장에 미치는 영향의 동시 계산, 대기·태양풍·은하 환경을 연결한 장 계산과
 궤도 자료 재적합입니다. 수행한 검증과 후속 과제의 대응은
 [`feedback_coverage.json`](Thin_Shell_Study/feedback_coverage.json)에 정리했습니다.

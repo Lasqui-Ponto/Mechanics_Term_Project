@@ -169,14 +169,48 @@ Using the coefficient in \cref{eq:publishedlab} directly gives
 $M_c/\mpl=2.18\times10^{-5}$ at the upper-limit crossing; the rounded constraint
 reported in the literature is $2.3\times10^{-5}$. At the spherical nonlinear
 crossing, the thin-shell bias is \PhysBoundaryBiasSigma\ times $u_{2015}$.
-At this upper-limit crossing, the prediction difference is smaller than the
-reported measurement uncertainty. At the same $\Lambda=2.4$ meV, the thin-shell
-coupling boundary is approximately 7.15\% below the nonlinear boundary.
-Writing these boundaries as $\beta_{\rm thin}$ and $\beta_{\rm num}$ gives
-$(\beta_{\rm thin}-\beta_{\rm num})/\beta_{\rm num}\simeq-7.15\%$.
-Among grid points passing the approximation checks, the two spherical
-predictions disagree about exceeding the experimental limit at
-\PhysPhysicalFlips\ points.
+At this $\Lambda$ the approximation reaches the limit first. Between
+$\beta\simeq\PhysThinBetaLimit$ and $\beta\simeq\PhysSphereBetaLimit$, only the
+thin-shell prediction exceeds the limit. Across the map the two predictions
+disagree at \PhysPhysicalFlips\ of \PhysLabValidPoints\ accepted points.
+This count depends on grid spacing and placement, so we measure the separation
+between the boundaries directly.
+
+\subsection{How far does the coupling boundary move?}
+At fixed $\Lambda$, let $\beta_{\rm num}$ and $\beta_{\rm thin}$ solve
+$a_{\rm num}=a_{95}$ and $a_{\rm thin}=a_{95}$, respectively. We compare
+\begin{equation}
+ \Delta_\beta=\frac{\beta_{\rm thin}}{\beta_{\rm num}}-1,\qquad
+ B_{95}=\frac{|a_{\rm thin}(\beta_{\rm num})-a_{95}|}{u_{2015}} .
+ \label{eq:rootshift}
+\end{equation}
+The first quantity measures the relative shift in coupling. The second
+expresses the acceleration difference at the nonlinear crossing in units
+of the reported uncertainty. We use the saved grid to bracket each root,
+then solve the field anew at each trial coupling in Brent's method.
+Both crossings pass the applicability checks at both 480 and 960 cells
+per region for \RootValid\ of the \RootSlices\ values of $\Lambda$.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_physical/threshold_roots.png}
+\caption{(a) Coupling shift and (b) acceleration bias at the same experimental
+limit. The crossing coupling varies with $\Lambda$. Symbols distinguish
+spatial resolutions.}
+\label{fig:roots}
+\end{figure}
+On the baseline mesh (480 cells per region), the thin-shell boundary lies
+\RootLow--\RootHigh\% lower across the accepted samples from
+\RootMinLambda\ to \RootMaxLambda\ meV, with $B_{95}=\RootBiasLow$--$\RootBiasHigh$.
+Doubling the resolution changes $100\Delta_\beta$ by at most \RootMesh\
+percentage points. At 2.4 meV the shift magnitude changes from \RootShift\%
+to \RootFine\%. The robust feature is a roughly 7\% downward shift;
+the small variation with $\Lambda$ must be read alongside the mesh dependence.
+
+The two diagnostics need not agree numerically. If $a_i\simeq k_i\beta$
+near the limit, a factor $1+e$ in the predicted acceleration at fixed
+coupling moves the crossing by a factor $1/(1+e)$. Meanwhile,
+$B_{95}\simeq |e|a_{95}/u_{2015}$. A boundary shift can therefore coexist
+with a sub-uncertainty acceleration difference at the crossing.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\textwidth]{figures_physical/dimensional_profiles.png}
@@ -184,6 +218,8 @@ predictions disagree about exceeding the experimental limit at
 Farther from the source, attraction toward the wall can reverse the signed
 radial acceleration. A point-source formula cannot describe that region.}
 \end{figure}
+
+\input{geometry_en.tex}
 
 \subsection{Atoms versus finite bulk probes}
 For a uniform small probe the leading response estimate is
@@ -255,6 +291,17 @@ $\phi_{\rm env}/M_c<10^{-3}$). Other curves change the assumed environment
 density by factors 0.1 and 10; these are model choices, not confidence bands.
 No lunar ephemeris or multi-body field is refitted.}
 \end{figure}
+The decrease of the signal with increasing $\beta$ in the screened region
+has a simple origin. At fixed densities and radii, when all three bodies are
+screened, the numerator of the response in \cref{eq:probephysical} scales as
+$\Lambda^{5/2}\beta^{-1/2}$ and the denominator as $\beta$. Hence
+\begin{equation}
+ Q_i\propto\Lambda^{5/2}\beta^{-3/2},\qquad
+ \frac{\eta_{EM}}{(1+m_{\rm env}d)e^{-m_{\rm env}d}}\propto\frac{\Lambda^5}{\beta}.
+ \label{eq:screenedscaling}
+\end{equation}
+In the long-range limit, doubling $\beta$ roughly halves the signal:
+stronger screening outweighs the increase in microscopic coupling.
 The Earth/environment density contrast here is approximately
 $5.5\times10^{24}$, far outside the supporting $10^2$--$10^5$ grid. We do
 not extrapolate that grid's numerical accuracy certificate to solar bodies.

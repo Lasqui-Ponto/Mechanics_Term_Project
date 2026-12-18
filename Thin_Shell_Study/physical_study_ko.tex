@@ -165,13 +165,46 @@ $M_c/\mpl=2.18\times10^{-5}$이며, 문헌이 보고한 반올림된 제약값�
 $2.3\times10^{-5}$다.
 구대칭 비선형 해가 실험 상한을 지나는 점에서 thin-shell bias는
 $u_{2015}$의 \PhysBoundaryBiasSigma 배이다.
-이 상한 교차점에서 두 예측의 차이는 보고된 측정 불확실성보다 작다.
-같은 $\Lambda=2.4$ meV에서 thin-shell prediction의 결합상수 경계는
-비선형 해의 경계보다 약 7.15\% 낮다.
-두 경계를 각각 $\beta_{\rm thin}$과 $\beta_{\rm num}$이라 두면
-$(\beta_{\rm thin}-\beta_{\rm num})/\beta_{\rm num}\simeq-7.15\%$이다.
-근사 적용 조건을 통과한 격자 중,
-두 구대칭 예측에서 실험 상한 초과 여부가 달라지는 점은 \PhysPhysicalFlips 개다.
+같은 $\Lambda$에서 근사식은 더 작은 $\beta$로도 상한에 도달한다.
+따라서 두 교차점 사이에서는 근사식으로 구한 가속도만 상한을 넘는다.
+전체 지도에서 두 예측의 판정이 달라진
+표본은 \PhysLabValidPoints 개 중 \PhysPhysicalFlips 개다. 이 개수는 격자 간격과
+위치에 따라 달라지므로, 두 경계 사이의 폭을 직접 계산했다.
+
+\subsection{실험 상한을 지나는 결합상수는 얼마나 달라지는가?}
+각 $\Lambda$에서 $a_{\rm num}=a_{95}$와 $a_{\rm thin}=a_{95}$의 해를 각각
+$\beta_{\rm num}$과 $\beta_{\rm thin}$으로 두고 두 양을 비교한다.
+\begin{equation}
+ \Delta_\beta=\frac{\beta_{\rm thin}}{\beta_{\rm num}}-1,\qquad
+ B_{95}=\frac{|a_{\rm thin}(\beta_{\rm num})-a_{95}|}{u_{2015}} .
+ \label{eq:rootshift}
+\end{equation}
+첫째는 실험 상한에 해당하는 결합상수의 상대 변화, 둘째는 비선형 해가
+상한에 도달한 지점에서 측정 불확실성을 단위로 나타낸 가속도 차이다.
+기존 격자에서 상한을 사이에 둔 구간을 찾고, Brent 방법으로 $\beta$를
+바꿀 때마다 장을 다시 풀었다. 영역당 480개와 960개 셀에서 두 교차점이
+모두 근사 적용 조건을 통과한 경우는 \RootSlices 개 중 \RootValid 개다.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_physical/threshold_roots.png}
+\caption{같은 실험 상한에서 비교한 (a) 결합상수 경계 이동과 (b) 가속도 차이.
+점마다 실험 상한은 같고, 그 상한을 지나는 $\beta$는 $\Lambda$에 따라 달라진다.
+두 기호는 공간 격자의 해상도를 구분한다.}
+\label{fig:roots}
+\end{figure}
+영역당 480개 셀을 쓴 기본 계산에서 $\Lambda=\RootMinLambda$--$\RootMaxLambda$ meV의
+해당 표본 모두 근사식의 경계가 \RootLow--\RootHigh\% 낮았다.
+$B_{95}$는 \RootBiasLow--\RootBiasHigh 였다. 셀 수를 두 배로 늘렸을 때
+$100\Delta_\beta$의 최대 변화는 \RootMesh\%p였다.
+$\Lambda=2.4$ meV에서 경계 이동의 크기는 기본 격자에서 \RootShift\%,
+세분한 격자에서 \RootFine\%다. 따라서 가장 일관된 결과는 약 7\%의 하향
+이동이다. $\Lambda$에 따른 작은 차이는 격자에 따른 변화와 함께 해석해야 한다.
+
+이 두 척도가 다른 이유는 간단하다. 상한 부근에서 두 가속도가 각각
+$a_i\simeq k_i\beta$라면, 같은 $\beta$에서 근사식이 가속도를
+$1+e$배로 예측할 때 경계는 $1/(1+e)$배가 된다.
+반면 $B_{95}\simeq |e|a_{95}/u_{2015}$이므로 측정 불확실성이 큰 실험에서는
+경계가 이동해도 그 지점의 가속도 차이는 불확실성보다 작을 수 있다.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\textwidth]{figures_physical/dimensional_profiles.png}
@@ -179,6 +212,8 @@ $(\beta_{\rm thin}-\beta_{\rm num})/\beta_{\rm num}\simeq-7.15\%$이다.
 source에서 멀어지면 벽 방향의 인력이 우세해져 radial acceleration의 부호가 반전될 수 있다.
 이는 가속도를 구할 때 source뿐 아니라 챔버의 장 분포도 고려해야 함을 보여 준다.}
 \end{figure}
+
+\input{geometry_ko.tex}
 
 \subsection{원자와 bulk probe의 screening response}
 작은 균일 구형 probe의 leading-order screening response는
@@ -244,11 +279,22 @@ $4.18\times10^{-7}$배다. 이 기준점의 differential signal은 인용한 관
 $\phi_{\rm env}/M_c<10^{-3}$이라는 장거리·차폐 근사 적용 조건을 벗어난 영역이다.
 다른 곡선은 환경 밀도 입력을 기준값의 0.1배와 10배로 바꾼 민감도 비교다.}
 \end{figure}
+지도에서 $\beta$가 커질수록 신호가 작아지는 구간은 차폐된 천체의 응답으로
+설명할 수 있다. 밀도와 반지름이 고정되고 세 천체가 모두 차폐되면,
+식 \eqref{eq:probephysical}의 분자는 $\Lambda^{5/2}\beta^{-1/2}$에,
+분모는 $\beta$에 비례한다. 따라서
+\begin{equation}
+ Q_i\propto\Lambda^{5/2}\beta^{-3/2},\qquad
+ \frac{\eta_{EM}}{(1+m_{\rm env}d)e^{-m_{\rm env}d}}\propto\frac{\Lambda^5}{\beta}.
+ \label{eq:screenedscaling}
+\end{equation}
+장거리 극한에서 $\beta$를 두 배로 늘리면 신호의 크기는 약 절반이 된다.
+직접 결합이 커지는 효과보다 세 천체의 차폐가 강해지는 효과가 더 크기 때문이다.
 지구와 환경 사이의 density contrast는 약 $5.5\times10^{24}$다.
 이 계산은 뒤의 isolated sphere 격자 $10^2$--$10^5$와 다른 밀도 범위에 놓이므로,
 태양계에서 leading-order approximation의 정확도를 평가하는 추가 검증이 필요하다.
 
-\subsection{공통 역제곱 성분과 $GM$ 적합의 degeneracy}
+\subsection{공통 역제곱 힘은 왜 \texorpdfstring{$GM$}{GM}과 구별하기 어려운가?}
 관측하는 모든 물체가 같은 응답을 보이고 추가 힘이 관측 구간에서 정확히
 역제곱 형태라면, $a=-GM(1+\alpha)/r^2$에서 궤도 자료만으로 얻는 값은
 $GM_{\rm fit}=GM(1+\alpha)$이다. 정밀도를 높이는 것만으로 $GM$과

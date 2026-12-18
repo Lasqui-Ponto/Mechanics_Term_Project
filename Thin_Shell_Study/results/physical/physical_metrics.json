@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_utc": "2026-11-28T15:21:33.159810+00:00",
-  "git_revision": "3ab01f1b02798954f02a5baa609d1c60c60fdad0",
+  "generated_utc": "2026-12-18T09:52:45.497509+00:00",
+  "git_revision": "6e3177579928c34dc59fec91f60854fc2d179511",
   "working_tree_note": "source fingerprints identify uncommitted scientific changes",
   "python": "3.12.14",
   "numpy": "2.5.1",
@@ -9,8 +9,8 @@
   "fingerprint_convention": "SHA256 of UTF-8 source with CRLF normalized to LF",
   "source_sha256": {
     "physical_model.py": "16d08c165e9cb1aa3109e43185e1a5fddd026fd86b0ee75d25f7c59b5d95b173",
-    "run_physical_study.py": "bc53be77c29d6377e33718b05481e67fec25fca5169ae0925b7a7294d9959a9a",
-    "physical_inputs.json": "49ea5e7ec46cd5bedae5d224c5a132f2a2e2686d1418930e9444ac0e9d4f084a",
+    "run_physical_study.py": "61c082803b1f25da06fa658c39e148132190ea22d9d521dd5d8fcb035c3c4e73",
+    "physical_inputs.json": "3ee236db25fac08be0d2569c9ce828b63a1ac1392c3c642af463e2b93bb77635",
     "physical_figures.py": "d2710f4414b9362a9bd7aaa400fb2a5b1ed0bb493cc13ef378ebc4b9eac24a78"
   },
   "constants": {
@@ -43,6 +43,8 @@
       "convention": "Use published one-sided 95% upper limit directly; do not reconstruct its likelihood from rounded numbers. Near-source effective acceleration follows Elder2016 Eq19. Far source is moved sideways, not radially toward a wall."
     },
     "elder2016": {
+      "cylinder_height_m": 0.071,
+      "centered_sphere_excess_over_cylinder": 0.18,
       "lambda_ev": 0.0024,
       "acceleration_per_beta_m_s2": 1.2e-10,
       "published_mc_over_mpl_limit_rounded": 2.3e-05,
@@ -90,8 +92,8 @@
       {
         "key": "Elder2016",
         "url": "https://arxiv.org/html/1603.06587v1",
-        "locators": "Eq18, Eq19, Table1, Fig5, Sec5.1 and Sec6",
-        "role": "densities, dimensions, independent numerical benchmarks and published 3D normalization"
+        "locators": "Eq18, Eq19, Table1, Figs5-6, Sec5.1, Sec5.2 and Sec6",
+        "role": "densities, dimensions, independent numerical benchmarks, centered geometry comparison and published 3D normalization"
       },
       {
         "key": "KhouryPRD",
